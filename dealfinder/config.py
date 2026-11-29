@@ -29,16 +29,18 @@ UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY", "")
 
 # --- Home airports -----------------------------------------------------------
 # Minnesota departures only (connections elsewhere are fine; the trip must START here).
-# Add another MN airport (e.g. "DLH": Duluth) by adding it here and in RSS_ORIGIN_KEYWORDS.
+# Add another MN airport by adding it here and in RSS_ORIGIN_KEYWORDS.
 ORIGINS = {
     "MSP": {"name": "Minneapolis–St. Paul", "kind": "home"},
     "RST": {"name": "Rochester, MN", "kind": "home"},
+    "DLH": {"name": "Duluth", "kind": "home"},
 }
 
 # Departure names whose RSS deals we keep (city names as they appear in headlines).
 RSS_ORIGIN_KEYWORDS = {
     "MSP": ["minneapolis", "st. paul", "st paul", "msp"],
     "RST": ["rochester, mn", "rochester mn", "rst"],
+    "DLH": ["duluth", "dlh"],
 }
 
 MONTHS_AHEAD = 9

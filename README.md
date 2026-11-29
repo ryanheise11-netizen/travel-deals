@@ -1,10 +1,10 @@
 # MSP Deals ✈️
 
-A personal deal finder for cheap trips **leaving from Minnesota**: **MSP** and **RST** (Rochester). Connections anywhere are fine, but every trip starts in Minnesota.
+A personal deal finder for cheap trips **leaving from Minnesota**: **MSP**, **RST** (Rochester) and **DLH** (Duluth). Connections anywhere are fine, but every trip starts in Minnesota.
 Every 6 hours, GitHub Actions does the following:
 
-1. Sweeps cached fares from both airports, 9 months out, round trip and one way, using the **Travelpayouts / Aviasales Data API**.
-2. Reads deal-site **RSS** feeds: The Flight Deal and Thrifty Traveler, keeping only deals that depart MSP or RST. Secret Flying blocks scripts, so it's skipped automatically.
+1. Sweeps cached fares from all three airports, 9 months out, round trip and one way, using the **Travelpayouts / Aviasales Data API**.
+2. Reads deal-site **RSS** feeds: The Flight Deal and Thrifty Traveler, keeping only deals that depart MSP, RST or DLH. Secret Flying blocks scripts, so it's skipped automatically.
 3. Scores each fare against the route's **typical price**, using its own price history in `data/history.json`. 30%+ below typical = deal; 60%+ = possible mistake fare. Also computes **$ per 1,000 miles**.
 4. Re-checks the best few with **live Google Flights prices via SerpApi**. A hard budget guard caps this at 5 flight checks + 2 hotel searches a day and 230 a month, and it also checks SerpApi's own counter.
 5. Adds **Unsplash** destination photos, with credit.
@@ -45,6 +45,6 @@ for k in TRAVELPAYOUTS_TOKEN SERPAPI_KEY UNSPLASH_ACCESS_KEY; do grep "^$k=" .en
 - **"% below normal" gets better over time.** For the first 5 days, routes fall back to Travelpayouts' monthly lows, labelled "bootstrap". "Possible mistake fare" needs a solid baseline (5+ days of history or Google's typical range).
 - **SerpApi:** the free plan's 250 searches a month only covers about 7 live checks a day, not 20 per run.
 - **Unsplash demo apps get 50 requests an hour**, so new destination photos fill in about 12 per run. Cards without one get a colored placeholder.
-- **RST is a small airport**, with only a few cached fares per sweep. MSP has the real volume.
+- **RST and DLH are small airports**, with only a few cached fares per sweep. MSP has the real volume.
 - **GitHub pauses scheduled workflows** after 60 days with no repo activity. The bot's data commits count as activity.
 - **Turn off alerts:** close the issues or unwatch the repo. Change the threshold with `ALERT_SCORE` in `dealfinder/config.py`.

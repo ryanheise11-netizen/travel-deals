@@ -1,4 +1,4 @@
-"""Deal-site RSS feeds → normalized deals departing Minnesota (MSP/RST).
+"""Deal-site RSS feeds → normalized deals departing Minnesota (MSP/RST/DLH).
 
 Only public RSS feeds are read (no page scraping). Headlines are parsed with
 regexes, so oddly-worded posts are skipped rather than guessed at.
