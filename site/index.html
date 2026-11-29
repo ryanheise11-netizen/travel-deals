@@ -27,6 +27,7 @@
       <span class="party-label"><span class="pl-long">Travelers</span><span class="pl-short" aria-hidden="true">👥</span></span>
       <button data-n="1" aria-pressed="true">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button>
     </div>
+    <button type="button" class="gear" id="open-settings" aria-label="Settings" aria-haspopup="dialog">⚙︎</button>
   </div>
 </header>
 
@@ -129,13 +130,26 @@
     <div class="about-grid">
       <div><h3>Where prices come from</h3><p><b>Travelpayouts / Aviasales</b> cached fares (real searches from the past few days) are swept <b>every 2 days</b> from MSP, RST and DLH (Minnesota departures only; connections anywhere are fine), 9 months out. The best 10 candidates each update are then re-checked with <b>live Google Flights prices via SerpApi</b> (✓ Live). Deals with a <b>Cached</b> badge may have changed. Blog deals come from public RSS feeds.</p></div>
       <div><h3>What "% below normal" means</h3><p>Each route's typical price comes from Google's typical range for live-checked fares, our own price history once a route has 5+ days of it, or otherwise that route's monthly lows. With fewer than 3 data points we show no percentage at all. 30%+ is a <b>deal</b>. 60%+ against a solid baseline is a <b>possible mistake fare</b>.</p></div>
-      <div><h3>Where to stay</h3><p>For the best live-checked round trips, a <b>Google Hotels search via SerpApi</b> finds the cheapest place rated 4.0+ for your exact dates, plus a better-rated option. That makes 4 searches per update, out of the same 250 a month. Prices are for one room for two, split between the people sharing. Every round trip also gets Booking.com, Airbnb and Google Hotels links with your dates and group size filled in.</p></div>
+      <div><h3>Where to stay</h3><p>For the best live-checked round trips, a <b>Google Hotels search via SerpApi</b> looks at 3–4★ hotels rated 4.0+ for your exact dates and picks a budget, a mid-range and a best-rated option. Turn on <b>🏨 + Hotel</b> (or Settings ⚙︎) to fold a budget or mid-range hotel into every round-trip price. That makes 4 searches per update, out of the same 250 a month. Prices are for one room for two, split between the people sharing. Every round trip also gets Booking.com, Airbnb and Google Hotels links with your dates and group size filled in.</p></div>
       <div><h3>Per person and $/1,000 mi</h3><p>Prices are per person in USD. The traveler toggle multiplies them for your group, but the cheapest fare bucket often has only a few seats, so 4 tickets can cost more than 4×. <b>$ per 1,000 miles</b> uses the great-circle distance (both ways for round trips), so a $600 Tokyo trip and a $150 Denver trip can be compared fairly.</p></div>
     </div>
   </section>
 </main>
 
 <dialog id="sheet" aria-label="Deal details"><div class="sheet-inner" id="sheet-body"></div></dialog>
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog" class="settings-inner">
+    <div class="settings-head"><h2 id="settings-title">Settings</h2><button class="sheet-close plain" value="close" aria-label="Close">✕</button></div>
+    <label class="switch-row"><span><b>Include hotel in prices</b><small>Shows flight + hotel per person for round trips. One-way trips stay flight only.</small></span>
+      <input type="checkbox" role="switch" id="opt-hotel"></label>
+    <fieldset class="tier" id="opt-tier-set"><legend>Hotel level</legend>
+      <label><input type="radio" name="tier" value="budget"><span><b>Budget</b><small>Cheapest decent 3–4★ hotel, rated 4.0+</small></span></label>
+      <label><input type="radio" name="tier" value="mid" checked><span><b>Mid-range</b><small>A typical, comfortable 3–4★ hotel</small></span></label>
+    </fieldset>
+    <p class="settings-note">Rooms are shared two to a room, so 1 traveler pays the whole room, 2 split one room, 3–4 split two rooms. Change travelers with the 1–4 buttons at the top. Hotel prices are <b>live</b> where we searched those exact dates, <b>from recent searches</b> in that city when we have them, and otherwise a rough <b>estimate</b>.</p>
+    <button class="btn" value="done">Done</button>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <footer class="wrap footer">

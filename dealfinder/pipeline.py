@@ -79,7 +79,7 @@ PUBLIC_FIELDS = ["id", "source", "origin", "origin_name", "origin_kind", "dest",
                  "verified", "verified_at", "verify_failed", "price_level", "baseline", "baseline_source",
                  "baseline_points", "pct_below", "label", "score", "miles", "per_1000mi", "headline",
                  "published", "origin_text", "dest_text", "stay", "trip_total_pp",
-                 "typical_range", "by_month", "history"]
+                 "typical_range", "by_month", "history", "hotel_night"]
 
 
 def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
@@ -162,6 +162,14 @@ def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
         series = [[d, v["min"]] for d, v in sorted((hist.get(key) or {}).items())][-45:]
         if len(series) >= 2:
             f["history"] = series
+    # Nightly hotel rate for every round trip (for the "include hotel" switch on the site)
+    from . import hotel_rates
+    rates = hotel_rates.load()
+    for f in out:
+        if f["trip"] == "RT" and f.get("dest_city") and f.get("nights"):
+            f["hotel_night"] = hotel_rates.nightly(rates, f["dest_city"], f.get("region"))
+    log(f"  hotel nightly rates: {sum(1 for f in out if (f.get('hotel_night') or {}).get('src') == 'city')} from real "
+        f"searches, {sum(1 for f in out if (f.get('hotel_night') or {}).get('src') == 'estimate')} estimated")
     log(f"  {sum(1 for f in out if f.get('by_month'))} deals with a by-month chart, "
         f"{sum(1 for f in out if f.get('history'))} with price history")
 

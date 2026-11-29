@@ -1,6 +1,7 @@
 {
 "Chicago|United States|2027-01-14|2027-01-21": {
 "adults": 2,
+"city_code": "CHI",
 "picks": [
 {
 "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdAm9i9iBnm9zm1XDaK7kudtuwI1AyNXOBXT8IlrtpOPIbikYo2G4CtQfDyJFLmraly-HFhMiaYK5SyIiuSOBZ8wnKGMa3jqKfAifMkaY-8UrLG64E2bYFEkaq2xNZuPfVDYaxP5A=s287-w287-h192-n-k-no-v1",
@@ -63,6 +64,7 @@
 },
 "Lagos|Nigeria|2027-05-15|2027-06-03": {
 "adults": 2,
+"city_code": "LOS",
 "picks": [
 {
 "image": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=yNAg_8Nn26igbPHPL7fUIg&cb_client=search.estubs.grass&w=287&h=192&yaw=180.7155&pitch=0&thumbfov=100&scale=2",
@@ -82,6 +84,7 @@
 },
 "Tampa|United States|2027-01-22|2027-01-24": {
 "adults": 2,
+"city_code": "TPA",
 "picks": [
 {
 "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeU8zMDpY6OUCXATFAdQn_X0ABNmw748aTWgY8e7y7KegB6vV8XAB-I9mIu_dBpY26C2r7a87BcDfo2OFGjJ4-5ftr2ihcKwf0cGTBJciWZZSL24N_7k8vw6DArK58ZmHQfOrXITA=s287-w287-h192-n-k-no-v1",

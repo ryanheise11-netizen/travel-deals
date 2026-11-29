@@ -27,6 +27,8 @@
   const state = { origins: new Set(), region: "", month: "", trip: "", len: "", sort: "score", max: 1500, nonstop: false, dealsOnly: false, savedOnly: false };
   // Saved trips live on this device only: { key: {price, city, origin, dest, trip, depart, return, saved_at} }
   let saved = store.get("saved", {});
+  // Settings: include a hotel in the price, and which level
+  const opts = Object.assign({ hotel: false, tier: "mid" }, store.get("opts", {}));
   const dkey = (d) => d.source === "Travelpayouts"
     ? [d.origin, d.dest_city || d.city, d.trip, d.depart || "", d.return || ""].join("_")
     : "rss_" + d.id;
@@ -107,6 +109,27 @@
   // Hotel prices are for one room for 2. Travelers share rooms two to a room.
   const rooms = () => Math.ceil(party / 2);
   const stayPP = (roomTotal) => (rooms() * roomTotal) / party;
+  const tierPick = () => (opts.tier === "budget" ? "Budget pick" : "Mid-range pick");
+  const tierName = () => (opts.tier === "budget" ? "budget" : "mid-range");
+  // Room price for the whole stay at the chosen level: the trip's own search if it has one, else the city's rate
+  function hotelFor(d) {
+    if (d.trip !== "RT" || !d.nights) return null;
+    const p = d.stay && d.stay.picks && d.stay.picks.find((x) => x.pick === tierPick());
+    if (p) return { room: p.total, night: p.per_night, src: "live", name: p.name };
+    const h = d.hotel_night; if (!h) return null;
+    const night = opts.tier === "budget" ? h.budget : h.mid;
+    return { room: night * d.nights, night, src: h.src };
+  }
+  const withHotel = (d) => opts.hotel && !!hotelFor(d);
+  const hotelPP = (d) => { const h = hotelFor(d); return h ? stayPP(h.room) : 0; };
+  const total = (d) => d.price + (withHotel(d) ? hotelPP(d) : 0);
+  const srcTxt = { live: "live price for your dates", city: "from recent searches there", estimate: "estimate" };
+  function hotelLine(d) {
+    if (!opts.hotel) return "";
+    if (!withHotel(d)) return `<div class="combo muted">${d.trip === "RT" ? "No hotel price yet. Flight only" : "One way, so flight only"}</div>`;
+    const h = hotelFor(d);
+    return `<div class="combo">✈️ ${money(d.price)} flight + 🏨 ${money(hotelPP(d))} hotel <span>${d.nights} night${d.nights === 1 ? "" : "s"} · ${tierName()} ~${money(h.night)}/night · ${srcTxt[h.src]}</span></div>`;
+  }
   function stayLinks(d) {
     if (!d.depart || !d.return) return "";
     const place = `${d.city}${d.country ? ", " + d.country : ""}`;
@@ -129,10 +152,11 @@
           <b>${esc(p.name)}</b>
           <span class="stay-sub">${p.rating ? `★ ${esc(p.rating)}${p.reviews ? ` (${Number(p.reviews).toLocaleString()})` : ""} · ` : ""}${money(p.per_night)}/night · ${money(p.total)} for ${n} nights</span></span>
         <span class="stay-pp">${money(stayPP(p.total))}<small>/person</small></span></a>`;
-    const total = d.price + stayPP(s.picks[0].total);
+    const tp = s.picks.find((x) => x.pick === tierPick()) || s.picks[0];
+    const total = d.price + stayPP(tp.total);
     return `<div class="stay"><div class="stay-head">Where to stay <span>${party === 1 ? "solo room" : `${rooms()} room${rooms() > 1 ? "s" : ""} for ${party}`}</span></div>
       ${s.picks.map((p, i) => pick(p, i === 0)).join("")}
-      <div class="trip-total">Flight + ${n} nights ≈ <b>${money(total)}</b> per person${party > 1 ? ` · ${money(total * party)} for ${party}` : ""}</div>
+      <div class="trip-total">Flight + ${n} nights (${esc(tp.pick.replace(" pick", "").toLowerCase())}) ≈ <b>${money(total)}</b> per person${party > 1 ? ` · ${money(total * party)} for ${party}` : ""}</div>
       ${stayLinks(d)}</div>`;
   }
 
@@ -164,9 +188,10 @@
         <button type="button" class="save-btn" data-save="${k}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Unsave" : "Save"} this trip">${isSaved ? "★" : "☆"}</button>
         <div class="tl">${badges(d)}${tl.join("")}</div>
         <div class="overlay"><div><div class="city">${esc(d.city)}</div><div class="country">${esc(d.country || d.dest_text || "")}</div></div>
-          <div class="price"><strong>${money(d.price)}</strong><span>${d.trip === "RT" ? "round trip" : "one way"}${party > 1 ? ` · ${money(d.price * party)} for ${party}` : " /person"}</span></div></div>
+          <div class="price"><strong>${money(total(d))}</strong><span>${withHotel(d) ? "flight + hotel" : d.trip === "RT" ? "round trip" : "one way"}${party > 1 ? ` · ${money(total(d) * party)} for ${party}` : " /person"}</span></div></div>
       </div>
       <div class="card-body">
+        ${hotelLine(d)}
         <div class="route">${esc(d.origin)} <span class="arrow">→</span> ${esc(d.dest || d.dest_city || d.city)}
           <span class="badge" style="margin-left:auto">${esc(d.source)}</span></div>
         ${isRss && d.headline ? `<div class="headline">${esc(d.headline)}</div>` : ""}
@@ -197,10 +222,11 @@
       ${d.photo ? `<div class="credit">${credit(d)}</div>` : ""}
       <div class="hero-body wrap">
         <div class="kicker"><span class="dot"></span>Best find this update</div>
-        <h1>${esc(d.city)} <em>for ${money(d.price)}</em></h1>
+        <h1>${esc(d.city)} <em>for ${money(total(d))}</em></h1>
+        ${withHotel(d) ? `<p class="hero-why">${money(d.price)} flight + ${money(hotelPP(d))} ${tierName()} hotel, per person</p>` : ""}
         <div class="hero-meta">
           <span>${esc(d.origin)} → ${esc(d.dest)} · ${d.trip === "RT" ? `${fmtDate(d.depart)}–${fmtDate(d.return)}` : `one way ${fmtDate(d.depart)}`}</span>
-          ${d.stay && d.stay.picks && d.stay.picks.length ? `<span>Flight + ${d.nights} nights ≈ <b>${money(d.price + stayPP(d.stay.picks[0].total))}</b>/person</span>` : ""}
+          ${!opts.hotel && d.stay && d.stay.picks && d.stay.picks.length ? `<span>Flight + ${d.nights} nights ≈ <b>${money(d.price + stayPP(d.stay.picks[0].total))}</b>/person</span>` : ""}
           ${d.airline_name ? `<span>${esc(d.airline_name)}</span>` : ""}${stopsTxt(d.stops) ? `<span>${esc(stopsTxt(d.stops))}</span>` : ""}
         </div>
         ${d.baseline && d.pct_below > 0 ? `<p class="hero-why">Usually about ${money(d.baseline)}. You save around ${money(d.baseline - d.price)} per person.</p>` : ""}
@@ -224,7 +250,7 @@
     if (state.region && d.region !== state.region) return false;
     if (state.month && (d.depart || "").slice(0, 7) !== state.month) return false;
     if (state.trip && d.trip !== state.trip) return false;
-    if (state.max < 1500 && d.price > state.max) return false;
+    if (state.max < 1500 && total(d) > state.max) return false;
     if (state.nonstop && d.stops !== 0) return false;
     if (state.dealsOnly && !(d.label === "deal" || d.label === "mistake")) return false;
     if (state.savedOnly && !saved[dkey(d)]) return false;
@@ -232,7 +258,7 @@
   }
   const SORTS = {
     score: (a, b) => b.score - a.score,
-    price: (a, b) => a.price - b.price,
+    price: (a, b) => total(a) - total(b),
     pct: (a, b) => (b.pct_below ?? -9) - (a.pct_below ?? -9),
     mile: (a, b) => (a.per_1000mi ?? 1e9) - (b.per_1000mi ?? 1e9),
     date: (a, b) => (a.depart || "9").localeCompare(b.depart || "9"),
@@ -244,8 +270,14 @@
     DATA.deals.forEach((d) => { counts[d.origin] = (counts[d.origin] || 0) + 1; });
     $("#f-origin").innerHTML = `<button type="button" class="chip" data-o="" aria-pressed="true">All airports</button>` +
       Object.keys(o).map((k) => `<button type="button" class="chip" data-o="${k}" aria-pressed="false">${k} <small>${counts[k] || 0}</small></button>`).join("") +
-      `<button type="button" class="chip saved-chip" id="f-saved" aria-pressed="false">★ Saved <small id="saved-n">0</small></button>`;
+      `<button type="button" class="chip saved-chip" id="f-saved" aria-pressed="false">★ Saved <small id="saved-n">0</small></button>` +
+      `<button type="button" class="chip" id="f-hotel" aria-pressed="${opts.hotel}" title="Include a hotel in the price (Settings ⚙︎)">🏨 + Hotel</button>`;
     $("#f-origin").addEventListener("click", (e) => {
+      if (e.target.closest("#f-hotel")) {
+        opts.hotel = !opts.hotel; applyOpts();
+        if (opts.hotel) toast(`Prices now include a ${tierName()} hotel. Change the level in Settings ⚙︎`);
+        return;
+      }
       if (e.target.closest("#f-saved")) {
         state.savedOnly = !state.savedOnly; $("#f-saved").setAttribute("aria-pressed", String(state.savedOnly)); update(); return;
       }
@@ -340,15 +372,15 @@
     list.forEach((d) => {
       if (d.lat == null) return;
       const k = d.dest_city || d.city;
-      if (!best[k] || d.price < best[k].price) best[k] = d;
+      if (!best[k] || total(d) < total(best[k])) best[k] = d;
     });
     const ranked = Object.values(best).sort((a, b) => b.score - a.score);
     ranked.forEach((d, i) => {
       // Price tags for deals and the top 20; small dots for the rest so the map stays readable
       const tag = d.label !== "fare" || i < 20;
-      const icon = L.divIcon({ className: "", html: tag ? `<span class="pin ${d.label}">${money(d.price)}</span>` : `<span class="dot-pin"></span>`, iconSize: [0, 0] });
+      const icon = L.divIcon({ className: "", html: tag ? `<span class="pin ${d.label}">${money(total(d))}</span>` : `<span class="dot-pin"></span>`, iconSize: [0, 0] });
       L.marker([d.lat, d.lon], { icon, riseOnHover: true, zIndexOffset: d.label === "fare" ? 0 : 500 })
-        .bindPopup(`<b>${esc(d.city)}</b> · ${esc(d.country || "")}<br>${esc(d.origin)} → ${esc(d.dest || d.dest_city || "")} · ${money(d.price)} ${d.trip === "RT" ? "round trip" : "one way"}
+        .bindPopup(`<b>${esc(d.city)}</b> · ${esc(d.country || "")}<br>${esc(d.origin)} → ${esc(d.dest || d.dest_city || "")} · ${money(total(d))} ${withHotel(d) ? "flight + hotel" : d.trip === "RT" ? "round trip" : "one way"}
           ${d.depart ? `<br>${fmtDate(d.depart)}${d.return ? " – " + fmtDate(d.return) : ""}` : ""}
           ${d.pct_below != null && d.pct_below > 0 ? `<br><b style="color:#12a463">${Math.round(d.pct_below * 100)}% below normal</b>` : ""}
           <br><a href="#" data-open="${esc(dkey(d))}">Details</a> · <a href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener">${bookLabel(d)} ↗</a>`)
@@ -446,12 +478,14 @@
       d.airline_name && ["Airline", esc(d.airline_name)],
       stopsTxt(d.stops) && ["Stops", esc(stopsTxt(d.stops)) + (d.duration_min ? ` · ${esc(dur(d.duration_min))} outbound` : "")],
       d.miles && ["Distance", `${Math.round(d.miles).toLocaleString()} miles each way${d.per_1000mi ? ` · ${money(d.per_1000mi)} per 1,000 mi` : ""}`],
-      ["Price", `${money(d.price)} per person${party > 1 ? ` · ${money(d.price * party)} for ${party}` : ""}${d.verified ? " · ✓ live Google Flights price" : d.source === "Travelpayouts" ? " · cached from recent searches" : ""}`],
+      withHotel(d) && ["Hotel", `${money(hotelPP(d))} per person · ${tierName()} ~${money(hotelFor(d).night)}/night × ${d.nights} · ${rooms()} room${rooms() > 1 ? "s" : ""} for ${party} · ${srcTxt[hotelFor(d).src]}`],
+      withHotel(d) && ["Total", `<b>${money(total(d))} per person</b>${party > 1 ? ` · ${money(total(d) * party)} for ${party}` : ""}`],
+      ["Flight", `${money(d.price)} per person${party > 1 ? ` · ${money(d.price * party)} for ${party}` : ""}${d.verified ? " · ✓ live Google Flights price" : d.source === "Travelpayouts" ? " · cached from recent searches" : ""}`],
     ].filter(Boolean);
     return `<div class="sheet-hero">${media(d, true)}
         <button type="button" class="sheet-close" data-close aria-label="Close">✕</button>
         <div class="overlay"><div><div class="city">${esc(d.city)}</div><div class="country">${esc(d.country || d.dest_text || "")}</div></div>
-          <div class="price"><strong>${money(d.price)}</strong><span>${d.trip === "RT" ? "round trip" : "one way"} /person</span></div></div></div>
+          <div class="price"><strong>${money(total(d))}</strong><span>${withHotel(d) ? "flight + hotel" : d.trip === "RT" ? "round trip" : "one way"} /person</span></div></div></div>
       <div class="sheet-body">
         <div class="verdict ${v.cls}">${v.txt}${d.pct_below != null && d.pct_below > 0.04 ? ` · ${Math.round(d.pct_below * 100)}% below normal` : ""}</div>
         <p class="why">${why(d)}</p>
@@ -524,13 +558,28 @@
     if (op && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(op.dataset.open); }
   });
 
+  // ---- settings ----
+  function applyOpts(rerender = true) {
+    store.set("opts", opts);
+    $("#opt-hotel").checked = opts.hotel;
+    document.querySelectorAll('input[name="tier"]').forEach((r) => { r.checked = r.value === opts.tier; });
+    $("#opt-tier-set").disabled = !opts.hotel;
+    const chip = $("#f-hotel"); if (chip) chip.setAttribute("aria-pressed", String(opts.hotel));
+    $(".range span").firstChild.textContent = opts.hotel ? "Max flight + hotel " : "Max price ";
+    if (rerender && DATA) { renderHero(DATA.deals); update(false); if (openKey) openDetail(openKey); }
+  }
+  $("#open-settings").addEventListener("click", () => $("#settings").showModal());
+  $("#settings").addEventListener("click", (e) => { if (e.target === e.currentTarget) $("#settings").close(); });
+  $("#opt-hotel").addEventListener("change", (e) => { opts.hotel = e.target.checked; applyOpts(); });
+  document.querySelectorAll('input[name="tier"]').forEach((r) => r.addEventListener("change", () => { opts.tier = r.value; applyOpts(); }));
+
   $("#more").addEventListener("click", () => { shown += PAGE; update(false); });
 
   fetch("data/deals.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((data) => {
       DATA = data;
-      renderStatus(); buildFilters(); bindParty(); renderHero(DATA.deals); update();
+      renderStatus(); buildFilters(); bindParty(); applyOpts(false); renderHero(DATA.deals); update();
       toTop();
       const shared = new URLSearchParams(location.search).get("trip");
       if (shared) { if (byKey(shared)) openDetail(shared); else toast("That trip isn't listed any more. Fares change fast. Here's what's cheap now."); }

@@ -2,9 +2,10 @@
 
 Shares the SerpApi free plan (250/month) with flight checks: BudgetGuard allows
 SERPAPI_HOTELS_PER_DAY hotel searches a day (default 4; one run every 2 days). One search returns many
-properties; we keep up to two picks:
-  - "Budget pick": cheapest place rated 4.0+ (search is filtered to 4.0+ and sorted by price)
-  - "Best rated value": highest rating among places within 1.6x of the budget pick
+properties (3-4 star, rated 4.0+, Google's default order); we keep up to three picks:
+  - "Budget pick": the cheapest
+  - "Mid-range pick": the middle price (what a normal, decent hotel costs there)
+  - "Best rated value": highest rating among places within 1.3x of the mid-range price
 Results are cached 7 days per city + dates (data/hotels_cache.json), so a trip that
 stays on the site keeps its stay info without new searches.
 
@@ -81,8 +82,8 @@ def search(city: str, country: str, checkin: str, checkout: str) -> dict:
         "currency": "USD",
         "gl": "us",
         "hl": "en",
-        "sort_by": "3",   # lowest price
-        "rating": "8",    # 4.0+ only, so "cheapest" isn't a dump
+        "hotel_class": "3,4",  # mid-range hotels, not hostels or luxury
+        "rating": "8",         # 4.0+ only, so "cheapest" isn't a dump
         "api_key": SERPAPI_KEY,
     }
     return http.get_json(SEARCH, params, timeout=60)
@@ -94,15 +95,20 @@ def parse(resp: dict, city: str, country: str, checkin: str, checkout: str) -> d
            "search_url": google_hotels_url(city, country, checkin, checkout)}
     if not props:
         return out
-    budget = min(props, key=lambda x: x["total"])
+    by_price = sorted(props, key=lambda x: x["total"])
+    budget = by_price[0]
     budget["pick"] = "Budget pick"
     out["picks"].append(budget)
-    pool = [x for x in props if x is not budget and x["total"] <= budget["total"] * 1.6 and x.get("rating")]
-    if pool:
-        best = max(pool, key=lambda x: (x["rating"], x.get("reviews") or 0))
-        if (best.get("rating") or 0) > (budget.get("rating") or 0):
-            best["pick"] = "Best rated value"
-            out["picks"].append(best)
+    if len(by_price) >= 3:
+        mid = by_price[len(by_price) // 2]
+        mid["pick"] = "Mid-range pick"
+        out["picks"].append(mid)
+        pool = [x for x in props if x is not budget and x is not mid and x["total"] <= mid["total"] * 1.3 and x.get("rating")]
+        if pool:
+            best = max(pool, key=lambda x: (x["rating"], x.get("reviews") or 0))
+            if (best.get("rating") or 0) > max(budget.get("rating") or 0, mid.get("rating") or 0):
+                best["pick"] = "Best rated value"
+                out["picks"].append(best)
     return out
 
 
@@ -120,13 +126,16 @@ def apply(deal: dict, stay: dict) -> None:
 def enrich(deals: list[dict], guard, allow_paid: bool = True, log=print) -> int:
     """Attach stays to round trips. Cached results are free; new searches only for the
     best live-verified trips, within the guard's daily hotel allowance."""
+    from . import hotel_rates
     cache = load()
+    rates = hotel_rates.load()
     made = 0
     eligible = [d for d in deals if d.get("trip") == "RT" and d.get("depart") and d.get("return")
                 and d.get("city") and 2 <= (d.get("nights") or 0) <= 21]
     for d in eligible:  # free re-use first
         k = stay_key(d["city"], d.get("country", ""), d["depart"], d["return"])
         if k in cache:
+            cache[k].setdefault("city_code", d["dest_city"])
             apply(d, cache[k])
     if allow_paid and SERPAPI_KEY:
         if guard.account_left is None:
@@ -145,12 +154,17 @@ def enrich(deals: list[dict], guard, allow_paid: bool = True, log=print) -> int:
                 guard.record("hotel")
                 made += 1
             cache[k] = parse(resp, d["city"], d.get("country", ""), d["depart"], d["return"])
+            cache[k]["city_code"] = d["dest_city"]
             apply(d, cache[k])
             p = cache[k]["picks"]
             log(f"  Hotels {d['city']} {d['depart']}→{d['return']}: "
                 + (f"{p[0]['name']} ${p[0]['total']} total (${p[0]['per_night']}/night)" if p else "no properties"))
         guard.save()
     save(cache)
+    for v in cache.values():  # every real search teaches us what hotels cost in that city
+        if v.get("city_code"):
+            hotel_rates.record(rates, v["city_code"], v)
+    hotel_rates.save(rates)
     with_stay = sum(1 for d in deals if d.get("stay"))
     log(f"  Hotels: {made} new search(es), {with_stay} trip(s) with a stay price")
     return made
