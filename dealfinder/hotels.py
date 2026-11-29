@@ -24,6 +24,12 @@ CACHE_FILE = DATA_DIR / "hotels_cache.json"
 TTL = 7 * 86400
 SEARCH = "https://serpapi.com/search.json"
 ADULTS = 2
+MIN_PER_NIGHT = 25   # below this it's almost always a listing error or a dorm bed
+MIN_REVIEWS = 15     # a 4.5 from 3 reviews isn't a real rating
+
+
+def plausible(p: dict) -> bool:
+    return (p.get("per_night") or 0) >= MIN_PER_NIGHT and (p.get("reviews") or 0) >= MIN_REVIEWS
 
 
 def stay_key(city: str, country: str, checkin: str, checkout: str) -> str:
@@ -83,7 +89,7 @@ def search(city: str, country: str, checkin: str, checkout: str) -> dict:
 
 
 def parse(resp: dict, city: str, country: str, checkin: str, checkout: str) -> dict:
-    props = [x for x in (_pick(p, city, country, checkin, checkout) for p in resp.get("properties") or []) if x]
+    props = [x for x in (_pick(p, city, country, checkin, checkout) for p in resp.get("properties") or []) if x and plausible(x)]
     out = {"t": int(time.time()), "adults": ADULTS, "picks": [],
            "search_url": google_hotels_url(city, country, checkin, checkout)}
     if not props:
@@ -102,6 +108,9 @@ def parse(resp: dict, city: str, country: str, checkin: str, checkout: str) -> d
 
 def apply(deal: dict, stay: dict) -> None:
     if not stay or not stay.get("picks"):
+        return
+    stay = {**stay, "picks": [p for p in stay["picks"] if plausible(p)]}  # also cleans older cached results
+    if not stay["picks"]:
         return
     deal["stay"] = {"adults": stay["adults"], "picks": stay["picks"], "search_url": stay["search_url"],
                     "checked_at": stay["t"]}
