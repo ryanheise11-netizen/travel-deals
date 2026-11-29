@@ -29,5 +29,36 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2027-01-28&checkout=2027-02-04&adults=2&hl=en&gl=us&curr=USD",
 "t": 1795974756
+},
+"Tampa|United States|2027-01-22|2027-01-24": {
+"adults": 2,
+"picks": [
+{
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeU8zMDpY6OUCXATFAdQn_X0ABNmw748aTWgY8e7y7KegB6vV8XAB-I9mIu_dBpY26C2r7a87BcDfo2OFGjJ4-5ftr2ihcKwf0cGTBJciWZZSL24N_7k8vw6DArK58ZmHQfOrXITA=s287-w287-h192-n-k-no-v1",
+"link": "https://www.ihg.com/holidayinn/hotels/us/en/tampa/tpafa/hoteldetail?cm_mmc=GoogleMaps-_-HI-_-US-_-TPAFA",
+"name": "Holiday Inn Tampa North by IHG",
+"per_night": 115,
+"pick": "Budget pick",
+"rating": 4.1,
+"reviews": 331,
+"stars": 3,
+"total": 231,
+"type": "hotel"
+},
+{
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcVZUf15OmKUTicMEjDPYFBZ4ZYnFVW5JAsVIFgptMptmHTecDPsy32NBC_-w0Y58QCeIniQGa3MZRXbYTIzVNFtENtHUp6emhikcmcbgdQBzODNMufHjSmuTSFp-jcBG9jYmsLCA=s287-w287-h192-n-k-no-v1",
+"link": "https://www.ihg.com/holidayinnexpress/hotels/us/en/tampa/tpabd/hoteldetail?cm_mmc=GoogleMaps-_-EX-_-US-_-TPABD",
+"name": "Holiday Inn Express & Suites Tampa-I-75 @ Bruce B. Downs by IHG",
+"per_night": 132,
+"pick": "Best rated value",
+"rating": 4.6,
+"reviews": 1356,
+"stars": 3,
+"total": 264,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Tampa%2C+United+States&checkin=2027-01-22&checkout=2027-01-24&adults=2&hl=en&gl=us&curr=USD",
+"t": 1795974856
 }
 }
