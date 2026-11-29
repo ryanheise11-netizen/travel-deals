@@ -71,6 +71,9 @@ SERPAPI_PER_DAY = 7             # verifications per day
 SERPAPI_REVERIFY_HOURS = 48
 
 # --- Alerts ------------------------------------------------------------------
+# OFF by default. Set to True to get a GitHub Issue (and an email / GitHub-app push)
+# for standout deals. Nothing is sent while this is False.
+ALERTS_ENABLED = False
 ALERT_SCORE = 80
 
 # --- RSS feeds (checked 2026-11-29) ------------------------------------------

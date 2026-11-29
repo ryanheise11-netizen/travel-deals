@@ -178,8 +178,12 @@ def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
                                                          separators=(",", ":")))
 
     from . import alerts
+    from .config import ALERTS_ENABLED
     log("== Alerts")
-    alerts.send(deals, threshold=getattr(args, "alert_score", None) or alerts.ALERT_SCORE, log=log)
+    if ALERTS_ENABLED:
+        alerts.send(deals, threshold=getattr(args, "alert_score", None) or alerts.ALERT_SCORE, log=log)
+    else:
+        log("  Alerts are turned off (ALERTS_ENABLED = False in dealfinder/config.py)")
 
     print(f"\n== Top 25 of {len(deals)} (labels: {meta['counts']['deals']} deals, "
           f"{meta['counts']['mistakes']} possible mistake fares)")
