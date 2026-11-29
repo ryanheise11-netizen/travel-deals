@@ -114,8 +114,10 @@
     const pool = list.filter((d) => d.source === "Travelpayouts");
     // Prefer an international deal with a photo for the cover ("Japan for $500" energy)
     const intl = (x) => x.region !== "USA & Canada";
-    const d = pool.find((x) => x.photo && x.label !== "fare" && intl(x)) || pool.find((x) => x.photo && x.label !== "fare")
-      || pool.find((x) => x.photo) || pool[0];
+    // ...and a live-verified one first, since cached quotes are often already gone.
+    const good = (x) => x.photo && x.label !== "fare";
+    const d = pool.find((x) => good(x) && x.verified && intl(x)) || pool.find((x) => good(x) && x.verified)
+      || pool.find((x) => good(x) && intl(x)) || pool.find(good) || pool.find((x) => x.photo) || pool[0];
     const hero = $("#hero");
     if (!d) { hero.innerHTML = `<div class="hero-skeleton">No fares yet. Check back after the next run.</div>`; return; }
     const pct = d.pct_below != null && d.pct_below > 0 ? `${Math.round(d.pct_below * 100)}% below normal` : "";
