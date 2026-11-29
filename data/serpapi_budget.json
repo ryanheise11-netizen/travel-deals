@@ -1,0 +1,69 @@
+{
+ "month": "2026-11",
+ "used": 4,
+ "days": {
+  "2026-11-29": 4
+ },
+ "verified": {
+  "MSP-CUN-RT-2026-12-12-2026-12-15": {
+   "t": 1795972800,
+   "result": {
+    "price": 515,
+    "airline": "American",
+    "stops": 1,
+    "duration_min": 505,
+    "typical_range": [
+     430,
+     640
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTEyagcIARIDTVNQcgcIARIDQ1VOGh4SCjIwMjYtMTItMTVqBwgBEgNDVU5yBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-CUN-RT-2026-12-11-2026-12-12": {
+   "t": 1795972801,
+   "result": {
+    "price": 537,
+    "airline": "Sun Country Airlines",
+    "stops": 0,
+    "duration_min": 249,
+    "typical_range": [
+     430,
+     640
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTExagcIARIDTVNQcgcIARIDQ1VOGh4SCjIwMjYtMTItMTJqBwgBEgNDVU5yBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "ORD-FLL-RT-2027-01-28-2027-02-04": {
+   "t": 1795973125,
+   "result": {
+    "price": 88,
+    "airline": "Frontier",
+    "stops": 0,
+    "duration_min": 206,
+    "typical_range": [
+     70,
+     165
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTI4agcIARIDT1JEcgcIARIDRkxMGh4SCjIwMjctMDItMDRqBwgBEgNGTExyBwgBEgNPUkRAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "ORD-MSP-OW-2026-12-29-": {
+   "t": 1795973127,
+   "result": {
+    "price": 59,
+    "airline": "Sun Country Airlines",
+    "stops": 0,
+    "duration_min": 106,
+    "typical_range": [
+     55,
+     150
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTI5agcIARIDT1JEcgcIARIDTVNQQAFIAXABmAEC&tfu=EgIIAg"
+   }
+  }
+ }
+}

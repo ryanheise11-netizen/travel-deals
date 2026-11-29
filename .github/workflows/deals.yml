@@ -1,0 +1,74 @@
+name: Find deals & publish site
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours (UTC). Off the top of the hour = fewer delays.
+  workflow_dispatch:
+    inputs:
+      alert_score:
+        description: "Alert threshold override (leave blank for default 80; use e.g. 20 to test alerts)"
+        required: false
+        default: ""
+      no_verify:
+        description: "Skip SerpApi live checks this run (saves budget)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write     # commit price history back to the repo
+  pages: write        # publish GitHub Pages
+  id-token: write     # required by deploy-pages
+  issues: write       # deal alerts (phase 5)
+
+concurrency:
+  group: deals
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python tests/test_scoring.py
+
+      - name: Fetch, score, verify, write site data
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.alert_score }}" ]; then ARGS="$ARGS --alert-score ${{ inputs.alert_score }}"; fi
+          if [ "${{ inputs.no_verify }}" = "true" ]; then ARGS="$ARGS --no-verify"; fi
+          python -m dealfinder.run $ARGS
+
+      - name: Commit price history & data
+        run: |
+          git config user.name "deal-finder-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site/data
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "data: update deals $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase --autostash || true
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,159 @@
+"""Travelpayouts / Aviasales Data API: broad, cheap sweep of cached prices.
+
+Docs (read 2026-11-29): support.travelpayouts.com/hc/en-us/articles/203956163
+  GET /aviasales/v3/prices_for_dates   origin-only = "everywhere"
+  GET /aviasales/v3/grouped_prices     group_by=month → monthly minimums (baseline bootstrap)
+Defaults are currency=RUB and market=ru, so both are always set explicitly.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import time
+
+from . import http
+from .config import DATA_DIR, MONTHS_AHEAD, ORIGINS, TRAVELPAYOUTS_TOKEN
+
+API = "https://api.travelpayouts.com/aviasales/v3"
+BASELINE_CACHE = DATA_DIR / "tp_baselines.json"
+BASELINE_TTL = 7 * 86400
+
+
+def _headers() -> dict:
+    if not TRAVELPAYOUTS_TOKEN:
+        raise RuntimeError("TRAVELPAYOUTS_TOKEN is not set")
+    return {"X-Access-Token": TRAVELPAYOUTS_TOKEN}
+
+
+def months(n: int = MONTHS_AHEAD, today: dt.date | None = None) -> list[str]:
+    """Departure months to sweep: from next month (this month's near-term fares are
+    rarely deals and mostly gone) up to n months out. Includes the current month if
+    it's still early (before the 20th)."""
+    today = today or dt.date.today()
+    out = []
+    y, m = today.year, today.month
+    if today.day < 20:
+        out.append(f"{y:04d}-{m:02d}")
+    while len(out) < n:
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+        out.append(f"{y:04d}-{m:02d}")
+    return out
+
+
+def _normalize(row: dict, origin: str, one_way: bool) -> dict | None:
+    try:
+        price = float(row["price"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    dep = (row.get("departure_at") or "")[:10]
+    ret = (row.get("return_at") or "")[:10] if not one_way else ""
+    if not dep or (not one_way and not ret):
+        return None
+    link = row.get("link") or ""
+    return {
+        "source": "Travelpayouts",
+        "origin": row.get("origin_airport") or origin,
+        "origin_group": origin,
+        "dest": row.get("destination_airport") or row.get("destination"),
+        "dest_city": row.get("destination"),
+        "trip": "OW" if one_way else "RT",
+        "price": round(price),
+        "depart": dep,
+        "return": ret,
+        "airline": row.get("airline") or "",
+        "flight_number": str(row.get("flight_number") or ""),
+        "stops": row.get("transfers"),
+        "return_stops": row.get("return_transfers") if not one_way else None,
+        "duration_min": row.get("duration_to") or row.get("duration"),
+        "link": f"https://www.aviasales.com{link}" if link.startswith("/") else link,
+        "verified": False,
+    }
+
+
+def sweep_origin(origin: str, month: str, one_way: bool, limit: int = 1000) -> list[dict]:
+    params = {
+        "origin": origin,
+        "departure_at": month,
+        "one_way": "true" if one_way else "false",
+        "direct": "false",
+        "sorting": "price",
+        "unique": "false",
+        "currency": "usd",
+        "market": "us",
+        "limit": limit,
+        "page": 1,
+    }
+    data = http.get_json(f"{API}/prices_for_dates", params, _headers())
+    if not data.get("success", True):
+        raise RuntimeError(f"Travelpayouts error: {str(data)[:200]}")
+    rows = data.get("data") or []
+    out = []
+    for r in rows:
+        n = _normalize(r, origin, one_way)
+        if n:
+            out.append(n)
+    return out
+
+
+def sweep(origins: list[str] | None = None, month_list: list[str] | None = None,
+          log=print) -> list[dict]:
+    """Every origin × month × (round trip, one way). ~90 calls; rate limit is 600/min."""
+    origins = origins or list(ORIGINS)
+    month_list = month_list or months()
+    fares: list[dict] = []
+    for o in origins:
+        count = 0
+        for m in month_list:
+            for ow in (False, True):
+                try:
+                    got = sweep_origin(o, m, ow)
+                    fares.extend(got)
+                    count += len(got)
+                except Exception as e:  # keep going; one bad call shouldn't kill the run
+                    log(f"  ! Travelpayouts {o} {m} {'OW' if ow else 'RT'}: {e}")
+                time.sleep(0.15)
+        log(f"  Travelpayouts {o}: {count} fares")
+    return fares
+
+
+# --- Baseline bootstrap ---------------------------------------------------------
+
+def _load_cache() -> dict:
+    if BASELINE_CACHE.exists():
+        return json.loads(BASELINE_CACHE.read_text())
+    return {}
+
+
+def monthly_minimums(origin: str, dest_city: str, one_way: bool, cache: dict) -> list[float]:
+    """Cheapest cached price for each upcoming month on this route. Cached for 7 days."""
+    key = f"{origin}-{dest_city}-{'OW' if one_way else 'RT'}"
+    hit = cache.get(key)
+    if hit and time.time() - hit["t"] < BASELINE_TTL:
+        return hit["prices"]
+    params = {"origin": origin, "destination": dest_city, "group_by": "month",
+              "currency": "usd", "market": "us", "direct": "false"}
+    if not one_way:
+        # grouped_prices treats a missing return_at as one-way; trip duration
+        # bounds force round-trip results.
+        params.update({"min_trip_duration": 2, "max_trip_duration": 30})
+    try:
+        data = http.get_json(f"{API}/grouped_prices", params, _headers())
+        rows = (data.get("data") or {}).values()
+        prices = sorted(float(r["price"]) for r in rows if r.get("price"))
+    except Exception:
+        prices = []
+    cache[key] = {"t": int(time.time()), "prices": prices}
+    return prices
+
+
+def bootstrap_baselines(routes: list[tuple[str, str, bool]], log=print) -> dict:
+    """routes: (origin, dest_city, one_way). Returns {route_key: [monthly mins]}."""
+    cache = _load_cache()
+    out = {}
+    for origin, dest_city, ow in routes:
+        out[f"{origin}-{dest_city}-{'OW' if ow else 'RT'}"] = monthly_minimums(origin, dest_city, ow, cache)
+        time.sleep(0.1)
+    BASELINE_CACHE.write_text(json.dumps(cache, separators=(",", ":")))
+    return out

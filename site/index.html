@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSP Deals</title>
+<meta name="description" content="Cheap trips from Minneapolis, Rochester and La Crosse, scored against each route's normal price.">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111114" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Always open at the top of the page, on load AND on reload / back-forward cache.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a href="#" class="wordmark" aria-label="MSP Deals, back to top">MSP<span>Deals</span></a>
+    <div class="party" role="group" aria-label="Number of travelers">
+      <span class="party-label"><span class="pl-long">Travelers</span><span class="pl-short" aria-hidden="true">👥</span></span>
+      <button data-n="1" aria-pressed="true">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-live="polite">
+    <div class="hero-skeleton">Loading this morning's fares…</div>
+  </section>
+
+  <div class="wrap status-line" id="status"></div>
+
+  <section class="wrap section" id="mistakes-section" hidden>
+    <div class="section-head">
+      <h2><span class="siren" aria-hidden="true"></span>Mistake fare alerts</h2>
+      <p>60%+ below this route's normal price. These usually vanish within hours, and airlines sometimes cancel them. Don't book non-refundable hotels until the ticket is confirmed.</p>
+    </div>
+    <div class="grid" id="mistakes"></div>
+  </section>
+
+  <section class="wrap section" id="deals-section">
+    <div class="section-head">
+      <h2>Top deals right now</h2>
+      <p id="deals-sub">Ranked by how far below normal they are, with a boost for nonstops and long hauls.</p>
+    </div>
+
+    <form class="filters" id="filters" onsubmit="return false">
+      <div class="chips" role="group" aria-label="Departure airport" id="f-origin"></div>
+      <button type="button" class="more-filters" id="f-toggle" aria-expanded="false" aria-controls="f-row">Filters &amp; sort <span id="f-active"></span></button>
+      <div class="filter-row" id="f-row">
+        <label>Region<select id="f-region"><option value="">Anywhere</option></select></label>
+        <label>Month<select id="f-month"><option value="">Any month</option></select></label>
+        <label>Trip<select id="f-trip">
+          <option value="">Round trip &amp; one way</option><option value="RT">Round trip</option><option value="OW">One way</option>
+        </select></label>
+        <label>Length<select id="f-len">
+          <option value="">Any length</option><option value="2-4">Weekend (2–4 nights)</option>
+          <option value="5-9">About a week (5–9)</option><option value="10-16">Long (10–16)</option><option value="17-99">Very long (17+)</option>
+        </select></label>
+        <label>Sort<select id="f-sort">
+          <option value="score">Best deal</option><option value="price">Cheapest</option>
+          <option value="pct">% below normal</option><option value="mile">$ per 1,000 mi</option><option value="date">Soonest</option>
+        </select></label>
+        <label class="range"><span>Max price <output id="f-max-out">any</output> per person</span>
+          <input type="range" id="f-max" min="50" max="1500" step="25" value="1500"></label>
+        <label class="toggle"><input type="checkbox" id="f-nonstop"> Nonstop only</label>
+        <label class="toggle"><input type="checkbox" id="f-deals"> Deals only (30%+ off)</label>
+        <button type="button" class="reset" id="f-reset">Reset</button>
+      </div>
+    </form>
+
+    <p class="result-count" id="count" aria-live="polite"></p>
+    <div class="grid" id="deals"></div>
+    <button class="more" id="more" hidden>Show more</button>
+  </section>
+
+  <section class="wrap section" id="rss-section" hidden>
+    <div class="section-head">
+      <h2>Spotted by deal sites</h2>
+      <p>Hand-picked fares from deal blogs that depart our airports or nearby hubs. Dates are flexible. Open the post for the date grid.</p>
+    </div>
+    <div class="grid compact" id="rss"></div>
+  </section>
+
+  <section class="section map-section">
+    <div class="wrap section-head">
+      <h2>Where the deals are</h2>
+      <p>Pins show the deals that match your filters. Tap one for the price.</p>
+    </div>
+    <div id="map" role="region" aria-label="Map of deals"></div>
+  </section>
+
+  <section class="wrap section about" id="about">
+    <h2>How this works</h2>
+    <div class="about-grid">
+      <div><h3>Where prices come from</h3><p><b>Travelpayouts / Aviasales</b> cached fares (real searches from the past few days) are swept every 6 hours from MSP, RST, LSE, ORD and DSM, 9 months out. The best candidates are then re-checked with <b>live Google Flights prices via SerpApi</b> (✓ Live). Deals with a <b>Cached</b> badge may have changed. Blog deals come from public RSS feeds.</p></div>
+      <div><h3>What "% below normal" means</h3><p>Each route's typical price comes from Google's typical range for live-checked fares, our own price history once a route has 5+ days of it, or otherwise that route's monthly lows. With fewer than 3 data points we show no percentage at all. 30%+ is a <b>deal</b>. 60%+ against a solid baseline is a <b>possible mistake fare</b>.</p></div>
+      <div><h3>Per person and $/1,000 mi</h3><p>Prices are per person in USD. The traveler toggle multiplies them for your group, but the cheapest fare bucket often has only a few seats, so 4 tickets can cost more than 4×. <b>$ per 1,000 miles</b> uses the great-circle distance (both ways for round trips), so a $600 Tokyo trip and a $150 Denver trip can be compared fairly.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p id="footer-meta"></p>
+  <p>Photos from <a href="https://unsplash.com/?utm_source=msp_deals&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>, credited on each card. Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Personal, non-commercial project. Prices aren't guaranteed. Always confirm on the booking site.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
