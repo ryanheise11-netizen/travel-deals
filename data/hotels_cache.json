@@ -1,4 +1,35 @@
 {
+"Chicago|United States|2027-01-14|2027-01-21": {
+"adults": 2,
+"picks": [
+{
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdAm9i9iBnm9zm1XDaK7kudtuwI1AyNXOBXT8IlrtpOPIbikYo2G4CtQfDyJFLmraly-HFhMiaYK5SyIiuSOBZ8wnKGMa3jqKfAifMkaY-8UrLG64E2bYFEkaq2xNZuPfVDYaxP5A=s287-w287-h192-n-k-no-v1",
+"link": "http://thevillatoscana.com/",
+"name": "The Villa Toscana Guest House",
+"per_night": 60,
+"pick": "Budget pick",
+"rating": 4.6,
+"reviews": 218,
+"stars": 2,
+"total": 417,
+"type": "hotel"
+},
+{
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcDXRJtl_fnJRxYnJYRR5c335MvMANCdZvnMZ3-Q66QHT2OcL8j7M7tx7k2hOYE2HSiehyS1913XMeheh1GxhNI8pqIHqJ5APLeLWMMpVOeZcblszs8W1ltuGos3vqgkf_5TXwr76-LlhHc=s287-w287-h192-n-k-no-v1",
+"link": "https://www.dorothysguesthouse.com/",
+"name": "Dorothy's",
+"per_night": 95,
+"pick": "Best rated value",
+"rating": 4.7,
+"reviews": 136,
+"stars": 2,
+"total": 666,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Chicago%2C+United+States&checkin=2027-01-14&checkout=2027-01-21&adults=2&hl=en&gl=us&curr=USD",
+"t": 1795976093
+},
 "Fort Lauderdale|United States|2027-01-28|2027-02-04": {
 "adults": 2,
 "picks": [
@@ -29,6 +60,25 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2027-01-28&checkout=2027-02-04&adults=2&hl=en&gl=us&curr=USD",
 "t": 1795974756
+},
+"Lagos|Nigeria|2027-05-15|2027-06-03": {
+"adults": 2,
+"picks": [
+{
+"image": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=yNAg_8Nn26igbPHPL7fUIg&cb_client=search.estubs.grass&w=287&h=192&yaw=180.7155&pitch=0&thumbfov=100&scale=2",
+"link": "https://www.google.com/travel/search?q=hotels+in+Lagos%2C+Nigeria&checkin=2027-05-15&checkout=2027-06-03&adults=2&hl=en&gl=us&curr=USD",
+"name": "Ade Super Hotel",
+"per_night": 4,
+"pick": "Budget pick",
+"rating": 5,
+"reviews": 1,
+"stars": 3,
+"total": 83,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Lagos%2C+Nigeria&checkin=2027-05-15&checkout=2027-06-03&adults=2&hl=en&gl=us&curr=USD",
+"t": 1795976091
 },
 "Tampa|United States|2027-01-22|2027-01-24": {
 "adults": 2,

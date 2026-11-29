@@ -1,8 +1,8 @@
 {
  "month": "2026-11",
- "used": 9,
+ "used": 14,
  "days": {
-  "2026-11-29": 7
+  "2026-11-29": 10
  },
  "verified": {
   "MSP-CUN-RT-2026-12-12-2026-12-15": {
@@ -109,9 +109,54 @@
     "price_level": "typical",
     "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTIyagcIARIDTVNQcgcIARIDVFBBGh4SCjIwMjctMDEtMjRqBwgBEgNUUEFyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
    }
+  },
+  "MSP-LOS-RT-2027-05-15-2027-06-03": {
+   "t": 1795976086,
+   "result": {
+    "price": 1302,
+    "airline": "Ethiopian, United",
+    "stops": 2,
+    "duration_min": 2130,
+    "typical_range": [
+     1500,
+     2250
+    ],
+    "price_level": "low",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTA1LTE1agcIARIDTVNQcgcIARIDTE9TGh4SCjIwMjctMDYtMDNqBwgBEgNMT1NyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-MIA-RT-2027-01-16-2027-01-19": {
+   "t": 1795976088,
+   "result": {
+    "price": 260,
+    "airline": "Frontier",
+    "stops": 1,
+    "duration_min": 554,
+    "typical_range": [
+     180,
+     295
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTE2agcIARIDTVNQcgcIARIDTUlBGh4SCjIwMjctMDEtMTlqBwgBEgNNSUFyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-ORD-RT-2027-01-14-2027-01-21": {
+   "t": 1795976089,
+   "result": {
+    "price": 246,
+    "airline": "Frontier",
+    "stops": 1,
+    "duration_min": 543,
+    "typical_range": [
+     155,
+     310
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDTVNQcgcIARIDT1JEGh4SCjIwMjctMDEtMjFqBwgBEgNPUkRyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
   }
  },
  "hotel_days": {
-  "2026-11-29": 2
+  "2026-11-29": 4
  }
 }
