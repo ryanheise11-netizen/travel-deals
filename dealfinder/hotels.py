@@ -29,6 +29,13 @@ MIN_PER_NIGHT = 25   # below this it's almost always a listing error or a dorm b
 MIN_REVIEWS = 15     # a 4.5 from 3 reviews isn't a real rating
 
 
+# Amenities worth showing on a card, Booking.com-style (Google lists 20-40 per hotel)
+PERKS = [("Free breakfast", ["free breakfast"]),
+         ("Pool", ["pool"]), ("Beach access", ["beach access"]), ("Free Wi-Fi", ["free wi-fi"]),
+         ("Free parking", ["free parking"]), ("Airport shuttle", ["airport shuttle"]),
+         ("Kitchen", ["kitchen"]), ("Fitness center", ["fitness"])]
+
+
 def plausible(p: dict) -> bool:
     return (p.get("per_night") or 0) >= MIN_PER_NIGHT and (p.get("reviews") or 0) >= MIN_REVIEWS
 
@@ -59,6 +66,8 @@ def _pick(p: dict, city: str, country: str, checkin: str, checkout: str) -> dict
     if not total or not night:
         return None
     img = (p.get("images") or [{}])[0].get("thumbnail")
+    am = " | ".join(p.get("amenities") or []).lower()
+    perks = [label for label, words in PERKS if any(w in am for w in words)]
     return {
         "name": p.get("name"),
         "type": p.get("type") or "hotel",
@@ -68,6 +77,9 @@ def _pick(p: dict, city: str, country: str, checkin: str, checkout: str) -> dict
         "reviews": p.get("reviews"),
         "stars": p.get("extracted_hotel_class") or p.get("hotel_class"),
         "image": img,
+        "perks": perks[:4],
+        "location_rating": p.get("location_rating"),
+        "deal": p.get("deal_description") or p.get("deal"),
         "link": p.get("link") or google_hotels_url(city, country, checkin, checkout),
     }
 

@@ -382,3 +382,17 @@ input[role="switch"]:focus-visible { outline: 3px solid var(--accent); outline-o
 .combo span { display: block; font-weight: 500; font-size: 12.5px; opacity: .85; }
 .combo.muted { background: var(--paper-2); color: var(--ink-3); font-weight: 600; }
 @media (max-width: 400px) { .wordmark { font-size: 21px; } .gear { width: 36px; height: 36px; } .masthead-inner { gap: 6px; } }
+
+/* ---------- Booking.com-inspired touches ---------- */
+.card-media .price s { display: block; font-size: 14px; font-weight: 600; opacity: .8; text-decoration-thickness: 2px; }
+.chips.quick { margin-bottom: 10px; }
+.chips.quick .chip { min-height: 36px; font-size: 13.5px; font-weight: 600; }
+.chips.quick .chip:disabled { opacity: .4; cursor: default; }
+.fees-note { font-size: 12.5px; color: var(--ink-3); margin: -6px 0 12px; }
+.stars { color: #f0a400; font-size: 11px; letter-spacing: 1px; vertical-align: 1px; }
+.score { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); font-weight: 600; flex-wrap: wrap; }
+.score-box { background: #003b95; color: #fff; font-weight: 800; font-size: 12px; padding: 2px 6px; border-radius: 6px 6px 6px 0; }
+.perks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.perk { font-size: 11px; font-weight: 700; color: var(--deal); background: var(--deal-bg); padding: 1px 6px; border-radius: 999px; }
+.perk.deal { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.stay-info b { white-space: normal; }

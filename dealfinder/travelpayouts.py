@@ -62,6 +62,9 @@ def _normalize(row: dict, origin: str, one_way: bool) -> dict | None:
         "price": round(price),
         "depart": dep,
         "return": ret,
+        # local departure times ("2027-01-16T07:15:00-06:00" → "07:15")
+        "depart_time": (row.get("departure_at") or "")[11:16] or None,
+        "return_time": ((row.get("return_at") or "")[11:16] or None) if not one_way else None,
         "airline": row.get("airline") or "",
         "flight_number": str(row.get("flight_number") or ""),
         "stops": row.get("transfers"),

@@ -135,6 +135,7 @@ def parse(resp: dict) -> dict | None:
         "airline": ", ".join(airlines),
         "stops": max(0, len(legs) - 1),
         "duration_min": best.get("total_duration"),
+        "depart_time": ((legs[0].get("departure_airport") or {}).get("time") or "")[11:16] or None if legs else None,
         "typical_range": insights.get("typical_price_range"),
         "price_level": insights.get("price_level"),
         "google_flights_url": (resp.get("search_metadata") or {}).get("google_flights_url"),
@@ -201,6 +202,9 @@ def apply(f: dict, result: dict | None, t: int) -> None:
             f["stops"] = result["stops"]
         if result.get("duration_min"):
             f["duration_min"] = result["duration_min"]
+        # times must match the live itinerary, not the cached one (Google's return leg isn't known)
+        f["depart_time"] = result.get("depart_time")
+        f["return_time"] = None
         if result.get("google_flights_url"):
             f["link"] = result["google_flights_url"]
     else:

@@ -54,6 +54,7 @@
 
     <form class="filters" id="filters" onsubmit="return false">
       <div class="chips" role="group" aria-label="Departure airport" id="f-origin"></div>
+      <div class="chips quick" role="group" aria-label="Popular filters" id="f-quick"></div>
       <button type="button" class="more-filters" id="f-toggle" aria-expanded="false" aria-controls="f-row">Filters &amp; sort <span id="f-active"></span></button>
       <div class="filter-row" id="f-row">
         <label>Region<select id="f-region"><option value="">Anywhere</option></select></label>
@@ -67,7 +68,7 @@
         </select></label>
         <label>Sort<select id="f-sort">
           <option value="score">Best deal</option><option value="price">Cheapest</option>
-          <option value="pct">% below normal</option><option value="mile">$ per 1,000 mi</option><option value="date">Soonest</option>
+          <option value="pct">% below normal</option><option value="fast">Fastest</option><option value="mile">$ per 1,000 mi</option><option value="date">Soonest</option>
         </select></label>
         <label class="range"><span>Max price <output id="f-max-out">any</output> per person</span>
           <input type="range" id="f-max" min="50" max="1500" step="25" value="1500"></label>
@@ -78,6 +79,7 @@
     </form>
 
     <p class="result-count" id="count" aria-live="polite"></p>
+    <p class="fees-note">Prices are per person and include taxes. The cheapest fares are often Basic Economy, so bag fees can add to the price.</p>
     <div class="grid" id="deals"></div>
     <button class="more" id="more" hidden>Show more</button>
   </section>

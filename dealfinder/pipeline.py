@@ -79,7 +79,8 @@ PUBLIC_FIELDS = ["id", "source", "origin", "origin_name", "origin_kind", "dest",
                  "verified", "verified_at", "verify_failed", "price_level", "baseline", "baseline_source",
                  "baseline_points", "pct_below", "label", "score", "miles", "per_1000mi", "headline",
                  "published", "origin_text", "dest_text", "stay", "trip_total_pp",
-                 "typical_range", "by_month", "history", "hotel_night"]
+                 "typical_range", "by_month", "history", "hotel_night",
+                 "depart_time", "return_time"]
 
 
 def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
