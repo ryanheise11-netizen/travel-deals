@@ -97,16 +97,46 @@
     <div id="map" role="region" aria-label="Map of deals"></div>
   </section>
 
+  <section class="wrap section explainer" id="how-deals-happen">
+    <div class="section-head">
+      <h2>How cheap fares happen</h2>
+      <p>Airline prices aren't random. They're set by software that changes them constantly. Here's where the deals on this page come from, and how to grab them before they're gone.</p>
+    </div>
+    <div class="ex-grid">
+      <article class="ex"><div class="ex-icon">🪑</div><h3>Empty seats get cheaper</h3>
+        <p>Every flight is split into a dozen or more <b>fare buckets</b>, the same seat sold at different prices. When a flight is selling slowly, the airline's software opens the cheap buckets. When it fills up, they close. That's why a fare can drop overnight and vanish by lunch, and why 4 tickets can cost more than 4 × the price: there may only be 2 seats left at the low fare.</p></article>
+      <article class="ex"><div class="ex-icon">⚔️</div><h3>Price wars</h3>
+        <p>When an airline starts a new route or a competitor moves in (think Sun Country vs. Delta at MSP), fares on that route can crash for weeks while they fight for customers. Big sales also come in waves: one airline cuts prices and others match within hours.</p></article>
+      <article class="ex"><div class="ex-icon">🗓️</div><h3>Timing &amp; seasons</h3>
+        <p>Demand swings a lot by month. Europe in early spring or late fall, the Caribbean in early December, or Hawaii in September can cost half of what peak season does. Tap <b>Why it's a deal</b> on any card to see that route's cheapest month.</p></article>
+      <article class="ex"><div class="ex-icon">⚡</div><h3>Mistake fares</h3>
+        <p>Humans and software slip. Someone types a price wrong, a currency converts at the wrong rate, or a fuel surcharge drops off the ticket. These fares can be 60–90% off and usually last only hours. Airlines honor many, but not all, so book fast, book with the airline, and don't buy anything non-refundable for about a week.</p></article>
+      <article class="ex"><div class="ex-icon">🔎</div><h3>Why a price "disappears"</h3>
+        <p>Most fares here come from what other travelers searched in the last few days. That's how we can scan every destination for free, but some quotes are already gone when you click. That's why the best ones are re-checked live on Google Flights (<b>✓ Live price</b>), and the rest say <b>Cached</b>.</p></article>
+      <article class="ex"><div class="ex-icon">✅</div><h3>Book like a pro</h3>
+        <p><b>Book directly with the airline</b> when you can. Use the <b>24-hour rule</b>: book a week or more ahead and US rules let you cancel within 24 hours without a fee, so lock in the fare and then check with friends. Watch for <b>Basic Economy</b>: no seat choice, sometimes no carry-on bag.</p></article>
+    </div>
+    <ol class="pipeline" aria-label="How this site finds deals">
+      <li><b>Scan</b><span>Every destination from MSP, RST and DLH, 9 months ahead</span></li>
+      <li><b>Compare</b><span>Each fare against that route's normal price</span></li>
+      <li><b>Check live</b><span>The best ones re-priced on Google Flights</span></li>
+      <li><b>Add the stay</b><span>Real hotel prices for your dates</span></li>
+    </ol>
+  </section>
+
   <section class="wrap section about" id="about">
     <h2>How this works</h2>
     <div class="about-grid">
-      <div><h3>Where prices come from</h3><p><b>Travelpayouts / Aviasales</b> cached fares (real searches from the past few days) are swept every 6 hours from MSP, RST and DLH (Minnesota departures only; connections anywhere are fine), 9 months out. The best candidates are then re-checked with <b>live Google Flights prices via SerpApi</b> (✓ Live). Deals with a <b>Cached</b> badge may have changed. Blog deals come from public RSS feeds.</p></div>
+      <div><h3>Where prices come from</h3><p><b>Travelpayouts / Aviasales</b> cached fares (real searches from the past few days) are swept <b>every 2 days</b> from MSP, RST and DLH (Minnesota departures only; connections anywhere are fine), 9 months out. The best 10 candidates each update are then re-checked with <b>live Google Flights prices via SerpApi</b> (✓ Live). Deals with a <b>Cached</b> badge may have changed. Blog deals come from public RSS feeds.</p></div>
       <div><h3>What "% below normal" means</h3><p>Each route's typical price comes from Google's typical range for live-checked fares, our own price history once a route has 5+ days of it, or otherwise that route's monthly lows. With fewer than 3 data points we show no percentage at all. 30%+ is a <b>deal</b>. 60%+ against a solid baseline is a <b>possible mistake fare</b>.</p></div>
-      <div><h3>Where to stay</h3><p>For the best live-checked round trips, a <b>Google Hotels search via SerpApi</b> finds the cheapest place rated 4.0+ for your exact dates, plus a better-rated option. That makes 2 searches a day, out of the same 250 a month. Prices are for one room for two, split between the people sharing. Every round trip also gets Booking.com, Airbnb and Google Hotels links with your dates and group size filled in.</p></div>
+      <div><h3>Where to stay</h3><p>For the best live-checked round trips, a <b>Google Hotels search via SerpApi</b> finds the cheapest place rated 4.0+ for your exact dates, plus a better-rated option. That makes 4 searches per update, out of the same 250 a month. Prices are for one room for two, split between the people sharing. Every round trip also gets Booking.com, Airbnb and Google Hotels links with your dates and group size filled in.</p></div>
       <div><h3>Per person and $/1,000 mi</h3><p>Prices are per person in USD. The traveler toggle multiplies them for your group, but the cheapest fare bucket often has only a few seats, so 4 tickets can cost more than 4×. <b>$ per 1,000 miles</b> uses the great-circle distance (both ways for round trips), so a $600 Tokyo trip and a $150 Denver trip can be compared fairly.</p></div>
     </div>
   </section>
 </main>
+
+<dialog id="sheet" aria-label="Deal details"><div class="sheet-inner" id="sheet-body"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <footer class="wrap footer">
   <p id="footer-meta"></p>

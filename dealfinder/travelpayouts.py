@@ -126,12 +126,12 @@ def _load_cache() -> dict:
     return {}
 
 
-def monthly_minimums(origin: str, dest_city: str, one_way: bool, cache: dict) -> list[float]:
-    """Cheapest cached price for each upcoming month on this route. Cached for 7 days."""
+def _grouped(origin: str, dest_city: str, one_way: bool, cache: dict) -> dict:
+    """Cheapest cached price per departure month on this route ({"2027-01": 412.0}). Cached 7 days."""
     key = f"{origin}-{dest_city}-{'OW' if one_way else 'RT'}"
     hit = cache.get(key)
-    if hit and time.time() - hit["t"] < BASELINE_TTL:
-        return hit["prices"]
+    if hit and "by_month" in hit and time.time() - hit["t"] < BASELINE_TTL:
+        return hit["by_month"]
     params = {"origin": origin, "destination": dest_city, "group_by": "month",
               "currency": "usd", "market": "us", "direct": "false"}
     if not one_way:
@@ -140,12 +140,29 @@ def monthly_minimums(origin: str, dest_city: str, one_way: bool, cache: dict) ->
         params.update({"min_trip_duration": 2, "max_trip_duration": 30})
     try:
         data = http.get_json(f"{API}/grouped_prices", params, _headers())
-        rows = (data.get("data") or {}).values()
-        prices = sorted(float(r["price"]) for r in rows if r.get("price"))
+        by_month = {m[:7]: float(r["price"]) for m, r in (data.get("data") or {}).items() if r.get("price")}
     except Exception:
-        prices = []
-    cache[key] = {"t": int(time.time()), "prices": prices}
-    return prices
+        by_month = {}
+    cache[key] = {"t": int(time.time()), "by_month": by_month, "prices": sorted(by_month.values())}
+    return by_month
+
+
+def monthly_minimums(origin: str, dest_city: str, one_way: bool, cache: dict) -> list[float]:
+    """Cheapest cached price for each upcoming month on this route. Cached for 7 days."""
+    return sorted(_grouped(origin, dest_city, one_way, cache).values())
+
+
+def month_prices(routes: list[tuple[str, str, bool]], log=print) -> dict:
+    """For the site's "cheapest month to go" chart. routes: (origin, dest_city, one_way)."""
+    cache = _load_cache()
+    out = {}
+    for origin, dest_city, ow in routes:
+        fresh = cache.get(f"{origin}-{dest_city}-{'OW' if ow else 'RT'}", {}).get("by_month") is None
+        out[f"{origin}-{dest_city}-{'OW' if ow else 'RT'}"] = _grouped(origin, dest_city, ow, cache)
+        if fresh:
+            time.sleep(0.1)
+    BASELINE_CACHE.write_text(json.dumps(cache, separators=(",", ":")))
+    return out
 
 
 def bootstrap_baselines(routes: list[tuple[str, str, bool]], log=print) -> dict:

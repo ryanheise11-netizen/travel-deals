@@ -60,9 +60,10 @@ HISTORY_KEEP_DAYS = 180
 SERPAPI_MONTHLY_LIMIT = 250
 SERPAPI_SOFT_CAP = 230          # our own ceiling (leaves 20 for manual use)
 SERPAPI_SAFETY_MARGIN = 10      # never go below plan_searches_left - this
-SERPAPI_PER_DAY = 5             # live flight checks per day
-SERPAPI_HOTELS_PER_DAY = 2      # live hotel searches per day (5 + 2 = 7/day ≈ 210/month)
-SERPAPI_REVERIFY_HOURS = 48
+# The site updates every 2 days (~16 runs/month), so these are effectively per run.
+SERPAPI_PER_DAY = 10            # live flight checks per day
+SERPAPI_HOTELS_PER_DAY = 4      # live hotel searches per day (10 + 4 = 14/run ≈ 220/month; soft cap still 230)
+SERPAPI_REVERIFY_HOURS = 60     # re-use the previous run's live checks for free
 
 # --- Alerts ------------------------------------------------------------------
 # OFF by default. Set to True to get a GitHub Issue (and an email / GitHub-app push)

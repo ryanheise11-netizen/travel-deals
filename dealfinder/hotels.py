@@ -1,7 +1,7 @@
 """Where to stay: live hotel prices for the best trips, via SerpApi's Google Hotels engine.
 
 Shares the SerpApi free plan (250/month) with flight checks: BudgetGuard allows
-SERPAPI_HOTELS_PER_DAY hotel searches a day (default 2). One search returns many
+SERPAPI_HOTELS_PER_DAY hotel searches a day (default 4; one run every 2 days). One search returns many
 properties; we keep up to two picks:
   - "Budget pick": cheapest place rated 4.0+ (search is filtered to 4.0+ and sorted by price)
   - "Best rated value": highest rating among places within 1.6x of the budget pick

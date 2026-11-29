@@ -17,7 +17,7 @@ from .config import DATA_DIR, UNSPLASH_ACCESS_KEY
 PHOTOS_FILE = DATA_DIR / "photos.json"
 API = "https://api.unsplash.com"
 APP_NAME = "msp_deals"
-MAX_NEW_PER_RUN = 12  # x2 requests each; demo limit is 50/hour
+MAX_NEW_PER_RUN = 22  # x2 requests each; demo limit is 50/hour (one run every 2 days)
 UTM = f"utm_source={APP_NAME}&utm_medium=referral"
 
 

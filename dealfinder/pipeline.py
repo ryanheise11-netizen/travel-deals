@@ -78,7 +78,8 @@ PUBLIC_FIELDS = ["id", "source", "origin", "origin_name", "origin_kind", "dest",
                  "nights", "airline", "airline_name", "stops", "return_stops", "duration_min", "link",
                  "verified", "verified_at", "verify_failed", "price_level", "baseline", "baseline_source",
                  "baseline_points", "pct_below", "label", "score", "miles", "per_1000mi", "headline",
-                 "published", "origin_text", "dest_text", "stay", "trip_total_pp"]
+                 "published", "origin_text", "dest_text", "stay", "trip_total_pp",
+                 "typical_range", "by_month", "history"]
 
 
 def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
@@ -144,6 +145,25 @@ def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
         f["id"] = deal_id(f)
 
     out = select_output(cands)
+
+    # Context for each deal's detail view: cheapest month to go + our own price history
+    log("== Price context (cheapest month, history)")
+    this_month = dt.date.today().strftime("%Y-%m")
+    routes = sorted({(f["origin"], f["dest_city"], f["trip"] == "OW") for f in out
+                     if f.get("source") == "Travelpayouts" and f.get("dest_city")})
+    mp = travelpayouts.month_prices(routes, log=log) if TRAVELPAYOUTS_TOKEN else {}
+    for f in out:
+        if not f.get("dest_city"):
+            continue
+        key = history.route_key(f["origin"], f["dest_city"], f["trip"])
+        bm = {m: round(v) for m, v in sorted((mp.get(key) or {}).items()) if m >= this_month}
+        if len(bm) >= 2:
+            f["by_month"] = bm
+        series = [[d, v["min"]] for d, v in sorted((hist.get(key) or {}).items())][-45:]
+        if len(series) >= 2:
+            f["history"] = series
+    log(f"  {sum(1 for f in out if f.get('by_month'))} deals with a by-month chart, "
+        f"{sum(1 for f in out if f.get('history'))} with price history")
 
     log("== Photos")
     cities = []

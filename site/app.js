@@ -24,7 +24,13 @@
   };
 
   let DATA = null, party = store.get("party", 1), shown = PAGE, map = null, markers = null;
-  const state = { origins: new Set(), region: "", month: "", trip: "", len: "", sort: "score", max: 1500, nonstop: false, dealsOnly: false };
+  const state = { origins: new Set(), region: "", month: "", trip: "", len: "", sort: "score", max: 1500, nonstop: false, dealsOnly: false, savedOnly: false };
+  // Saved trips live on this device only: { key: {price, city, origin, dest, trip, depart, return, saved_at} }
+  let saved = store.get("saved", {});
+  const dkey = (d) => d.source === "Travelpayouts"
+    ? [d.origin, d.dest_city || d.city, d.trip, d.depart || "", d.return || ""].join("_")
+    : "rss_" + d.id;
+  const byKey = (k) => DATA.deals.find((d) => dkey(d) === k);
 
   // ---- formatting ----
   const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
@@ -44,6 +50,32 @@
     return party > 1 ? `${pp}<span> /person · ${money(d.price * party)} for ${party}</span>` : `${pp}<span> /person</span>`;
   };
 
+  // ---- verdicts (Google-style "low / typical / high", in plain English) ----
+  function verdict(d) {
+    const p = d.pct_below;
+    if (d.label === "mistake") return { cls: "v-mistake", txt: "Possible mistake fare" };
+    if (p == null) return d.source === "Travelpayouts" ? { cls: "v-new", txt: "New route · still learning its normal price" } : { cls: "v-new", txt: "Spotted by a deal site" };
+    if (p >= 0.30) return { cls: "v-great", txt: "Great deal" };
+    if (p >= 0.12) return { cls: "v-good", txt: "Good price" };
+    if (p >= -0.08) return { cls: "v-typical", txt: "Typical price" };
+    return { cls: "v-high", txt: "Higher than usual" };
+  }
+  const tripWord = (d) => d.trip === "RT" ? "Round trips" : "One-way flights";
+  function why(d) {
+    if (d.source !== "Travelpayouts") return "A deal blog found this fare. Blog deals usually work on many dates, so open the post for the calendar of dates that still work.";
+    const route = `${tripWord(d)} from ${d.origin_name || d.origin} to ${d.city}`;
+    if (!d.baseline || d.pct_below == null) return `We haven't watched ${route.toLowerCase().replace(/^\w/, (c) => c.toUpperCase())} long enough to know the normal price yet, so there's no % off. ${d.per_1000mi ? `At ${money(d.per_1000mi)} per 1,000 miles it ${d.per_1000mi <= 60 ? "is cheap for the distance" : "is not especially cheap for the distance"}.` : ""}`;
+    const diff = d.baseline - d.price;
+    const src = d.baseline_source || "";
+    const basis = src.startsWith("Google") && d.typical_range ? `Google Flights says this route usually costs ${money(d.typical_range[0])}–${money(d.typical_range[1])}`
+      : src.includes("history") && !src.includes("early") ? `Over ${src.replace(" price history", "")} of tracking, this route has usually cost about ${money(d.baseline)}`
+      : `${route} usually cost about ${money(d.baseline)} (the middle of the cheapest fare in each upcoming month)`;
+    const delta = diff > 0 ? `This one is ${money(d.price)}, about <b>${money(diff)} less</b> (${Math.round(d.pct_below * 100)}% below).`
+      : `This one is ${money(d.price)}, about ${money(-diff)} more than usual. It's here because it's still cheap for the distance or nonstop.`;
+    const g = d.price_level ? ` Google rates today's prices for these dates as <b>${esc(d.price_level)}</b>.` : "";
+    return `${basis}. ${delta}${g}`;
+  }
+
   function badges(d, inHero = false) {
     const b = [];
     if (d.label === "mistake") b.push(`<span class="badge mistake">⚡ Possible mistake fare</span>`);
@@ -51,6 +83,8 @@
     if (!inHero) {
       if (d.verified) b.push(`<span class="badge live">✓ Live price</span>`);
       else if (d.source === "Travelpayouts") b.push(`<span class="badge" title="From recent searches; may have changed">Cached</span>`);
+      const sv = saved[dkey(d)];
+      if (sv && sv.price !== d.price) b.push(`<span class="badge ${d.price < sv.price ? "pct" : "up"}">${d.price < sv.price ? "↓" : "↑"} ${money(Math.abs(d.price - sv.price))} since you saved</span>`);
     }
     return b.join("");
   }
@@ -120,11 +154,14 @@
       d.per_1000mi && `<span class="badge" title="Price per 1,000 miles flown">${money(d.per_1000mi)}/1k mi</span>`,
       `<span class="badge">${esc(d.trip === "RT" ? "Round trip" : "One way")}</span>`,
     ].filter(Boolean).join("");
+    const v = verdict(d);
     const compare = d.baseline && d.pct_below != null
-      ? `Usually about <b>${money(d.baseline)}</b> · ${esc(d.baseline_source)}${d.cached_price && d.verified && d.cached_price !== d.price ? ` · cached quote was ${money(d.cached_price)}` : ""}`
+      ? `<span class="vtag ${v.cls}">${v.txt}</span> Usually about <b>${money(d.baseline)}</b> · ${esc(d.baseline_source)}${d.cached_price && d.verified && d.cached_price !== d.price ? ` · cached quote was ${money(d.cached_price)}` : ""}`
       : (isRss ? "" : `Not enough history yet to judge this route`);
+    const k = esc(dkey(d)), isSaved = !!saved[dkey(d)];
     return `<article class="card${d.label === "mistake" ? " is-mistake" : ""}">
-      <div class="card-media">${media(d)}
+      <div class="card-media" data-open="${k}" role="button" tabindex="0" aria-label="Details for ${esc(d.city)}">${media(d)}
+        <button type="button" class="save-btn" data-save="${k}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Unsave" : "Save"} this trip">${isSaved ? "★" : "☆"}</button>
         <div class="tl">${badges(d)}${tl.join("")}</div>
         <div class="overlay"><div><div class="city">${esc(d.city)}</div><div class="country">${esc(d.country || d.dest_text || "")}</div></div>
           <div class="price"><strong>${money(d.price)}</strong><span>${d.trip === "RT" ? "round trip" : "one way"}${party > 1 ? ` · ${money(d.price * party)} for ${party}` : " /person"}</span></div></div>
@@ -137,8 +174,10 @@
         <div class="facts">${facts}</div>
         ${compare ? `<div class="compare">${compare}</div>` : ""}
         ${stayBlock(d)}
-        <div class="card-foot"><div class="photo-credit">${credit(d)}</div>
+        <div class="card-foot">
+          <button type="button" class="btn soft" data-open="${k}">Why it's a deal</button>
           <a class="btn" href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener">${bookLabel(d)} ↗</a></div>
+        ${d.photo ? `<div class="photo-credit">${credit(d)}</div>` : ""}
       </div></article>`;
   }
 
@@ -157,15 +196,17 @@
     hero.innerHTML = `${d.photo ? `<img class="hero-img" src="${esc(d.photo.url)}" alt="${esc(d.photo.alt)}" fetchpriority="high">` : ""}
       ${d.photo ? `<div class="credit">${credit(d)}</div>` : ""}
       <div class="hero-body wrap">
-        <div class="kicker"><span class="dot"></span>Today's best find</div>
+        <div class="kicker"><span class="dot"></span>Best find this update</div>
         <h1>${esc(d.city)} <em>for ${money(d.price)}</em></h1>
         <div class="hero-meta">
           <span>${esc(d.origin)} → ${esc(d.dest)} · ${d.trip === "RT" ? `${fmtDate(d.depart)}–${fmtDate(d.return)}` : `one way ${fmtDate(d.depart)}`}</span>
           ${d.stay && d.stay.picks && d.stay.picks.length ? `<span>Flight + ${d.nights} nights ≈ <b>${money(d.price + stayPP(d.stay.picks[0].total))}</b>/person</span>` : ""}
           ${d.airline_name ? `<span>${esc(d.airline_name)}</span>` : ""}${stopsTxt(d.stops) ? `<span>${esc(stopsTxt(d.stops))}</span>` : ""}
         </div>
-        <div class="hero-cta">${badges(d, true)}${pct ? "" : ""}
+        ${d.baseline && d.pct_below > 0 ? `<p class="hero-why">Usually about ${money(d.baseline)}. You save around ${money(d.baseline - d.price)} per person.</p>` : ""}
+        <div class="hero-cta">${badges(d, true)}${d.verified ? `<span class="badge">✓ Live price</span>` : ""}
           <a class="btn" href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener">${bookLabel(d)} ↗</a>
+          <button type="button" class="btn ghost" data-open="${esc(dkey(d))}">Why it's a deal</button>
           <a class="btn ghost" href="#deals-section" id="hero-more">See all deals</a></div>
       </div>`;
     $("#hero-more").addEventListener("click", (e) => { e.preventDefault(); $("#deals-section").scrollIntoView({ behavior: "smooth" }); });
@@ -186,6 +227,7 @@
     if (state.max < 1500 && d.price > state.max) return false;
     if (state.nonstop && d.stops !== 0) return false;
     if (state.dealsOnly && !(d.label === "deal" || d.label === "mistake")) return false;
+    if (state.savedOnly && !saved[dkey(d)]) return false;
     return nightsOk(d);
   }
   const SORTS = {
@@ -201,12 +243,16 @@
     const counts = {};
     DATA.deals.forEach((d) => { counts[d.origin] = (counts[d.origin] || 0) + 1; });
     $("#f-origin").innerHTML = `<button type="button" class="chip" data-o="" aria-pressed="true">All airports</button>` +
-      Object.keys(o).map((k) => `<button type="button" class="chip" data-o="${k}" aria-pressed="false">${k} <small>${counts[k] || 0}</small></button>`).join("");
+      Object.keys(o).map((k) => `<button type="button" class="chip" data-o="${k}" aria-pressed="false">${k} <small>${counts[k] || 0}</small></button>`).join("") +
+      `<button type="button" class="chip saved-chip" id="f-saved" aria-pressed="false">★ Saved <small id="saved-n">0</small></button>`;
     $("#f-origin").addEventListener("click", (e) => {
+      if (e.target.closest("#f-saved")) {
+        state.savedOnly = !state.savedOnly; $("#f-saved").setAttribute("aria-pressed", String(state.savedOnly)); update(); return;
+      }
       const btn = e.target.closest(".chip"); if (!btn) return;
       const k = btn.dataset.o;
       if (!k) state.origins.clear(); else state.origins.has(k) ? state.origins.delete(k) : state.origins.add(k);
-      [...$("#f-origin").children].forEach((c) => c.setAttribute("aria-pressed", c.dataset.o ? String(state.origins.has(c.dataset.o)) : String(!state.origins.size)));
+      [...$("#f-origin").querySelectorAll("[data-o]")].forEach((c) => c.setAttribute("aria-pressed", c.dataset.o ? String(state.origins.has(c.dataset.o)) : String(!state.origins.size)));
       update();
     });
     const regions = [...new Set(DATA.deals.map((d) => d.region).filter((r) => r && r !== "Other"))].sort();
@@ -218,9 +264,10 @@
     bind("#f-nonstop", "nonstop", "change", (el) => el.checked); bind("#f-deals", "dealsOnly", "change", (el) => el.checked);
     $("#f-max").addEventListener("input", (e) => { state.max = +e.target.value; $("#f-max-out").textContent = state.max >= 1500 ? "any" : money(state.max); update(); });
     $("#f-reset").addEventListener("click", () => {
-      Object.assign(state, { region: "", month: "", trip: "", len: "", sort: "score", max: 1500, nonstop: false, dealsOnly: false });
+      Object.assign(state, { region: "", month: "", trip: "", len: "", sort: "score", max: 1500, nonstop: false, dealsOnly: false, savedOnly: false });
       state.origins.clear(); $("#filters").reset(); $("#f-max-out").textContent = "any";
-      [...$("#f-origin").children].forEach((c) => c.setAttribute("aria-pressed", String(!c.dataset.o)));
+      [...$("#f-origin").querySelectorAll("[data-o]")].forEach((c) => c.setAttribute("aria-pressed", String(!c.dataset.o)));
+      $("#f-saved").setAttribute("aria-pressed", "false");
       update();
     });
   }
@@ -240,8 +287,11 @@
     $("#f-active").textContent = n ? `${n} active` : "";
     const fares = DATA.deals.filter((d) => d.source === "Travelpayouts");
     const list = fares.filter(matches).sort(SORTS[state.sort]);
-    $("#deals").innerHTML = list.length ? list.slice(0, shown).map(card).join("")
-      : `<div class="empty">Nothing matches those filters right now. Try a wider price or any month.</div>`;
+    $("#saved-n").textContent = Object.keys(saved).length;
+    const emptyMsg = state.savedOnly
+      ? "No saved trips here yet. Tap ☆ on any deal to keep an eye on it. You'll see if the price moves next time you visit."
+      : "Nothing matches those filters right now. Try a wider price or any month.";
+    $("#deals").innerHTML = (list.length ? list.slice(0, shown).map(card).join("") : `<div class="empty">${emptyMsg}</div>`) + (state.savedOnly ? goneSaved() : "");
     $("#count").textContent = `${list.length} fare${list.length === 1 ? "" : "s"} · prices per person in USD`;
     $("#more").hidden = list.length <= shown;
 
@@ -254,6 +304,18 @@
     $("#rss").innerHTML = rss.sort((a, b) => a.price - b.price).map(card).join("");
     drawMap(list.concat(rss));
   }
+  // Saved trips that aren't in this update any more (sold out or price went up)
+  function goneSaved() {
+    const live = new Set(DATA.deals.map(dkey));
+    const gone = Object.entries(saved).filter(([k]) => !live.has(k));
+    if (!gone.length) return "";
+    return `<div class="gone"><h3>No longer listed</h3><p>These saved trips dropped off since you saved them. The fare probably sold out or went up. Tap one to check today's price.</p>
+      ${gone.map(([k, s]) => `<div class="gone-row"><a href="${esc(gfSearch(s))}" target="_blank" rel="noopener"><b>${esc(s.origin)} → ${esc(s.city)}</b>
+        <span>${esc(s.depart ? fmtDate(s.depart) + (s.return ? " – " + fmtDate(s.return) : "") : "")} · was ${money(s.price)}</span></a>
+        <button type="button" class="link-btn" data-save="${esc(k)}">Remove</button></div>`).join("")}</div>`;
+  }
+  const gfSearch = (s) => `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from ${s.origin} to ${s.dest || s.city}${s.depart ? " on " + s.depart : ""}${s.return ? " through " + s.return : (s.trip === "OW" ? " one way" : "")}`)}&curr=USD&hl=en&gl=us`;
+
   function matchesRss(d) {
     if (state.origins.size && !state.origins.has(d.origin)) return false;
     if (state.region && d.region !== state.region) return false;
@@ -289,16 +351,28 @@
         .bindPopup(`<b>${esc(d.city)}</b> · ${esc(d.country || "")}<br>${esc(d.origin)} → ${esc(d.dest || d.dest_city || "")} · ${money(d.price)} ${d.trip === "RT" ? "round trip" : "one way"}
           ${d.depart ? `<br>${fmtDate(d.depart)}${d.return ? " – " + fmtDate(d.return) : ""}` : ""}
           ${d.pct_below != null && d.pct_below > 0 ? `<br><b style="color:#12a463">${Math.round(d.pct_below * 100)}% below normal</b>` : ""}
-          <br><a href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener">${bookLabel(d)} ↗</a>`)
+          <br><a href="#" data-open="${esc(dkey(d))}">Details</a> · <a href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener">${bookLabel(d)} ↗</a>`)
         .addTo(markers);
     });
+  }
+
+  // Workflow cron: 12:17 UTC on odd days of the month (GitHub can start a little late)
+  function nextRun() {
+    const now = new Date();
+    for (let i = 0; i < 4; i++) {
+      const c = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i, 12, 17));
+      if (c > now && c.getUTCDate() % 2 === 1) return c;
+    }
+    return new Date(now.getTime() + 2 * 864e5);
   }
 
   function renderStatus() {
     const m = DATA.meta;
     const when = new Date(m.generated_at);
     const abs = when.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    const nx = nextRun().toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     $("#status").innerHTML = `<span>Last updated <b>${esc(ago(m.generated_at))}</b> (${esc(abs)})</span>
+      <span>Updates every 2 days · next about <b>${esc(nx)}</b></span>
       <span><b>${m.counts.deals}</b> deals · <b>${m.counts.mistakes}</b> mistake fares · <b>${m.counts.verified}</b> live-checked</span>
       <span>Sources: Travelpayouts (${m.counts.travelpayouts_fares} fares), Google Flights via SerpApi, deal-site RSS</span>`;
     $("#footer-meta").textContent = `Tracking ${m.routes_tracked} routes · ${m.history_days} day${m.history_days === 1 ? "" : "s"} of price history so far · SerpApi searches used this month: ${m.serpapi?.used ?? 0}/250.`;
@@ -308,9 +382,147 @@
   function bindParty() {
     const btns = document.querySelectorAll(".party button");
     const sync = () => btns.forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === party)));
-    btns.forEach((b) => b.addEventListener("click", () => { party = +b.dataset.n; store.set("party", party); sync(); renderHero(DATA.deals); update(false); }));
+    btns.forEach((b) => b.addEventListener("click", () => { party = +b.dataset.n; store.set("party", party); sync(); renderHero(DATA.deals); update(false); if (openKey) openDetail(openKey); }));
     sync();
   }
+
+  // ---- charts (plain SVG/HTML, no libraries) ----
+  function gauge(d) {
+    const tr = d.typical_range && d.typical_range[0] && d.typical_range[1] ? d.typical_range : null;
+    const lo = tr ? tr[0] : d.baseline * 0.85, hi = tr ? tr[1] : d.baseline * 1.15;
+    if (!lo || !hi) return "";
+    const min = Math.min(d.price, lo) * 0.8, max = Math.max(d.price, hi) * 1.12;
+    const pos = (v) => ((v - min) / (max - min)) * 100;
+    return `<div class="gauge" aria-label="Price compared with the usual range">
+      <div class="g-track"><div class="g-band" style="left:${pos(lo)}%;width:${pos(hi) - pos(lo)}%"></div>
+        <div class="g-mark ${d.price < lo ? "low" : d.price > hi ? "high" : ""}" style="left:${pos(d.price)}%"><span>${money(d.price)}</span></div></div>
+      <div class="g-legend"><span>Cheaper</span><span>${tr ? "Google's typical range" : "Usual price"}: ${money(lo)}–${money(hi)}</span><span>Pricier</span></div></div>`;
+  }
+  function monthBars(d) {
+    const bm = d.by_month; if (!bm) return "";
+    const entries = Object.entries(bm);
+    const max = Math.max(...entries.map(([, v]) => v)), min = Math.min(...entries.map(([, v]) => v));
+    const mine = (d.depart || "").slice(0, 7);
+    const cheapest = entries.find(([, v]) => v === min);
+    const mName = (m, style = "short") => new Date(m + "-15T12:00:00").toLocaleDateString("en-US", { month: style });
+    return `<h4>Cheapest month to go</h4>
+      <div class="bars">${entries.map(([m, v]) => `<div class="bar${m === mine ? " mine" : ""}${v === min ? " min" : ""}" title="${mName(m, "long")}: ${money(v)}">
+        <span class="bar-v">${money(v)}</span><span class="bar-fill" style="height:${Math.max(8, (v / max) * 100)}%"></span><span class="bar-m">${mName(m)}</span></div>`).join("")}</div>
+      <p class="chart-note">Cheapest ${d.trip === "RT" ? "round trip" : "one-way fare"} seen for each month. ${cheapest[0] === mine ? "<b>Your dates are in the cheapest month.</b>" : `${mName(cheapest[0], "long")} is cheapest at <b>${money(min)}</b>.`} From recent searches, so treat it as a guide.</p>`;
+  }
+  function spark(d) {
+    const h = d.history; if (!h || h.length < 2) return "";
+    const vals = h.map((x) => x[1]), min = Math.min(...vals), max = Math.max(...vals), W = 320, H = 70, pad = 6;
+    const x = (i) => pad + (i / (h.length - 1)) * (W - pad * 2), y = (v) => H - pad - ((v - min) / ((max - min) || 1)) * (H - pad * 2);
+    const pts = h.map((p, i) => `${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
+    return `<h4>Price we've tracked</h4>
+      <svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lowest fare per update, ${money(min)} to ${money(max)}">
+        <polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="${x(h.length - 1)}" cy="${y(vals[vals.length - 1])}" r="4" fill="currentColor"/></svg>
+      <p class="chart-note">Lowest fare on this route at each update since ${fmtDate(h[0][0])}: ${money(min)} to ${money(max)}.</p>`;
+  }
+
+  // ---- how to book (tailored to the kind of fare) ----
+  function howToBook(d) {
+    if (d.source !== "Travelpayouts") return `<ol class="steps"><li>Open the post. It lists the dates that still work and the booking site to use.</li>
+      <li>Search those dates from ${esc(d.origin)}. Blog fares often show on Google Flights too.</li>${rule24}</ol>`;
+    const s = [];
+    if (d.verified) s.push(`Tap <b>Book on Google Flights</b>. It opens this exact search, checked live ${d.verified_at ? esc(ago(new Date(d.verified_at * 1000).toISOString())) : "recently"}.`);
+    else s.push(`This price came from someone's search in the last few days, so it may have moved. Tap <b>Check price</b> to see today's fare. If it's gone, try a few days either side${d.by_month ? " or the cheapest month above" : ""}.`);
+    s.push(`When you can, pick <b>"Book with ${esc(d.airline_name || "the airline")}"</b> instead of a third-party site. Changes and refunds are much easier.`);
+    if (d.label === "mistake") s.push(`<b>It's a possible mistake fare:</b> book it fast, then wait about a week before booking hotels or anything non-refundable. Airlines sometimes cancel these.`);
+    s.push(`The cheapest fares are often <b>Basic Economy</b>: no seat choice and sometimes no carry-on bag. Check before you pay.`);
+    if (party > 1) s.push(`Booking for ${party}? Search for all ${party} at once. If the total jumps, the cheapest seats ran out, so book what's left at the low price and the rest next.`);
+    return `<ol class="steps">${s.map((x) => `<li>${x}</li>`).join("")}${rule24}</ol>`;
+  }
+  const rule24 = `<li><b>The 24-hour rule:</b> if you book directly with the airline a week or more before departure, US rules let you cancel within 24 hours without a fee (or hold the fare). That's time to check with friends.</li>`;
+
+  // ---- detail sheet ----
+  function detail(d) {
+    const v = verdict(d), k = dkey(d), isSaved = !!saved[k];
+    const rows = [
+      ["Route", `${esc(d.origin_name || d.origin)} (${esc(d.origin)}) → ${esc(d.city)}${d.dest ? ` (${esc(d.dest)})` : ""}`],
+      d.depart && ["Dates", d.trip === "RT" ? `${esc(fmtDateY(d.depart))} → ${esc(fmtDateY(d.return))} · ${d.nights} nights` : `One way · ${esc(fmtDateY(d.depart))}`],
+      d.airline_name && ["Airline", esc(d.airline_name)],
+      stopsTxt(d.stops) && ["Stops", esc(stopsTxt(d.stops)) + (d.duration_min ? ` · ${esc(dur(d.duration_min))} outbound` : "")],
+      d.miles && ["Distance", `${Math.round(d.miles).toLocaleString()} miles each way${d.per_1000mi ? ` · ${money(d.per_1000mi)} per 1,000 mi` : ""}`],
+      ["Price", `${money(d.price)} per person${party > 1 ? ` · ${money(d.price * party)} for ${party}` : ""}${d.verified ? " · ✓ live Google Flights price" : d.source === "Travelpayouts" ? " · cached from recent searches" : ""}`],
+    ].filter(Boolean);
+    return `<div class="sheet-hero">${media(d, true)}
+        <button type="button" class="sheet-close" data-close aria-label="Close">✕</button>
+        <div class="overlay"><div><div class="city">${esc(d.city)}</div><div class="country">${esc(d.country || d.dest_text || "")}</div></div>
+          <div class="price"><strong>${money(d.price)}</strong><span>${d.trip === "RT" ? "round trip" : "one way"} /person</span></div></div></div>
+      <div class="sheet-body">
+        <div class="verdict ${v.cls}">${v.txt}${d.pct_below != null && d.pct_below > 0.04 ? ` · ${Math.round(d.pct_below * 100)}% below normal` : ""}</div>
+        <p class="why">${why(d)}</p>
+        ${d.baseline ? gauge(d) : ""}
+        <div class="sheet-actions">
+          <a class="btn" href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener">${bookLabel(d)} ↗</a>
+          <button type="button" class="btn soft" data-save="${esc(k)}" aria-pressed="${isSaved}">${isSaved ? "★ Saved" : "☆ Save"}</button>
+          <button type="button" class="btn soft" data-share="${esc(k)}">Share</button></div>
+        <h4>The trip</h4><dl class="facts-list">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+        ${monthBars(d)}${spark(d)}
+        ${stayBlock(d)}
+        <h4>How to book this</h4>${howToBook(d)}
+        <p class="chart-note">${d.photo ? credit(d) + " · " : ""}Source: ${esc(d.source)}${d.baseline_source ? ` · normal price from ${esc(d.baseline_source)}` : ""}</p>
+      </div>`;
+  }
+  let openKey = null;
+  function openDetail(k) {
+    const d = byKey(k); if (!d) return;
+    openKey = k;
+    const dlg = $("#sheet");
+    $("#sheet-body").innerHTML = detail(d);
+    $("#sheet-body").scrollTop = 0;
+    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add("sheet-open"); }
+    history.replaceState(null, "", `${location.pathname}?trip=${encodeURIComponent(k)}`);
+  }
+  function closeDetail() {
+    const dlg = $("#sheet"); if (dlg.open) dlg.close();
+  }
+  $("#sheet").addEventListener("close", () => {
+    openKey = null; document.documentElement.classList.remove("sheet-open");
+    history.replaceState(null, "", location.pathname);
+  });
+  $("#sheet").addEventListener("click", (e) => { if (e.target === e.currentTarget) closeDetail(); }); // tap the backdrop
+
+  function toggleSave(k) {
+    if (saved[k]) delete saved[k];
+    else {
+      const d = byKey(k); if (!d) return;
+      saved[k] = { price: d.price, city: d.city, origin: d.origin, dest: d.dest || d.dest_city, trip: d.trip, depart: d.depart, return: d.return, saved_at: Date.now() };
+      toast(`Saved. Next visit, you'll see if ${d.city} gets cheaper or pricier.`);
+    }
+    store.set("saved", saved);
+    update(false);
+    if (openKey) openDetail(openKey);
+  }
+  async function share(k) {
+    const d = byKey(k); if (!d) return;
+    const url = `${location.origin}${location.pathname}?trip=${encodeURIComponent(k)}`;
+    const text = `${d.city} for ${money(d.price)} ${d.trip === "RT" ? "round trip" : "one way"} from ${d.origin}${d.depart ? ` (${fmtDate(d.depart)}${d.return ? "–" + fmtDate(d.return) : ""})` : ""}`;
+    try {
+      if (navigator.share) await navigator.share({ title: "MSP Deals", text, url });
+      else { await navigator.clipboard.writeText(`${text} ${url}`); toast("Link copied"); }
+    } catch { /* user closed the share sheet */ }
+  }
+  let toastT;
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3800);
+  }
+
+  // One listener for every open / save / share / close button, wherever it is (cards, hero, map, sheet)
+  document.addEventListener("click", (e) => {
+    const sv = e.target.closest("[data-save]"); if (sv) { e.preventDefault(); e.stopPropagation(); toggleSave(sv.dataset.save); return; }
+    const sh = e.target.closest("[data-share]"); if (sh) { e.preventDefault(); share(sh.dataset.share); return; }
+    if (e.target.closest("[data-close]")) { closeDetail(); return; }
+    const op = e.target.closest("[data-open]"); if (op) { e.preventDefault(); openDetail(op.dataset.open); }
+  });
+  document.addEventListener("keydown", (e) => {
+    const op = e.target.closest && e.target.closest(".card-media[data-open]");
+    if (op && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(op.dataset.open); }
+  });
 
   $("#more").addEventListener("click", () => { shown += PAGE; update(false); });
 
@@ -320,6 +532,8 @@
       DATA = data;
       renderStatus(); buildFilters(); bindParty(); renderHero(DATA.deals); update();
       toTop();
+      const shared = new URLSearchParams(location.search).get("trip");
+      if (shared) { if (byKey(shared)) openDetail(shared); else toast("That trip isn't listed any more. Fares change fast. Here's what's cheap now."); }
     })
     .catch((e) => {
       $("#hero").innerHTML = `<div class="hero-skeleton">Couldn't load deals (${esc(e.message)}). Try reloading.</div>`;
