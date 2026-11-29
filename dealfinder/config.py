@@ -67,7 +67,8 @@ HISTORY_KEEP_DAYS = 180
 SERPAPI_MONTHLY_LIMIT = 250
 SERPAPI_SOFT_CAP = 230          # our own ceiling (leaves 20 for manual use)
 SERPAPI_SAFETY_MARGIN = 10      # never go below plan_searches_left - this
-SERPAPI_PER_DAY = 7             # verifications per day
+SERPAPI_PER_DAY = 5             # live flight checks per day
+SERPAPI_HOTELS_PER_DAY = 2      # live hotel searches per day (5 + 2 = 7/day ≈ 210/month)
 SERPAPI_REVERIFY_HOURS = 48
 
 # --- Alerts ------------------------------------------------------------------

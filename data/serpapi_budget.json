@@ -1,6 +1,6 @@
 {
  "month": "2026-11",
- "used": 7,
+ "used": 8,
  "days": {
   "2026-11-29": 7
  },
@@ -110,5 +110,8 @@
     "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTIyagcIARIDTVNQcgcIARIDVFBBGh4SCjIwMjctMDEtMjRqBwgBEgNUUEFyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
    }
   }
+ },
+ "hotel_days": {
+  "2026-11-29": 1
  }
 }

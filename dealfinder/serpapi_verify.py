@@ -12,7 +12,7 @@ import json
 import time
 
 from . import http
-from .config import (DATA_DIR, SERPAPI_KEY, SERPAPI_PER_DAY, SERPAPI_REVERIFY_HOURS,
+from .config import (DATA_DIR, SERPAPI_HOTELS_PER_DAY, SERPAPI_KEY, SERPAPI_PER_DAY, SERPAPI_REVERIFY_HOURS,
                      SERPAPI_SAFETY_MARGIN, SERPAPI_SOFT_CAP)
 
 SEARCH = "https://serpapi.com/search.json"
@@ -21,9 +21,11 @@ BUDGET_FILE = DATA_DIR / "serpapi_budget.json"
 
 
 class BudgetGuard:
-    def __init__(self, soft_cap: int = SERPAPI_SOFT_CAP, per_day: int = SERPAPI_PER_DAY):
+    def __init__(self, soft_cap: int = SERPAPI_SOFT_CAP, per_day: int = SERPAPI_PER_DAY,
+                 hotels_per_day: int = SERPAPI_HOTELS_PER_DAY):
         self.soft_cap = soft_cap
-        self.per_day = per_day
+        self.per_day = per_day                # flight checks
+        self.hotels_per_day = hotels_per_day  # hotel searches
         self.state = self._load()
         self.account_left: int | None = None
 
@@ -40,6 +42,7 @@ class BudgetGuard:
         if s.get("month") != self._month():
             s = {"month": self._month(), "used": 0, "days": {}, "verified": s.get("verified", {})}
         s.setdefault("days", {})
+        s.setdefault("hotel_days", {})
         s.setdefault("verified", {})
         return s
 
@@ -62,16 +65,24 @@ class BudgetGuard:
     def used_today(self) -> int:
         return self.state["days"].get(self._day(), 0)
 
-    def remaining(self) -> int:
-        local = min(self.soft_cap - self.state["used"], self.per_day - self.used_today)
+    @property
+    def hotels_today(self) -> int:
+        return self.state["hotel_days"].get(self._day(), 0)
+
+    def remaining(self, kind: str = "flight") -> int:
+        daily = (self.per_day - self.used_today) if kind == "flight" else (self.hotels_per_day - self.hotels_today)
+        local = min(self.soft_cap - self.state["used"], daily)
         if self.account_left is None:
             # If we can't confirm with SerpApi, be conservative: allow nothing.
             return 0
         return max(0, min(local, self.account_left - SERPAPI_SAFETY_MARGIN))
 
-    def record(self) -> None:
-        self.state["used"] += 1
-        self.state["days"][self._day()] = self.used_today + 1
+    def record(self, kind: str = "flight") -> None:
+        self.state["used"] += 1  # monthly total covers both kinds
+        if kind == "flight":
+            self.state["days"][self._day()] = self.used_today + 1
+        else:
+            self.state["hotel_days"][self._day()] = self.hotels_today + 1
         if self.account_left is not None:
             self.account_left -= 1
 

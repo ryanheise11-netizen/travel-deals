@@ -69,6 +69,39 @@
     return `Photo by <a href="${esc(safeUrl(p.profile))}" target="_blank" rel="noopener">${esc(p.photographer)}</a> on <a href="${esc(safeUrl(p.unsplash))}" target="_blank" rel="noopener">Unsplash</a>`;
   }
 
+  // ---- where to stay ----
+  // Hotel prices are for one room for 2. Travelers share rooms two to a room.
+  const rooms = () => Math.ceil(party / 2);
+  const stayPP = (roomTotal) => (rooms() * roomTotal) / party;
+  function stayLinks(d) {
+    if (!d.depart || !d.return) return "";
+    const place = `${d.city}${d.country ? ", " + d.country : ""}`;
+    const q = encodeURIComponent(place);
+    const booking = `https://www.booking.com/searchresults.html?ss=${q}&checkin=${d.depart}&checkout=${d.return}&group_adults=${party}&no_rooms=${rooms()}&group_children=0`;
+    const airbnb = `https://www.airbnb.com/s/${encodeURIComponent(place.replace(/, /g, "--"))}/homes?checkin=${d.depart}&checkout=${d.return}&adults=${party}`;
+    const google = `https://www.google.com/travel/search?q=${encodeURIComponent("hotels in " + place)}&checkin=${d.depart}&checkout=${d.return}&adults=${party}&hl=en&gl=us&curr=USD`;
+    return `<div class="stay-links">Find stays: <a href="${esc(booking)}" target="_blank" rel="noopener">Booking.com</a> · <a href="${esc(airbnb)}" target="_blank" rel="noopener">Airbnb</a> · <a href="${esc(google)}" target="_blank" rel="noopener">Google Hotels</a></div>`;
+  }
+  function stayBlock(d) {
+    if (d.trip !== "RT" || !d.depart) return "";
+    const s = d.stay;
+    if (!s || !s.picks || !s.picks.length) {
+      return `<div class="stay"><div class="stay-head">Where to stay</div>${stayLinks(d)}</div>`;
+    }
+    const n = d.nights;
+    const pick = (p, main) => `<a class="stay-pick${main ? " main" : ""}" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">
+        ${p.image && main ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ""}
+        <span class="stay-info"><span class="stay-tag">${esc(p.pick || "")}</span>
+          <b>${esc(p.name)}</b>
+          <span class="stay-sub">${p.rating ? `★ ${esc(p.rating)}${p.reviews ? ` (${Number(p.reviews).toLocaleString()})` : ""} · ` : ""}${money(p.per_night)}/night · ${money(p.total)} for ${n} nights</span></span>
+        <span class="stay-pp">${money(stayPP(p.total))}<small>/person</small></span></a>`;
+    const total = d.price + stayPP(s.picks[0].total);
+    return `<div class="stay"><div class="stay-head">Where to stay <span>${party === 1 ? "solo room" : `${rooms()} room${rooms() > 1 ? "s" : ""} for ${party}`}</span></div>
+      ${s.picks.map((p, i) => pick(p, i === 0)).join("")}
+      <div class="trip-total">Flight + ${n} nights ≈ <b>${money(total)}</b> per person${party > 1 ? ` · ${money(total * party)} for ${party}` : ""}</div>
+      ${stayLinks(d)}</div>`;
+  }
+
   function bookLabel(d) {
     if (d.source !== "Travelpayouts") return "Read deal";
     if (d.verified) return "Book on Google Flights";
@@ -104,6 +137,7 @@
         ${dates ? `<div class="dates">${esc(dates)}${d.duration_min && !isRss ? ` · ${esc(dur(d.duration_min))} out` : ""}</div>` : ""}
         <div class="facts">${facts}</div>
         ${compare ? `<div class="compare">${compare}</div>` : ""}
+        ${stayBlock(d)}
         <div class="card-foot"><div class="photo-credit">${credit(d)}</div>
           <a class="btn" href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener">${bookLabel(d)} ↗</a></div>
       </div></article>`;
@@ -128,6 +162,7 @@
         <h1>${esc(d.city)} <em>for ${money(d.price)}</em></h1>
         <div class="hero-meta">
           <span>${esc(d.origin)} → ${esc(d.dest)} · ${d.trip === "RT" ? `${fmtDate(d.depart)}–${fmtDate(d.return)}` : `one way ${fmtDate(d.depart)}`}</span>
+          ${d.stay && d.stay.picks && d.stay.picks.length ? `<span>Flight + ${d.nights} nights ≈ <b>${money(d.price + stayPP(d.stay.picks[0].total))}</b>/person</span>` : ""}
           ${d.airline_name ? `<span>${esc(d.airline_name)}</span>` : ""}${stopsTxt(d.stops) ? `<span>${esc(stopsTxt(d.stops))}</span>` : ""}
         </div>
         <div class="hero-cta">${badges(d, true)}${pct ? "" : ""}

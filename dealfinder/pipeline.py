@@ -6,7 +6,7 @@ import hashlib
 import json
 import time
 
-from . import geo, history, photos, scoring, serpapi_verify, travelpayouts
+from . import geo, history, hotels, photos, scoring, serpapi_verify, travelpayouts
 from .config import EXCLUDE_COUNTRIES, ORIGINS, SITE_DATA_DIR, TRAVELPAYOUTS_TOKEN
 
 MAX_OUTPUT = 240
@@ -76,7 +76,7 @@ PUBLIC_FIELDS = ["id", "source", "origin", "origin_name", "origin_kind", "dest",
                  "nights", "airline", "airline_name", "stops", "return_stops", "duration_min", "link",
                  "verified", "verified_at", "verify_failed", "price_level", "baseline", "baseline_source",
                  "baseline_points", "pct_below", "label", "score", "miles", "per_1000mi", "headline",
-                 "published", "nearby_hub", "origin_text", "dest_text"]
+                 "published", "nearby_hub", "origin_text", "dest_text", "stay", "trip_total_pp"]
 
 
 def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
@@ -123,6 +123,11 @@ def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
         for f in pool:
             if f.get("verified") or f.get("verify_failed"):
                 rescore(f, hist, mins)
+
+        log("== Where to stay (SerpApi Google Hotels)")
+        if getattr(args, "hotels_max", None) is not None:
+            guard.hotels_per_day = min(guard.hotels_per_day, guard.hotels_today + args.hotels_max)
+        hotels.enrich(cands, guard, allow_paid=not getattr(args, "no_verify", False), log=log)
 
     # RSS deals: compare against our history for the same route if we have it
     for d in rss:

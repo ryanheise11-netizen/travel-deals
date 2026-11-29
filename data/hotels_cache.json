@@ -1,0 +1,33 @@
+{
+"Fort Lauderdale|United States|2027-01-28|2027-02-04": {
+"adults": 2,
+"picks": [
+{
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdP0KdX6x8AvtL7w4L74YChZehf7YAbfljtUlkxLUPVvrMPkaED6DJElN9g4oj1HQ2qyyf_FDGraNL1BEyVt7g7yja1r5GbRZhP5npIHSxIPoJNKRN4c65dnyqRkRrtGM8CXyX7iQ=s287-w287-h192-n-k-no-v1",
+"link": "https://www.motel6.com/property/motel-fort-lauderdale-florida-us-294579?lid=Local_Milestone&travelAgentNumber=TA001305&corporatePlusNumber=CP792N5W&utm_source=google%20my%20business&utm_medium=organic%20listing&utm_campaign=visit%20website&utm_content=global",
+"name": "Motel 6 Fort Lauderdale, FL",
+"per_night": 109,
+"pick": "Budget pick",
+"rating": 4.1,
+"reviews": 3262,
+"stars": 2,
+"total": 760,
+"type": "hotel"
+},
+{
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcJ1vDMXFBabHJHk6ZP5Pih08qKjA-mg0FQr5EWhWWagnemiMyrJl6t9rkOL5MPV0UoSkjt3GsZVuPNI9N6cVdFiUJiZoK9r_TB82PAC5tQ-_SwiLGR_apxowqIJuSv6GaBlG_29a2jOgpj=s287-w287-h192-n-k-no-v1",
+"link": "https://victoriahotelfl.com/",
+"name": "The Victoria Hotel",
+"per_night": 154,
+"pick": "Best rated value",
+"rating": 4.9,
+"reviews": 65,
+"stars": null,
+"total": 1079,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2027-01-28&checkout=2027-02-04&adults=2&hl=en&gl=us&curr=USD",
+"t": 1795974756
+}
+}

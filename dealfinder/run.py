@@ -52,6 +52,7 @@ def main(argv=None) -> int:
     ap.add_argument("--verify-max", type=int, default=None, help="cap SerpApi searches this run")
     ap.add_argument("--origins", default="", help="comma list, e.g. MSP,ORD (testing)")
     ap.add_argument("--months", type=int, default=0, help="limit months swept (testing)")
+    ap.add_argument("--hotels-max", type=int, default=None, help="cap hotel searches this run")
     ap.add_argument("--alert-score", type=float, default=None, help="override alert threshold (testing)")
     args = ap.parse_args(argv)
 
