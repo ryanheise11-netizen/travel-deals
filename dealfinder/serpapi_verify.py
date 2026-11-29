@@ -130,11 +130,9 @@ def parse(resp: dict) -> dict | None:
     }
 
 
-def verify(candidates: list[dict], guard: BudgetGuard, log=print) -> int:
-    """Mutates candidates in place with live data. Returns # of paid searches made."""
-    if not SERPAPI_KEY:
-        log("  SerpApi: no key set, skipping verification")
-        return 0
+def verify(candidates: list[dict], guard: BudgetGuard, log=print, allow_paid: bool = True) -> int:
+    """Mutates candidates in place with live data. Returns # of paid searches made.
+    Results from the last 48h are always re-applied for free, even when allow_paid=False."""
     made = 0
     # Re-apply recent verifications for free first
     todo = []
@@ -144,6 +142,13 @@ def verify(candidates: list[dict], guard: BudgetGuard, log=print) -> int:
             apply(f, prev["result"], prev["t"])
         else:
             todo.append(f)
+    reused = len(candidates) - len(todo)
+    if reused:
+        log(f"  SerpApi: re-applied {reused} live check(s) from the last {SERPAPI_REVERIFY_HOURS}h (free)")
+    if not allow_paid or not SERPAPI_KEY:
+        log("  SerpApi: no new paid searches this run")
+        guard.save()
+        return 0
     guard.refresh_account()
     log(f"  SerpApi budget: used {guard.state['used']}/{guard.soft_cap} this month, "
         f"{guard.used_today}/{guard.per_day} today, account says {guard.account_left} left")

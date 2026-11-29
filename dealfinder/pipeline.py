@@ -105,7 +105,7 @@ def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
         rescore(f, hist, mins)
 
     # Verify the best candidates with live prices (budget-guarded)
-    if not getattr(args, "no_verify", False):
+    if True:  # always re-apply recent live checks; only paid searches are optional
         log("== Live verification (SerpApi)")
         pool, seen = [], set()
         for f in sorted(cands, key=lambda f: -f["score"]):
@@ -119,7 +119,7 @@ def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
         guard = serpapi_verify.BudgetGuard()
         if getattr(args, "verify_max", None) is not None:
             guard.per_day = min(guard.per_day, guard.used_today + args.verify_max)
-        serpapi_verify.verify(pool, guard, log=log)
+        serpapi_verify.verify(pool, guard, log=log, allow_paid=not getattr(args, "no_verify", False))
         for f in pool:
             if f.get("verified") or f.get("verify_failed"):
                 rescore(f, hist, mins)
