@@ -28,27 +28,18 @@ SERPAPI_KEY = os.environ.get("SERPAPI_KEY", "")
 UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY", "")
 
 # --- Home airports -----------------------------------------------------------
-# kind: "home" = your airports; "drive" = worth-a-drive options.
-# drive_hours = rough driving time from Rochester, MN (for the badge).
+# Minnesota departures only (connections elsewhere are fine; the trip must START here).
+# Add another MN airport (e.g. "DLH": Duluth) by adding it here and in RSS_ORIGIN_KEYWORDS.
 ORIGINS = {
-    "MSP": {"name": "Minneapolis–St. Paul", "kind": "home", "drive_hours": 1.3},
-    "RST": {"name": "Rochester, MN", "kind": "home", "drive_hours": 0.2},
-    "LSE": {"name": "La Crosse, WI", "kind": "home", "drive_hours": 1.3},
-    "ORD": {"name": "Chicago O'Hare", "kind": "drive", "drive_hours": 5.5},
-    "DSM": {"name": "Des Moines", "kind": "drive", "drive_hours": 3.3},
+    "MSP": {"name": "Minneapolis–St. Paul", "kind": "home"},
+    "RST": {"name": "Rochester, MN", "kind": "home"},
 }
 
-# Hub cities whose RSS deals we keep (city names as they appear in headlines).
+# Departure names whose RSS deals we keep (city names as they appear in headlines).
 RSS_ORIGIN_KEYWORDS = {
     "MSP": ["minneapolis", "st. paul", "st paul", "msp"],
     "RST": ["rochester, mn", "rochester mn", "rst"],
-    "LSE": ["la crosse", "lse"],
-    "ORD": ["chicago", "ord", "o'hare"],
-    "DSM": ["des moines", "dsm"],
 }
-# Deals from these get a "nearby hub" tag (still a drive/cheap hop away).
-RSS_NEARBY_KEYWORDS = ["milwaukee", "madison", "omaha", "sioux falls", "fargo", "eau claire",
-                       "multiple us cities", "many us cities", "various us cities", "several us cities"]
 
 MONTHS_AHEAD = 9
 
@@ -79,10 +70,9 @@ ALERT_SCORE = 80
 
 # --- RSS feeds (checked 2026-11-29) ------------------------------------------
 # Fly4free was checked and dropped: its feeds are Europe-origin deals only.
-# The Flight Deal only has per-city feeds for big hubs (Chicago yes, MSP no).
+# The Flight Deal has no MSP feed; its main feed is filtered to Minnesota departures.
 RSS_FEEDS = {
     "The Flight Deal": "https://www.theflightdeal.com/feed/",
-    "The Flight Deal (Chicago)": "https://www.theflightdeal.com/category/flight-deals/chicago/feed/",
     "Thrifty Traveler": "https://thriftytraveler.com/feed/",
     # Cloudflare-protected (403 to scripts). Tried politely once; skipped if blocked.
     "Secret Flying": "https://www.secretflying.com/feed/",

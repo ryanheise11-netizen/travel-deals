@@ -1,4 +1,4 @@
-"""Deal-site RSS feeds → normalized deals departing our airports or nearby hubs.
+"""Deal-site RSS feeds → normalized deals departing Minnesota (MSP/RST).
 
 Only public RSS feeds are read (no page scraping). Headlines are parsed with
 regexes, so oddly-worded posts are skipped rather than guessed at.
@@ -12,7 +12,7 @@ import time
 import xml.etree.ElementTree as ET
 
 from . import geo, http
-from .config import RSS_FEEDS, RSS_NEARBY_KEYWORDS, RSS_ORIGIN_KEYWORDS
+from .config import RSS_FEEDS, RSS_ORIGIN_KEYWORDS
 
 MAX_AGE_DAYS = 14
 
@@ -27,20 +27,17 @@ def _text(el, tag: str) -> str:
     return (el.findtext(tag) or "").strip()
 
 
-def match_origin(text: str) -> tuple[str | None, bool]:
-    """Returns (origin airport code or None, is_nearby_hub)."""
+def match_origin(text: str) -> str | None:
+    """Returns the Minnesota origin airport code, or None (deal doesn't leave from MN)."""
     low = f" {text.lower()} "
     for code, words in RSS_ORIGIN_KEYWORDS.items():
         for w in words:
             if len(w) <= 3:
                 if re.search(rf"\b{re.escape(w)}\b", low) and w.upper() == code:
-                    return code, False
+                    return code
             elif w in low:
-                return code, False
-    for w in RSS_NEARBY_KEYWORDS:
-        if re.search(rf"\b{re.escape(w)}\b", low):
-            return None, True
-    return None, False
+                return code
+    return None
 
 
 def _city_index() -> dict:
@@ -91,17 +88,16 @@ def parse_item(feed_name: str, title: str, link: str, desc: str, pub_ts: float) 
         if g:
             origin_txt, dest_txt = g["origin"], g["dest"]
     probe = origin_txt or title
-    origin, nearby = match_origin(probe)
-    if not origin and not nearby:
+    origin = match_origin(probe)
+    if not origin:
         return None
     dest_city = lookup_city(dest_txt) if dest_txt else None
     low = title.lower()
     trip = "OW" if ("one way" in low or "one-way" in low) else "RT"
     return {
         "source": feed_name.split(" (")[0],
-        "origin": origin or "HUB",
-        "origin_group": origin or "HUB",
-        "nearby_hub": bool(nearby and not origin),
+        "origin": origin,
+        "origin_group": origin,
         "origin_text": (origin_txt or "").strip(),
         "dest": dest_city,
         "dest_city": dest_city,
@@ -152,5 +148,5 @@ def fetch(log=print) -> list[dict]:
             if d:
                 deals.append(d)
                 kept += 1
-        log(f"  RSS {name}: {len(items)} items, {kept} relevant to MN/nearby hubs")
+        log(f"  RSS {name}: {len(items)} items, {kept} leaving from Minnesota")
     return deals

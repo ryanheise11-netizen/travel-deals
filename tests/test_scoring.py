@@ -65,9 +65,12 @@ def test_history_record_and_baseline():
 
 
 def test_rss_parse_flight_deal_headline():
-    d = rss_feeds.parse_item("The Flight Deal", "United: Chicago – Dublin, Ireland. $505 (Basic Economy) / "
+    d = rss_feeds.parse_item("The Flight Deal", "Delta: Minneapolis – Dublin, Ireland. $505 (Basic Economy) / "
                              "$745 (Regular Economy). Roundtrip, including all Taxes", "https://x", "", 0)
-    assert d and d["origin"] == "ORD" and d["dest"] == "DUB" and d["price"] == 505 and d["trip"] == "RT"
+    assert d and d["origin"] == "MSP" and d["dest"] == "DUB" and d["price"] == 505 and d["trip"] == "RT"
+    # Minnesota departures only: Chicago / "multiple US cities" deals are dropped
+    assert rss_feeds.parse_item("The Flight Deal", "United: Chicago – Dublin, Ireland. $505 ...", "u", "", 0) is None
+    assert rss_feeds.parse_item("Thrifty Traveler", "Fly to Tokyo from Multiple US Cities for $499", "u", "", 0) is None
     assert rss_feeds.parse_item("The Flight Deal", "Delta: Seattle – Porto, Portugal. $567 ...", "u", "", 0) is None
 
 

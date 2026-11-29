@@ -16,8 +16,10 @@ BOOTSTRAP_MAX_PER_RUN = 450
 
 def enrich(f: dict) -> dict | None:
     o = ORIGINS.get(f["origin_group"]) or ORIGINS.get(f["origin"])
-    f["origin_kind"] = o["kind"] if o else "hub"
-    f["origin_name"] = o["name"] if o else (f.get("origin_text") or "Nearby hub")
+    if not o:
+        return None  # Minnesota departures only
+    f["origin_kind"] = o["kind"]
+    f["origin_name"] = o["name"]
     if f.get("dest"):
         info = geo.city_info(f["dest"])
         if not info or info["country_code"] in EXCLUDE_COUNTRIES:
@@ -30,8 +32,8 @@ def enrich(f: dict) -> dict | None:
                   "lat": None, "lon": None})
     if f.get("airline") and not f.get("airline_name"):
         f["airline_name"] = geo.airline_name(f["airline"])
-    # don't show trips to your own metro (MSP→MSP city, ORD→CHI)
-    home_cities = {geo.city_code(c) for c in ORIGINS} | {"CHI"}
+    # don't show trips to your own metro (MSP→MSP city)
+    home_cities = {geo.city_code(c) for c in ORIGINS}
     if f.get("dest_city") in home_cities:
         return None
     return f
@@ -76,7 +78,7 @@ PUBLIC_FIELDS = ["id", "source", "origin", "origin_name", "origin_kind", "dest",
                  "nights", "airline", "airline_name", "stops", "return_stops", "duration_min", "link",
                  "verified", "verified_at", "verify_failed", "price_level", "baseline", "baseline_source",
                  "baseline_points", "pct_below", "label", "score", "miles", "per_1000mi", "headline",
-                 "published", "nearby_hub", "origin_text", "dest_text", "stay", "trip_total_pp"]
+                 "published", "origin_text", "dest_text", "stay", "trip_total_pp"]
 
 
 def run(tp: list[dict], rss: list[dict], args, log=print) -> int:

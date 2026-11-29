@@ -111,7 +111,6 @@
   function card(d) {
     const isRss = d.source !== "Travelpayouts";
     const tl = [];
-    if (d.origin_kind === "drive") tl.push(`<span class="badge drive">🚗 Worth a drive · ${esc(DATA.meta.origins[d.origin]?.drive_hours ?? "")}h</span>`);
     const dates = d.depart
       ? (d.trip === "RT" ? `${fmtDate(d.depart)} → ${fmtDate(d.return)} · ${d.nights} night${d.nights === 1 ? "" : "s"}` : `One way · ${fmtDateY(d.depart)}`)
       : (isRss ? "Various dates" : "");
@@ -131,7 +130,7 @@
           <div class="price"><strong>${money(d.price)}</strong><span>${d.trip === "RT" ? "round trip" : "one way"}${party > 1 ? ` · ${money(d.price * party)} for ${party}` : " /person"}</span></div></div>
       </div>
       <div class="card-body">
-        <div class="route">${esc(d.origin === "HUB" ? (d.origin_text || "Nearby hub") : d.origin)} <span class="arrow">→</span> ${esc(d.dest || d.dest_city || d.city)}
+        <div class="route">${esc(d.origin)} <span class="arrow">→</span> ${esc(d.dest || d.dest_city || d.city)}
           <span class="badge" style="margin-left:auto">${esc(d.source)}</span></div>
         ${isRss && d.headline ? `<div class="headline">${esc(d.headline)}</div>` : ""}
         ${dates ? `<div class="dates">${esc(dates)}${d.duration_min && !isRss ? ` · ${esc(dur(d.duration_min))} out` : ""}</div>` : ""}
@@ -158,7 +157,7 @@
     hero.innerHTML = `${d.photo ? `<img class="hero-img" src="${esc(d.photo.url)}" alt="${esc(d.photo.alt)}" fetchpriority="high">` : ""}
       ${d.photo ? `<div class="credit">${credit(d)}</div>` : ""}
       <div class="hero-body wrap">
-        <div class="kicker"><span class="dot"></span>Today's best find${d.origin_kind === "drive" ? " · worth the drive" : ""}</div>
+        <div class="kicker"><span class="dot"></span>Today's best find</div>
         <h1>${esc(d.city)} <em>for ${money(d.price)}</em></h1>
         <div class="hero-meta">
           <span>${esc(d.origin)} → ${esc(d.dest)} · ${d.trip === "RT" ? `${fmtDate(d.depart)}–${fmtDate(d.return)}` : `one way ${fmtDate(d.depart)}`}</span>
@@ -202,7 +201,7 @@
     const counts = {};
     DATA.deals.forEach((d) => { counts[d.origin] = (counts[d.origin] || 0) + 1; });
     $("#f-origin").innerHTML = `<button type="button" class="chip" data-o="" aria-pressed="true">All airports</button>` +
-      Object.keys(o).map((k) => `<button type="button" class="chip" data-o="${k}" aria-pressed="false">${k}${o[k].kind === "drive" ? " 🚗" : ""} <small>${counts[k] || 0}</small></button>`).join("");
+      Object.keys(o).map((k) => `<button type="button" class="chip" data-o="${k}" aria-pressed="false">${k} <small>${counts[k] || 0}</small></button>`).join("");
     $("#f-origin").addEventListener("click", (e) => {
       const btn = e.target.closest(".chip"); if (!btn) return;
       const k = btn.dataset.o;

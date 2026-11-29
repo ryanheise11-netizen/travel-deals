@@ -89,7 +89,5 @@ def score(f: dict, baseline: float | None, baseline_src: str, points: int) -> di
         s += 3  # a confirmed fare beats a cached one of equal merit
     if f.get("miles"):
         s += min(10, f["miles"] / 500)  # favor real trips: long-haul gets up to +10
-    if f.get("origin_kind") == "drive":
-        s -= 10  # ORD/DSM need to clear a higher bar than MSP
     f["score"] = round(s, 1)
     return f

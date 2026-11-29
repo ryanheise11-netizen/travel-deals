@@ -50,7 +50,7 @@ def main(argv=None) -> int:
     ap.add_argument("--fetch-only", action="store_true")
     ap.add_argument("--no-verify", action="store_true")
     ap.add_argument("--verify-max", type=int, default=None, help="cap SerpApi searches this run")
-    ap.add_argument("--origins", default="", help="comma list, e.g. MSP,ORD (testing)")
+    ap.add_argument("--origins", default="", help="comma list, e.g. MSP,RST (testing)")
     ap.add_argument("--months", type=int, default=0, help="limit months swept (testing)")
     ap.add_argument("--hotels-max", type=int, default=None, help="cap hotel searches this run")
     ap.add_argument("--alert-score", type=float, default=None, help="override alert threshold (testing)")
@@ -69,7 +69,7 @@ def main(argv=None) -> int:
             print(f"\n-- {o}: {len(fs)} fares to {dests} destinations; cheapest international:")
             intl = [f for f in fs if (geo.city_info(f['dest']) or {}).get('region') not in ('USA & Canada', None)]
             print(table(intl, 8))
-        print(f"\n== {len(rss)} RSS deals for MN airports / nearby hubs")
+        print(f"\n== {len(rss)} RSS deals leaving from Minnesota")
         print(table(sorted(rss, key=lambda f: f["price"]), 20))
 
         if SERPAPI_KEY and not args.no_verify and tp:
