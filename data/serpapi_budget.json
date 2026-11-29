@@ -1,8 +1,8 @@
 {
  "month": "2026-11",
- "used": 4,
+ "used": 7,
  "days": {
-  "2026-11-29": 4
+  "2026-11-29": 7
  },
  "verified": {
   "MSP-CUN-RT-2026-12-12-2026-12-15": {
@@ -63,6 +63,51 @@
     ],
     "price_level": "typical",
     "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTI5agcIARIDT1JEcgcIARIDTVNQQAFIAXABmAEC&tfu=EgIIAg"
+   }
+  },
+  "ORD-LAX-RT-2026-12-13-2027-01-06": {
+   "t": 1795974053,
+   "result": {
+    "price": 308,
+    "airline": "Frontier",
+    "stops": 1,
+    "duration_min": 675,
+    "typical_range": [
+     200,
+     370
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTEzagcIARIDT1JEcgcIARIDTEFYGh4SCjIwMjctMDEtMDZqBwgBEgNMQVhyBwgBEgNPUkRAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "ORD-GDL-RT-2027-01-12-2027-01-20": {
+   "t": 1795974059,
+   "result": {
+    "price": 332,
+    "airline": "Viva",
+    "stops": 0,
+    "duration_min": 270,
+    "typical_range": [
+     245,
+     380
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTEyagcIARIDT1JEcgcIARIDR0RMGh4SCjIwMjctMDEtMjBqBwgBEgNHRExyBwgBEgNPUkRAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-TPA-RT-2027-01-22-2027-01-24": {
+   "t": 1795974067,
+   "result": {
+    "price": 280,
+    "airline": "Frontier",
+    "stops": 1,
+    "duration_min": 455,
+    "typical_range": [
+     185,
+     340
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTIyagcIARIDTVNQcgcIARIDVFBBGh4SCjIwMjctMDEtMjRqBwgBEgNUUEFyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
    }
   }
  }
