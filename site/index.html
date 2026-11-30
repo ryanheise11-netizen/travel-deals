@@ -153,6 +153,19 @@
       <label><input type="radio" name="tier" value="budget"><span><b>Budget</b><small>Cheapest decent 3–4★ hotel, rated 4.0+</small></span></label>
       <label><input type="radio" name="tier" value="mid" checked><span><b>Mid-range</b><small>A typical, comfortable 3–4★ hotel</small></span></label>
     </fieldset>
+    <fieldset class="breaks" id="breaks-set"><legend>My breaks</legend>
+      <p class="settings-note">Trips that fit a break get a tag, and the <b>Fits my breaks</b> filter shows only those. A trip fits if it leaves no more than a day before the break starts and is back by its last day. Saved on this phone only.</p>
+      <div class="season" role="radiogroup" aria-label="When basketball season ends">
+        <span class="season-q"><b>Basketball season ends</b><small>Sets when your "After basketball" break starts</small></span>
+        <label><input type="radio" name="season" value="feb21"><span>Feb 21<small>no conference tournament</small></span></label>
+        <label><input type="radio" name="season" value="tourney"><span>Mar 2<small>after the NSIC tournament (estimate)</small></span></label>
+      </div>
+      <div id="breaks-list"></div>
+      <div class="breaks-actions">
+        <button type="button" class="btn soft" id="break-add">+ Add a break</button>
+        <button type="button" class="link-btn" id="break-reset">Reset to Winona State dates</button>
+      </div>
+    </fieldset>
     <p class="settings-note">Rooms are shared two to a room, so 1 traveler pays the whole room, 2 split one room, 3–4 split two rooms. Change travelers with the 1–4 buttons at the top. Hotel prices are <b>live</b> where we searched those exact dates, <b>from recent searches</b> in that city when we have them, and otherwise a rough <b>estimate</b>.</p>
     <button class="btn" value="done">Done</button>
   </form>

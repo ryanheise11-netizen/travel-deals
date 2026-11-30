@@ -24,11 +24,39 @@
   };
 
   let DATA = null, party = store.get("party", 1), shown = PAGE, map = null, markers = null;
-  const state = { origins: new Set(), region: "", month: "", trip: "", len: "", sort: "score", max: 1500, nonstop: false, dealsOnly: false, savedOnly: false, intl: false, live: false };
+  const state = { origins: new Set(), region: "", month: "", trip: "", len: "", sort: "score", max: 1500, nonstop: false, dealsOnly: false, savedOnly: false, intl: false, live: false, fitsBreaks: false, weekend: false };
   // Saved trips live on this device only: { key: {price, city, origin, dest, trip, depart, return, saved_at} }
   let saved = store.get("saved", {});
   // Settings: include a hotel in the price, and which level
   const opts = Object.assign({ hotel: false, tier: "mid" }, store.get("opts", {}));
+  // ---- my breaks (Winona State 2026–27, from winona.edu; editable in Settings) ----
+  // Season end: Feb 21 if no conference tournament, else the day after the NSIC final
+  // (2027 dates not posted yet; Mar 2 follows the usual Saturday–Tuesday pattern).
+  const SEASON_END = { feb21: "2027-02-21", tourney: "2027-03-02" };
+  const addDays = (iso, n) => { const t = new Date(iso + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+  const WSU_BREAKS = () => [
+    { id: "winter", name: "Winter break", start: "2026-12-11", end: "2027-01-10", on: false, note: "Off: basketball season" },
+    { id: "season", name: "After basketball", start: addDays(SEASON_END[breakOpts.season], 1), end: "2027-03-14", on: true, early: 0, note: "Through spring break (Mar 8–12)" },
+    { id: "springday", name: "Spring break day", start: "2027-04-09", end: "2027-04-11", on: true, note: "No classes Fri Apr 9" },
+    { id: "summer", name: "Summer break", start: "2027-05-07", end: "2027-08-22", on: true, note: "After finals; fall start is an estimate" },
+  ];
+  const breakOpts = Object.assign({ season: "tourney" }, store.get("breakOpts", {}));
+  let breaks = store.get("breaks", null) || WSU_BREAKS();
+  const saveBreaks = () => { store.set("breaks", breaks); store.set("breakOpts", breakOpts); };
+  // The break this trip fits in, or null
+  function fitBreak(d) {
+    if (!d.depart) return null;
+    const ret = d.trip === "RT" ? d.return : d.depart;
+    if (!ret) return null;
+    return breaks.find((b) => b.on && b.start && b.end && d.depart >= addDays(b.start, -(b.early ?? 1)) && ret <= b.end) || null;
+  }
+  // Leave Thursday or Friday, back Sunday or Monday, 2–4 nights
+  function weekendTrip(d) {
+    if (d.trip !== "RT" || !d.depart || !d.return || d.nights < 2 || d.nights > 4) return false;
+    const dow = (s) => new Date(s + "T12:00:00Z").getUTCDay();
+    return [4, 5].includes(dow(d.depart)) && [0, 1].includes(dow(d.return));
+  }
+
   const dkey = (d) => d.source === "Travelpayouts"
     ? [d.origin, d.dest_city || d.city, d.trip, d.depart || "", d.return || ""].join("_")
     : "rss_" + d.id;
@@ -92,6 +120,8 @@
     const b = [];
     if (d.label === "mistake") b.push(`<span class="badge mistake">⚡ Possible mistake fare</span>`);
     if (d.pct_below != null && d.pct_below >= 0.05) b.push(`<span class="badge pct">${Math.round(d.pct_below * 100)}% below normal</span>`);
+    const fb = fitBreak(d);
+    if (fb) b.push(`<span class="badge brk">🎒 ${esc(fb.name)}</span>`);
     if (!inHero) {
       if (d.verified) b.push(`<span class="badge live">✓ Live price</span>`);
       else if (d.source === "Travelpayouts") b.push(`<span class="badge" title="From recent searches; may have changed">Cached</span>`);
@@ -274,6 +304,8 @@
     if (state.savedOnly && !saved[dkey(d)]) return false;
     if (state.intl && d.region === "USA & Canada") return false;
     if (state.live && !d.verified) return false;
+    if (state.fitsBreaks && !fitBreak(d)) return false;
+    if (state.weekend && !weekendTrip(d)) return false;
     return nightsOk(d);
   }
   const SORTS = {
@@ -317,7 +349,7 @@
     bind("#f-nonstop", "nonstop", "change", (el) => el.checked); bind("#f-deals", "dealsOnly", "change", (el) => el.checked);
     $("#f-max").addEventListener("input", (e) => { state.max = +e.target.value; $("#f-max-out").textContent = state.max >= 1500 ? "any" : money(state.max); update(); });
     $("#f-reset").addEventListener("click", () => {
-      Object.assign(state, { region: "", month: "", trip: "", len: "", sort: "score", max: 1500, nonstop: false, dealsOnly: false, savedOnly: false, intl: false, live: false });
+      Object.assign(state, { region: "", month: "", trip: "", len: "", sort: "score", max: 1500, nonstop: false, dealsOnly: false, savedOnly: false, intl: false, live: false, fitsBreaks: false, weekend: false });
       state.origins.clear(); $("#filters").reset(); $("#f-max-out").textContent = "any";
       [...$("#f-origin").querySelectorAll("[data-o]")].forEach((c) => c.setAttribute("aria-pressed", String(!c.dataset.o)));
       $("#f-saved").setAttribute("aria-pressed", "false");
@@ -326,13 +358,14 @@
   }
 
   function activeCount() {
-    return [state.region, state.month, state.trip, state.len, state.sort !== "score", state.max < 1500, state.nonstop, state.dealsOnly].filter(Boolean).length;
+    return [state.region, state.month, state.trip, state.len, state.sort !== "score", state.max < 1500, state.nonstop, state.dealsOnly, state.fitsBreaks, state.weekend].filter(Boolean).length;
   }
 
   // ---- popular filters: one-tap chips with live counts (Booking.com-style) ----
   const QUICK = [
     { id: "nonstop", label: "Nonstop", on: () => state.nonstop, set: (v) => { state.nonstop = v; $("#f-nonstop").checked = v; }, test: (d) => d.stops === 0 },
-    { id: "weekend", label: "Weekend trips", on: () => state.len === "2-4", set: (v) => { state.len = v ? "2-4" : ""; $("#f-len").value = state.len; }, test: (d) => d.trip === "RT" && d.nights >= 2 && d.nights <= 4 },
+    { id: "breaks", label: "🎒 Fits my breaks", on: () => state.fitsBreaks, set: (v) => { state.fitsBreaks = v; }, test: (d) => !!fitBreak(d) },
+    { id: "weekend", label: "Weekend trip", on: () => state.weekend, set: (v) => { state.weekend = v; }, test: weekendTrip },
     { id: "cheap", label: "Under $300", on: () => state.max === 300, set: (v) => { state.max = v ? 300 : 1500; $("#f-max").value = state.max; $("#f-max-out").textContent = v ? money(300) : "any"; }, test: (d) => total(d) <= 300 },
     { id: "deals", label: "Great deals", on: () => state.dealsOnly, set: (v) => { state.dealsOnly = v; $("#f-deals").checked = v; }, test: (d) => d.label === "deal" || d.label === "mistake" },
     { id: "intl", label: "International", on: () => state.intl, set: (v) => { state.intl = v; }, test: (d) => d.region !== "USA & Canada" },
@@ -610,6 +643,42 @@
     $(".range span").firstChild.textContent = opts.hotel ? "Max flight + hotel " : "Max price ";
     if (rerender && DATA) { renderHero(DATA.deals); update(false); if (openKey) openDetail(openKey); }
   }
+  function renderBreaks() {
+    document.querySelectorAll('input[name="season"]').forEach((r) => { r.checked = r.value === breakOpts.season; });
+    $("#breaks-list").innerHTML = breaks.map((b, i) => `<div class="break-row${b.on ? "" : " off"}" data-i="${i}">
+        <label class="break-on"><input type="checkbox" data-f="on" ${b.on ? "checked" : ""} aria-label="Use ${esc(b.name)}"></label>
+        <div class="break-fields">
+          <input type="text" data-f="name" value="${esc(b.name)}" aria-label="Break name" maxlength="40">
+          <div class="break-dates"><input type="date" data-f="start" value="${esc(b.start)}" aria-label="${esc(b.name)} starts"><span>to</span><input type="date" data-f="end" value="${esc(b.end)}" aria-label="${esc(b.name)} ends"></div>
+          ${b.note ? `<small>${esc(b.note)}</small>` : ""}
+        </div>
+        <button type="button" class="link-btn" data-del="${i}" aria-label="Remove ${esc(b.name)}">✕</button></div>`).join("");
+  }
+  function breaksChanged() { saveBreaks(); if (DATA) { renderHero(DATA.deals); update(false); } }
+  $("#breaks-list").addEventListener("change", (e) => {
+    const row = e.target.closest("[data-i]"); const f = e.target.dataset.f; if (!row || !f) return;
+    const b = breaks[+row.dataset.i];
+    b[f] = f === "on" ? e.target.checked : e.target.value.trim();
+    if (f !== "name") b.note = "";
+    row.classList.toggle("off", !b.on);
+    breaksChanged();
+  });
+  $("#breaks-list").addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del]"); if (!del) return;
+    breaks.splice(+del.dataset.del, 1); renderBreaks(); breaksChanged();
+  });
+  $("#break-add").addEventListener("click", () => {
+    breaks.push({ id: "b" + Date.now(), name: "My break", start: "", end: "", on: true }); renderBreaks();
+    const rows = document.querySelectorAll(".break-row"); rows[rows.length - 1].querySelector('[data-f="name"]').select();
+  });
+  $("#break-reset").addEventListener("click", () => { breaks = WSU_BREAKS(); renderBreaks(); breaksChanged(); toast("Breaks reset to Winona State's 2026–27 calendar"); });
+  document.querySelectorAll('input[name="season"]').forEach((r) => r.addEventListener("change", () => {
+    breakOpts.season = r.value;
+    const s = breaks.find((b) => b.id === "season");
+    if (s) s.start = addDays(SEASON_END[breakOpts.season], 1);
+    renderBreaks(); breaksChanged();
+  }));
+  renderBreaks();
   $("#open-settings").addEventListener("click", () => $("#settings").showModal());
   $("#settings").addEventListener("click", (e) => { if (e.target === e.currentTarget) $("#settings").close(); });
   $("#opt-hotel").addEventListener("change", (e) => { opts.hotel = e.target.checked; applyOpts(); });

@@ -2,7 +2,7 @@
    - deals.json: network first (always try for the newest prices), last copy when offline.
    - the page itself (html/css/js/icons): served from cache instantly, refreshed in the background.
    Bump VERSION when the list of shell files changes. */
-const VERSION = "msp-deals-v1";
+const VERSION = "msp-deals-v2";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {

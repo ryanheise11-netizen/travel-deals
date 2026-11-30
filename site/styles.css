@@ -403,3 +403,25 @@ input[role="switch"]:focus-visible { outline: 3px solid var(--accent); outline-o
 .age.stale { color: #b26a00; }
 .age.old { color: #b3261e; }
 @media (prefers-color-scheme: dark) { .age.stale { color: #f0b24a; } .age.old { color: #ff8a80; } }
+
+/* my breaks */
+.badge.brk { background: #ffe7c2; color: #5a3300; }
+@media (prefers-color-scheme: dark) { .badge.brk { background: #4a3313; color: #ffd9a0; } }
+.breaks { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.breaks legend { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin-bottom: 6px; }
+.season { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.season-q { grid-column: 1 / -1; display: flex; flex-direction: column; }
+.season-q small, .season small, .break-fields small { color: var(--ink-3); font-size: 12.5px; }
+.season label { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; }
+.season label span { display: flex; flex-direction: column; font-weight: 700; }
+.season label:has(input:checked) { border-color: var(--ink); }
+.season input, .break-on input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.break-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1.5px solid var(--line); border-radius: 14px; }
+.break-row.off { opacity: .55; }
+.break-on { padding-top: 6px; }
+.break-fields { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.break-fields input[type=text] { font: inherit; font-weight: 700; border: 0; background: transparent; color: inherit; padding: 2px 0; width: 100%; }
+.break-dates { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.break-dates input { font: inherit; font-size: 14px; color: inherit; background: var(--paper-2, transparent); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; min-width: 0; flex: 1 1 120px; }
+.break-dates span { color: var(--ink-3); font-size: 13px; }
+.breaks-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
