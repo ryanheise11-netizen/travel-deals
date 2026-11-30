@@ -2,7 +2,7 @@
    - deals.json: network first (always try for the newest prices), last copy when offline.
    - the page itself (html/css/js/icons): served from cache instantly, refreshed in the background.
    Bump VERSION when the list of shell files changes. */
-const VERSION = "msp-deals-v2";
+const VERSION = "msp-deals-v3";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -21,12 +21,14 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // fonts, map tiles, photos: let the browser handle them
 
-  if (url.pathname.endsWith("/data/deals.json")) {
+  const dataFile = url.pathname.match(/\/data\/(deals|cruises)\.json$/);
+  if (dataFile) {
+    const key = `data/${dataFile[1]}.json`;
     e.respondWith(
       fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put("data/deals.json", copy)); }
+        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(key, copy)); }
         return res;
-      }).catch(() => caches.match("data/deals.json"))
+      }).catch(() => caches.match(key))
     );
     return;
   }

@@ -43,8 +43,8 @@ def _search(query: str) -> dict | None:
     return res[0] if res else None
 
 
-def lookup(city: str, country: str) -> dict | None:
-    p = _search(f"{city} {country} city") or _search(city)
+def lookup(city: str, country: str, query: str | None = None) -> dict | None:
+    p = _search(query) if query else (_search(f"{city} {country} city") or _search(city))
     if not p:
         return None
     try:  # required by the API guidelines when a photo is used
@@ -72,13 +72,13 @@ def ensure(cities: list[tuple[str, str, str]], log=print) -> dict:
         log("  Unsplash: no key set, skipping photos")
         return cache
     new = 0
-    for code, name, country in cities:
+    for code, name, country, *q in cities:
         if code in cache:
             continue
         if new >= MAX_NEW_PER_RUN:
             break
         try:
-            cache[code] = lookup(name, country)
+            cache[code] = lookup(name, country, q[0] if q else None)
         except http.HttpError as e:
             log(f"  ! Unsplash {name}: HTTP {e.status}")
             if e.status in (403, 429):  # rate limited: stop for this run
@@ -88,7 +88,7 @@ def ensure(cities: list[tuple[str, str, str]], log=print) -> dict:
             log(f"  ! Unsplash {name}: {e}")
             continue
         new += 1
-    missing = sum(1 for c, _, _ in cities if not cache.get(c))
+    missing = sum(1 for c, *_ in cities if not cache.get(c))
     log(f"  Unsplash: {new} new photos, {missing} destinations still without one")
     save(cache)
     return cache

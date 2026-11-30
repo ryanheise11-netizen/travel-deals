@@ -489,7 +489,7 @@
   function bindParty() {
     const btns = document.querySelectorAll(".party button");
     const sync = () => btns.forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === party)));
-    btns.forEach((b) => b.addEventListener("click", () => { party = +b.dataset.n; store.set("party", party); sync(); renderHero(DATA.deals); update(false); if (openKey) openDetail(openKey); }));
+    btns.forEach((b) => b.addEventListener("click", () => { party = +b.dataset.n; store.set("party", party); sync(); renderHero(DATA.deals); update(false); renderCruises(); if (openKey) openDetail(openKey); }));
     sync();
   }
 
@@ -633,6 +633,104 @@
     if (op && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(op.dataset.open); }
   });
 
+  // ---- Royal Caribbean cruises (site/data/cruises.json) ----
+  let CRUISES = null;
+  const cState = { view: "fits" };
+  const shipSlug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const fmtDay = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+  const monthName = (m) => new Date(m + "-15T12:00:00Z").toLocaleDateString("en-US", { month: "long", timeZone: "UTC" });
+  // Which of your breaks a sailing fits, and the departure days that work
+  function cruiseFit(c) {
+    const first = c.date || c.from, last = c.date || c.to;
+    for (const b of breaks) {
+      if (!b.on || !b.start || !b.end) continue;
+      const lo = [first, addDays(b.start, -(b.early ?? 1))].sort()[1];
+      const hi = [last, addDays(b.end, -c.nights)].sort()[0];
+      if (lo <= hi) return { brk: b, lo, hi };
+    }
+    return null;
+  }
+  // Cheapest round trip from Minnesota in the month you'd sail; otherwise the nearest month we know
+  function cruiseFlight(c, month) {
+    const by = (CRUISES.flights || {})[c.port_city] || {};
+    if (by[month]) return { ...by[month], month, exact: true };
+    const ms = Object.keys(by); if (!ms.length) return null;
+    const near = ms.sort((a, b) => Math.abs(new Date(a + "-15") - new Date(month + "-15")) - Math.abs(new Date(b + "-15") - new Date(month + "-15")))[0];
+    return { ...by[near], month: near, exact: false };
+  }
+  function cruiseCalc(c) {
+    const fit = cruiseFit(c);
+    const leave = c.date || (fit ? fit.lo : [c.from, new Date().toISOString().slice(0, 10)].sort()[1]);
+    const fl = cruiseFlight(c, leave.slice(0, 7));
+    const h = (CRUISES.hotels || {})[c.port_city];
+    const night = h ? (opts.tier === "budget" ? h.budget : h.mid) : null;
+    const hotelPP = night ? stayPP(night) : 0;
+    const total = c.price ? c.price + (fl ? fl.p : 0) + hotelPP : null;
+    return { fit, leave, fl, night, hotelPP, total };
+  }
+  function cruiseCard(c) {
+    const k = cruiseCalc(c);
+    const tint = c.itinerary.includes("Alaska") ? ["#16425b", "#5b8fa8"] : ["#0b4f6c", "#21a0a0"];
+    const media = c.photo ? `<img src="${esc(c.photo.thumb)}" alt="${esc(c.photo.alt || c.ship)}" loading="lazy" decoding="async" style="background:${esc(c.photo.color)}">`
+      : `<div class="fallback wave" style="background:linear-gradient(135deg,${tint[0]},${tint[1]})">🛳️</div>`;
+    const when = c.date ? `${fmtDay(c.date)} → ${fmtDay(addDays(c.date, c.nights))}`
+      : `Sails ${fmtDate(c.from)} – ${fmtDate(c.to)}${k.fit ? ` · <b>look for one leaving ${fmtDate(k.fit.lo)}${k.fit.hi !== k.fit.lo ? `–${fmtDate(k.fit.hi)}` : ""}</b>` : ""}`;
+    const rows = [
+      `<li><span>🛳️ Cruise</span><b>${c.price ? `from ${money(c.price)}` : "check price"}</b></li>`,
+      k.fl ? `<li><span>✈️ Flight ${esc(k.fl.o)} → ${esc(c.port_city)}${k.fl.exact ? ` in ${monthName(k.fl.month)}` : ` (${monthName(k.fl.month)} price)`}</span><b>~${money(k.fl.p)}</b></li>`
+        : `<li><span>✈️ Flight to ${esc(c.airport_city)}</span><b>check</b></li>`,
+      k.night ? `<li><span>🏨 Hotel the night before${party > 1 ? ", shared" : ""}</span><b>~${money(k.hotelPP)}</b></li>` : "",
+    ].join("");
+    const flyOut = c.date ? addDays(c.date, -1) : (k.fit ? addDays(k.fit.lo, -1) : "");
+    const flyBack = c.date ? addDays(c.date, c.nights) : (k.fit ? addDays(k.fit.lo, c.nights) : "");
+    const gf = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from MSP to ${c.airport_city}${flyOut ? ` on ${flyOut} through ${flyBack}` : ""}`)}&curr=USD&hl=en&gl=us`;
+    const rc = c.rc_url || `https://www.royalcaribbean.com/cruise-ships/${shipSlug(c.ship)}`;
+    return `<article class="card cruise">
+      <div class="card-media">${media}
+        <div class="tl">${k.fit ? `<span class="badge brk">🎒 ${esc(k.fit.brk.name)}</span>` : ""}${c.confirmed ? "" : `<span class="badge" title="Seen only in a summary of a long listing page">Unconfirmed</span>`}</div>
+        <div class="overlay"><div><div class="city">${esc(c.ship.replace(" of the Seas", ""))}<small> of the Seas</small></div><div class="country">${c.nights} nights · from ${esc(c.port)}</div></div>
+          <div class="price">${k.total ? `<strong>${money(k.total)}</strong><span>whole trip /person</span>` : c.price ? `<strong>${money(c.price)}</strong><span>cruise from</span>` : `<strong class="sm">See price</strong>`}</div></div>
+      </div>
+      <div class="card-body">
+        <div class="route">${esc(c.itinerary)}</div>
+        <div class="dates">${when}</div>
+        ${c.note ? `<div class="age">${esc(c.note)}</div>` : ""}
+        <ul class="breakdown">${rows}${k.total ? `<li class="sum"><span>≈ Whole trip per person</span><b>${money(k.total)}</b></li>` : ""}</ul>
+        <div class="card-foot">
+          <a class="btn soft" href="${esc(safeUrl(gf))}" target="_blank" rel="noopener">Flights ↗</a>
+          <a class="btn" href="${esc(safeUrl(rc))}" target="_blank" rel="noopener">See on Royal Caribbean ↗</a></div>
+        <div class="photo-credit">Price from <a href="${esc(safeUrl(c.source_url))}" target="_blank" rel="noopener">${esc(c.source)}</a>${CRUISES.checked ? `, checked ${esc(fmtDate(CRUISES.checked))}` : ""}${c.photo ? ` · ${credit(c)}` : ""}</div>
+      </div></article>`;
+  }
+  const C_VIEWS = [
+    { id: "fits", label: "🎒 Fits my breaks", test: (c) => !!cruiseFit(c) },
+    { id: "carib", label: "Caribbean & Bahamas", test: (c) => !c.itinerary.includes("Alaska") },
+    { id: "alaska", label: "Alaska", test: (c) => c.itinerary.includes("Alaska") },
+    { id: "all", label: "All sailings", test: () => true },
+  ];
+  function renderCruises() {
+    if (!CRUISES) return;
+    const all = CRUISES.sailings || [];
+    const v = C_VIEWS.find((x) => x.id === cState.view) || C_VIEWS[0];
+    $("#c-filters").innerHTML = C_VIEWS.map((x) => `<button type="button" class="chip" data-cv="${x.id}" aria-pressed="${x.id === v.id}">${x.label} <small>${all.filter(x.test).length}</small></button>`).join("");
+    const list = all.filter(v.test).sort((a, b) => (!!cruiseFit(b) - !!cruiseFit(a)) || ((cruiseCalc(a).total ?? 9e9) - (cruiseCalc(b).total ?? 9e9)));
+    $("#cruise-grid").innerHTML = list.length ? list.map(cruiseCard).join("")
+      : `<div class="empty">No sailings here fit your breaks yet. Tap <b>All sailings</b>, or change your breaks in Settings ⚙︎.</div>`;
+    $("#cruise-meta").textContent = `${all.length} sailings, checked by hand ${CRUISES.checked ? "on " + fmtDateY(CRUISES.checked) : ""}. Flights and hotels update with every site update. Prices change daily.`;
+  }
+  $("#c-filters").addEventListener("click", (e) => { const b = e.target.closest("[data-cv]"); if (!b) return; cState.view = b.dataset.cv; renderCruises(); });
+  fetch("data/cruises.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => { if (d) { CRUISES = d; renderCruises(); } else $("#cruise-grid").innerHTML = `<div class="empty">Cruises will show after the next update.</div>`; })
+    .catch(() => { $("#cruise-grid").innerHTML = `<div class="empty">Couldn't load cruises. Try reloading.</div>`; });
+
+  // ---- section tabs: highlight the one in view ----
+  if ("IntersectionObserver" in window) {
+    const tabs = [...document.querySelectorAll(".tabs a")];
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (en.isIntersecting) tabs.forEach((t) => t.classList.toggle("on", t.dataset.tab === en.target.id));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    tabs.forEach((t) => { const el = document.getElementById(t.dataset.tab); if (el) io.observe(el); });
+  }
+
   // ---- settings ----
   function applyOpts(rerender = true) {
     store.set("opts", opts);
@@ -641,7 +739,7 @@
     $("#opt-tier-set").disabled = !opts.hotel;
     const chip = $("#f-hotel"); if (chip) chip.setAttribute("aria-pressed", String(opts.hotel));
     $(".range span").firstChild.textContent = opts.hotel ? "Max flight + hotel " : "Max price ";
-    if (rerender && DATA) { renderHero(DATA.deals); update(false); if (openKey) openDetail(openKey); }
+    if (rerender && DATA) { renderHero(DATA.deals); update(false); renderCruises(); if (openKey) openDetail(openKey); }
   }
   function renderBreaks() {
     document.querySelectorAll('input[name="season"]').forEach((r) => { r.checked = r.value === breakOpts.season; });
@@ -654,7 +752,7 @@
         </div>
         <button type="button" class="link-btn" data-del="${i}" aria-label="Remove ${esc(b.name)}">✕</button></div>`).join("");
   }
-  function breaksChanged() { saveBreaks(); if (DATA) { renderHero(DATA.deals); update(false); } }
+  function breaksChanged() { saveBreaks(); renderCruises(); if (DATA) { renderHero(DATA.deals); update(false); } }
   $("#breaks-list").addEventListener("change", (e) => {
     const row = e.target.closest("[data-i]"); const f = e.target.dataset.f; if (!row || !f) return;
     const b = breaks[+row.dataset.i];

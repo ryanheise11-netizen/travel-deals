@@ -234,6 +234,13 @@ def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
     (SITE_DATA_DIR / "deals.json").write_text(json.dumps({"meta": meta, "deals": deals},
                                                          separators=(",", ":")))
 
+    log("== Royal Caribbean cruises")
+    from . import cruises
+    try:
+        cruises.build(log=log, fares=fares)
+    except Exception as e:  # cruises must never break the flight deals
+        log(f"  ! cruises: {e}")
+
     from . import alerts
     from .config import ALERTS_ENABLED
     log("== Alerts")
