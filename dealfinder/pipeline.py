@@ -6,8 +6,8 @@ import hashlib
 import json
 import time
 
-from . import geo, history, hotels, photos, scoring, serpapi_verify, travelpayouts
-from .config import EXCLUDE_COUNTRIES, ORIGINS, SITE_DATA_DIR, TRAVELPAYOUTS_TOKEN
+from . import geo, history, hotels, photos, scoring, seen, serpapi_verify, travelpayouts
+from .config import EXCLUDE_COUNTRIES, ORIGINS, PRICE_OLD_DAYS, PRICE_STALE_DAYS, SITE_DATA_DIR, TRAVELPAYOUTS_TOKEN
 
 MAX_OUTPUT = 240
 MAX_PER_CITY = 3
@@ -59,8 +59,14 @@ def rescore(f: dict, hist: dict, mins: dict) -> None:
     scoring.score(f, b, src, pts)
 
 
+TOP_FRESH = 20  # prices older than PRICE_OLD_DAYS never make the top 20
+
+
 def select_output(fares: list[dict]) -> list[dict]:
     fares = sorted(fares, key=lambda f: -f["score"])
+    fresh = [f for f in fares if (scoring.price_age_days(f) or 0) <= PRICE_OLD_DAYS]
+    old = [f for f in fares if (scoring.price_age_days(f) or 0) > PRICE_OLD_DAYS]
+    fares = fresh[:TOP_FRESH] + sorted(fresh[TOP_FRESH:] + old, key=lambda f: -f["score"])
     out, per_city = [], {}
     for f in fares:
         c = f.get("dest_city") or f.get("city")
@@ -80,7 +86,7 @@ PUBLIC_FIELDS = ["id", "source", "origin", "origin_name", "origin_kind", "dest",
                  "baseline_points", "pct_below", "label", "score", "miles", "per_1000mi", "headline",
                  "published", "origin_text", "dest_text", "stay", "trip_total_pp",
                  "typical_range", "by_month", "history", "hotel_night",
-                 "depart_time", "return_time"]
+                 "depart_time", "return_time", "student_fit", "price_seen"]
 
 
 def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
@@ -92,6 +98,17 @@ def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
 
     hist = history.load()
     today = dt.date.today().isoformat()
+
+    # How old is each price? The fare API's found_at where it has one, else our own first-seen.
+    seen_db = seen.load()
+    found = {}
+    if TRAVELPAYOUTS_TOKEN and not getattr(args, "no_found_at", False):
+        log("  checking when each price was found")
+        found = travelpayouts.found_at_index(log=log)
+    seen_now = int(time.time())
+    seen.stamp(cands, seen_db, found, seen_now)
+    log(f"  price age: {sum(1 for f in cands if f.get('price_seen_src') == 'found')} from the fare API, "
+        f"{sum(1 for f in cands if f.get('price_seen_src') == 'first_seen')} from our own tracking")
 
     # Baseline bootstrap for routes without enough history
     need = sorted({(f["origin"], f["dest_city"], f["trip"] == "OW") for f in cands
@@ -111,15 +128,17 @@ def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
     # Verify the best candidates with live prices (budget-guarded)
     if True:  # always re-apply recent live checks; only paid searches are optional
         log("== Live verification (SerpApi)")
-        pool, seen = [], set()
+        pool, picked = [], set()
         for f in sorted(cands, key=lambda f: -f["score"]):
             rk = (f["origin"], f["dest_city"], f["trip"])
-            if rk in seen or f["pct_below"] is None:
+            if rk in picked or f["pct_below"] is None:
                 continue
-            seen.add(rk)
+            picked.add(rk)
             pool.append(f)
             if len(pool) >= 30:
                 break
+        # Spend live checks on the newest promising prices first: old ones are probably gone.
+        pool.sort(key=lambda f: ((scoring.price_age_days(f) or 0) > PRICE_STALE_DAYS, -f["score"]))
         guard = serpapi_verify.BudgetGuard()
         if getattr(args, "verify_max", None) is not None:
             guard.per_day = min(guard.per_day, guard.used_today + args.verify_max)
@@ -191,6 +210,8 @@ def run(tp: list[dict], rss: list[dict], args, log=print) -> int:
 
     history.record(hist, fares, today)
     history.save(hist)
+    seen.record(seen_db, fares, seen_now)
+    seen.save(seen_db, seen_now)
 
     meta = {
         "generated_at": dt.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",

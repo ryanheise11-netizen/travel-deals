@@ -45,8 +45,17 @@
     const s = (Date.now() - new Date(iso).getTime()) / 1000;
     if (s < 90) return "just now";
     if (s < 5400) return `${Math.round(s / 60)} min ago`;
-    if (s < 129600) return `${Math.round(s / 3600)} hr ago`;
+    if (s < 129600) { const h = Math.round(s / 3600); return `${h} hour${h === 1 ? "" : "s"} ago`; }
     return `${Math.round(s / 86400)} days ago`;
+  };
+  // How old the shown price is: a live check's time, or when the cached price was found
+  const ageTxt = (t) => ago(new Date(t * 1000).toISOString());
+  const priceAge = (d) => {
+    if (d.source !== "Travelpayouts") return null;
+    if (d.verified && d.verified_at) return { cls: "fresh", txt: `✓ Live, checked ${ageTxt(d.verified_at)}` };
+    if (!d.price_seen) return null;
+    const days = (Date.now() / 1000 - d.price_seen) / 86400;
+    return { cls: days > 7 ? "old" : days > 4 ? "stale" : "", txt: `Seen ${ageTxt(d.price_seen)}` };
   };
   const priceLine = (d) => {
     const pp = money(d.price);
@@ -201,6 +210,7 @@
           <span class="badge" style="margin-left:auto">${esc(d.source)}</span></div>
         ${isRss && d.headline ? `<div class="headline">${esc(d.headline)}</div>` : ""}
         ${dates ? `<div class="dates">${esc(dates)}${d.duration_min && !isRss ? ` · ${esc(dur(d.duration_min))} out` : ""}</div>` : ""}
+        ${priceAge(d) ? `<div class="age ${priceAge(d).cls}" title="${d.verified ? "Re-checked live on Google Flights" : "When this cached price was found. Older prices are more likely to be gone."}">${esc(priceAge(d).txt)}</div>` : ""}
         <div class="facts">${facts}</div>
         ${compare ? `<div class="compare">${compare}</div>` : ""}
         ${stayBlock(d)}
@@ -213,7 +223,10 @@
 
   // ---- hero ----
   function renderHero(list) {
-    const pool = list.filter((d) => d.source === "Travelpayouts");
+    const all = list.filter((d) => d.source === "Travelpayouts").sort((a, b) => b.score - a.score);
+    // Prefer trips a student would actually take (3–10 nights, 0–1 stops each way, under 20 h out)
+    const fits = all.filter((x) => x.student_fit);
+    const pool = fits.some((x) => x.photo && x.label !== "fare") ? fits : all;
     // Prefer an international deal with a photo for the cover ("Japan for $500" energy)
     const intl = (x) => x.region !== "USA & Canada";
     // ...and a live-verified one first, since cached quotes are often already gone.
@@ -509,7 +522,7 @@
       d.miles && ["Distance", `${Math.round(d.miles).toLocaleString()} miles each way${d.per_1000mi ? ` · ${money(d.per_1000mi)} per 1,000 mi` : ""}`],
       withHotel(d) && ["Hotel", `${money(hotelPP(d))} per person · ${tierName()} ~${money(hotelFor(d).night)}/night × ${d.nights} · ${rooms()} room${rooms() > 1 ? "s" : ""} for ${party} · ${srcTxt[hotelFor(d).src]}`],
       withHotel(d) && ["Total", `<b>${money(total(d))} per person</b>${party > 1 ? ` · ${money(total(d) * party)} for ${party}` : ""}`],
-      ["Flight", `${money(d.price)} per person${party > 1 ? ` · ${money(d.price * party)} for ${party}` : ""}${d.verified ? " · ✓ live Google Flights price" : d.source === "Travelpayouts" ? " · cached from recent searches" : ""}`],
+      ["Flight", `${money(d.price)} per person${party > 1 ? ` · ${money(d.price * party)} for ${party}` : ""}${d.verified ? " · ✓ live Google Flights price" : d.source === "Travelpayouts" ? " · cached from recent searches" : ""}${priceAge(d) ? ` · ${esc(priceAge(d).txt.replace("✓ Live, c", "c").replace(/^Seen/, "seen"))}` : ""}`],
     ].filter(Boolean);
     return `<div class="sheet-hero">${media(d, true)}
         <button type="button" class="sheet-close" data-close aria-label="Close">✕</button>
@@ -604,6 +617,11 @@
 
   $("#more").addEventListener("click", () => { shown += PAGE; update(false); });
 
+  // Offline cache + "Add to Home Screen" app mode (see sw.js)
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
   fetch("data/deals.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((data) => {
@@ -612,6 +630,7 @@
       toTop();
       const shared = new URLSearchParams(location.search).get("trip");
       if (shared) { if (byKey(shared)) openDetail(shared); else toast("That trip isn't listed any more. Fares change fast. Here's what's cheap now."); }
+      else if (navigator.onLine === false) toast(`You're offline. Showing deals from the update ${ago(DATA.meta.generated_at)}.`);
     })
     .catch((e) => {
       $("#hero").innerHTML = `<div class="hero-skeleton">Couldn't load deals (${esc(e.message)}). Try reloading.</div>`;

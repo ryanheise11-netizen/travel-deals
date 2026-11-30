@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from dealfinder import history, rss_feeds, scoring, serpapi_verify  # noqa: E402
+from dealfinder import history, pipeline, rss_feeds, scoring, seen, serpapi_verify  # noqa: E402
 
 
 def fare(**kw):
@@ -89,6 +89,64 @@ def test_budget_guard_hard_limits():
         for _ in range(7):
             g.record()
         assert g.remaining() == 0  # daily cap
+
+
+
+def test_student_mode_long_multistop_ranks_below_short_nonstop():
+    # Same % off (35%): a 19-night, 2-stop, 35-hour trip vs a 6-night nonstop
+    lagos = scoring.score(fare(dest="LOS", dest_city="LOS", price=650, depart="2027-03-01",
+                               **{"return": "2027-03-20"}, stops=2, return_stops=2, duration_min=2100), 1000, "x", 10)
+    short = scoring.score(fare(dest="LAX", dest_city="LAX", price=650, depart="2027-03-01",
+                               **{"return": "2027-03-07"}, stops=0, return_stops=0, duration_min=240), 1000, "x", 10)
+    assert lagos["pct_below"] == short["pct_below"]
+    assert lagos["score"] < short["score"], (lagos["score"], short["score"])
+    assert short["student_fit"] and not lagos["student_fit"]
+
+
+def test_student_fit_limits():
+    ok = fare(**{"return": "2027-03-08"}, stops=1, return_stops=1, duration_min=600)
+    assert scoring.student_fit(ok)
+    assert not scoring.student_fit(dict(ok, **{"return": "2027-03-20"}))   # 19 nights
+    assert not scoring.student_fit(dict(ok, return_stops=2))                # 2 stops back
+    assert not scoring.student_fit(dict(ok, duration_min=21 * 60))         # 21 h outbound
+    assert not scoring.student_fit(fare(trip="OW", **{"return": ""}))       # one way: no trip length
+    assert scoring.student_adjust(ok) == 6
+    assert scoring.student_adjust(dict(ok, **{"return": "2027-03-20"}, stops=2, return_stops=2,
+                                       duration_min=21 * 60)) == -10 - 24 - 8
+
+
+def test_price_age_penalty_and_top20():
+    now = 1_800_000_000
+    fresh = fare(price_seen=now - 3600)
+    stale = fare(price_seen=now - 5 * 86400)
+    old = fare(price_seen=now - 8 * 86400)
+    live = fare(price_seen=now - 9 * 86400, verified=True, verified_at=now - 7200)
+    assert scoring.age_adjust(fresh, now) == 0
+    assert scoring.age_adjust(stale, now) == -10
+    assert scoring.age_adjust(old, now) == -25
+    assert scoring.age_adjust(live, now) == 0   # a live check makes the price fresh
+    # old prices are kept out of the top 20 even with the best score
+    t = __import__("time").time()
+    many = [fare(dest_city=f"C{i}", price_seen=t, score=50 - i, label="deal") for i in range(25)]
+    oldest = fare(dest_city="OLD", price_seen=t - 10 * 86400, score=999, label="deal")
+    out = pipeline.select_output(many + [oldest])
+    assert [f["dest_city"] for f in out].index("OLD") == 20
+
+
+def test_seen_tracking_first_seen_resets_on_price_change():
+    db = {}
+    f = fare(price=500)
+    seen.record(db, [f], now=1000)
+    seen.record(db, [f], now=2000)
+    k = seen.key(f)
+    assert db[k] == {"first": 1000, "last": 2000, "price": 500}
+    seen.record(db, [fare(price=450)], now=3000)
+    assert db[k]["first"] == 3000
+    g = fare(price=450)
+    seen.stamp([g], db, {}, now=4000)
+    assert g["price_seen"] == 3000 and g["price_seen_src"] == "first_seen"
+    seen.stamp([g], db, {k: 3500}, now=4000)
+    assert g["price_seen"] == 3500 and g["price_seen_src"] == "found"
 
 
 if __name__ == "__main__":

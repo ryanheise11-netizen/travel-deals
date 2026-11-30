@@ -177,3 +177,38 @@ def bootstrap_baselines(routes: list[tuple[str, str, bool]], log=print) -> dict:
         time.sleep(0.1)
     BASELINE_CACHE.write_text(json.dumps(cache, separators=(",", ":")))
     return out
+
+
+# --- When each price was found ----------------------------------------------------
+
+def found_at_index(origins: list[str] | None = None, log=print, pages: int = 3) -> dict:
+    """The v3 prices_for_dates rows don't say when a price was found; the older
+    /v2/prices/latest endpoint does (found_at, UTC). Returns {seen.key: epoch seconds}.
+    ~18 calls; a failure just means we fall back to our own first-seen tracking."""
+    out: dict[str, int] = {}
+    for o in origins or list(ORIGINS):
+        for ow in (False, True):
+            for page in range(1, pages + 1):
+                params = {"origin": o, "currency": "usd", "period_type": "year", "one_way": str(ow).lower(),
+                          "limit": 1000, "page": page, "sorting": "price", "show_to_affiliates": "true"}
+                try:
+                    rows = http.get_json("https://api.travelpayouts.com/v2/prices/latest", params, _headers()).get("data") or []
+                except Exception as e:
+                    log(f"  ! found_at {o} {'OW' if ow else 'RT'} p{page}: {e}")
+                    break
+                for r in rows:
+                    fa, dep = r.get("found_at"), r.get("depart_date")
+                    if not fa or not dep:
+                        continue
+                    try:
+                        t = int(dt.datetime.fromisoformat(fa[:19]).replace(tzinfo=dt.timezone.utc).timestamp())
+                    except ValueError:
+                        continue
+                    k = "|".join([o, r.get("destination") or "?", "OW" if ow else "RT", dep[:10],
+                                  "" if ow else (r.get("return_date") or "")[:10]])
+                    out[k] = max(out.get(k, 0), t)
+                if len(rows) < 1000:
+                    break
+                time.sleep(0.15)
+    log(f"  found_at times for {len(out)} route+dates")
+    return out

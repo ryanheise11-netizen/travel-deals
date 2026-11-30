@@ -13,7 +13,8 @@ import datetime as dt
 import statistics
 
 from . import geo
-from .config import DEAL_THRESHOLD, MIN_BASELINE_POINTS, MISTAKE_THRESHOLD
+from .config import (DEAL_THRESHOLD, MIN_BASELINE_POINTS, MISTAKE_THRESHOLD, PRICE_OLD_DAYS,
+                     PRICE_OLD_PENALTY, PRICE_STALE_DAYS, PRICE_STALE_PENALTY, STUDENT_MODE)
 
 HISTORY_MIN_DAYS = 5
 
@@ -22,6 +23,61 @@ def nights(f: dict) -> int | None:
     if f.get("trip") != "RT" or not f.get("depart") or not f.get("return"):
         return None
     return (dt.date.fromisoformat(f["return"]) - dt.date.fromisoformat(f["depart"])).days
+
+
+def student_fit(f: dict, sm: dict = STUDENT_MODE) -> bool:
+    """True when the trip passes all three student limits: a 3-10 night round trip,
+    at most 1 stop each way, and an outbound flight under 20 hours. Unknown stops or
+    duration count as passing (we can't penalize what we don't know)."""
+    lo, hi = sm["good_nights"]
+    n = nights(f)
+    if n is None or not (lo <= n <= hi):
+        return False
+    for k in ("stops", "return_stops"):
+        if f.get(k) is not None and f[k] > sm["max_stops"]:
+            return False
+    d = f.get("duration_min")
+    return not (d and d > sm["max_outbound_hours"] * 60)
+
+
+def student_adjust(f: dict, sm: dict = STUDENT_MODE) -> float:
+    """Score change for student mode (trip length, stops, flight time)."""
+    adj = 0.0
+    n = nights(f)
+    lo, hi = sm["good_nights"]
+    if n is not None:
+        if lo <= n <= hi:
+            adj += sm["good_nights_bonus"]
+        elif n > sm["max_nights"]:
+            adj -= sm["long_trip_penalty"]
+    for k in ("stops", "return_stops"):
+        if f.get(k) is not None and f[k] > sm["max_stops"]:
+            adj -= sm["many_stops_penalty"]
+    d = f.get("duration_min")
+    if d and d > sm["max_outbound_hours"] * 60:
+        adj -= sm["long_flight_penalty"]
+    return adj
+
+
+def price_age_days(f: dict, now: float | None = None) -> float | None:
+    """How old the shown price is, in days: live checks use their check time,
+    cached fares when the price was found (fare API) or first seen by us."""
+    now = now or dt.datetime.now(dt.timezone.utc).timestamp()
+    t = f.get("verified_at") if f.get("verified") else f.get("price_seen")
+    if not t:
+        return None
+    return max(0.0, (now - t) / 86400)
+
+
+def age_adjust(f: dict, now: float | None = None) -> float:
+    a = price_age_days(f, now)
+    if a is None:
+        return 0.0
+    if a > PRICE_OLD_DAYS:
+        return -PRICE_OLD_PENALTY
+    if a > PRICE_STALE_DAYS:
+        return -PRICE_STALE_PENALTY
+    return 0.0
 
 
 def pick_baseline(f: dict, hist_base: tuple[float | None, int],
@@ -73,8 +129,8 @@ def score(f: dict, baseline: float | None, baseline_src: str, points: int) -> di
     stops = f.get("stops")
     if stops == 0:
         s += 8
-    elif stops is not None and stops >= 2:
-        s -= 4 * (stops - 1)
+    elif stops is not None and stops >= 2 and not STUDENT_MODE["enabled"]:
+        s -= 4 * (stops - 1)  # student mode replaces this with a stronger penalty below
     if f.get("per_1000mi") is not None:
         if f["per_1000mi"] <= 40:
             s += 10
@@ -89,5 +145,9 @@ def score(f: dict, baseline: float | None, baseline_src: str, points: int) -> di
         s += 3  # a confirmed fare beats a cached one of equal merit
     if f.get("miles"):
         s += min(10, f["miles"] / 500)  # favor real trips: long-haul gets up to +10
+    if STUDENT_MODE["enabled"]:
+        s += student_adjust(f)
+        f["student_fit"] = student_fit(f)
+    s += age_adjust(f)
     f["score"] = round(s, 1)
     return f

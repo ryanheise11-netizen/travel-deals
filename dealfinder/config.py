@@ -56,6 +56,29 @@ MIN_BASELINE_POINTS = 3    # need at least this many data points for a % below c
 HISTORY_WINDOW_DAYS = 60
 HISTORY_KEEP_DAYS = 180
 
+# --- Student mode: rank trips a student would actually take ------------------
+# The top of the list should be short, simple trips (not a 19-night, 2-stop, 35-hour Lagos run).
+# A trip "fits" when it passes all three limits; the site's top deal prefers fitting trips.
+STUDENT_MODE = {
+    "enabled": True,
+    "good_nights": (3, 10),      # +good_nights_bonus for round trips this long
+    "good_nights_bonus": 6,
+    "max_nights": 14,            # longer than this: -long_trip_penalty
+    "long_trip_penalty": 10,
+    "max_stops": 1,              # 2+ stops in a direction: -many_stops_penalty (per direction)
+    "many_stops_penalty": 12,
+    "max_outbound_hours": 20,    # outbound longer than this: -long_flight_penalty
+    "long_flight_penalty": 8,
+}
+
+# --- Price age ---------------------------------------------------------------
+# Cached fares can be days old. Older prices are pushed down so fresh ones lead.
+PRICE_STALE_DAYS = 4       # older than this: -PRICE_STALE_PENALTY
+PRICE_STALE_PENALTY = 10
+PRICE_OLD_DAYS = 7         # older than this: kept out of the top 20
+PRICE_OLD_PENALTY = 25
+SEEN_KEEP_DAYS = 21        # forget route+dates not seen for this long
+
 # --- SerpApi budget ----------------------------------------------------------
 SERPAPI_MONTHLY_LIMIT = 250
 SERPAPI_SOFT_CAP = 230          # our own ceiling (leaves 20 for manual use)

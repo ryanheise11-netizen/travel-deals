@@ -396,3 +396,10 @@ input[role="switch"]:focus-visible { outline: 3px solid var(--accent); outline-o
 .perk { font-size: 11px; font-weight: 700; color: var(--deal); background: var(--deal-bg); padding: 1px 6px; border-radius: 999px; }
 .perk.deal { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .stay-info b { white-space: normal; }
+
+/* price age line on cards */
+.age { font-size: 12.5px; color: var(--ink-3, #8f897d); margin-top: 2px; }
+.age.fresh { color: var(--live); font-weight: 600; }
+.age.stale { color: #b26a00; }
+.age.old { color: #b3261e; }
+@media (prefers-color-scheme: dark) { .age.stale { color: #f0b24a; } .age.old { color: #ff8a80; } }
