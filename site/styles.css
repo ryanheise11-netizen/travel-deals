@@ -508,3 +508,12 @@ body { font-size: 15.5px; letter-spacing: -.005em; }
   .tabs a { padding: 6px 12px; font-size: 13.5px; }
 }
 .card.cruise .card-foot .btn { flex: 1 1 100%; margin-right: 0; }
+
+/* cruises: one swipeable row, so flights stay close below */
+.grid.rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 380px); grid-template-columns: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 4px 2px 14px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.grid.rail > .card { scroll-snap-align: start; }
+.grid.rail > .empty { grid-column: auto; width: 100%; }
+@media (hover: hover) { .grid.rail > .card:hover { transform: translateY(-2px); } }
+.rail-hint { font-size: 13px; color: var(--ink-3); margin: -2px 0 8px; }
+#cruises { padding-top: 32px; }

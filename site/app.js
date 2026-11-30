@@ -714,6 +714,7 @@
     const v = C_VIEWS.find((x) => x.id === cState.view) || C_VIEWS[0];
     $("#c-filters").innerHTML = C_VIEWS.map((x) => `<button type="button" class="chip" data-cv="${x.id}" aria-pressed="${x.id === v.id}">${x.label} <small>${all.filter(x.test).length}</small></button>`).join("");
     const list = all.filter(v.test).sort((a, b) => (!!cruiseFit(b) - !!cruiseFit(a)) || ((cruiseCalc(a).total ?? 9e9) - (cruiseCalc(b).total ?? 9e9)));
+    $("#cruise-grid").scrollLeft = 0;
     $("#cruise-grid").innerHTML = list.length ? list.map(cruiseCard).join("")
       : `<div class="empty">No sailings here fit your breaks yet. Tap <b>All sailings</b>, or change your breaks in Settings ⚙︎.</div>`;
     $("#cruise-meta").textContent = `${all.length} sailings, checked by hand ${CRUISES.checked ? "on " + fmtDateY(CRUISES.checked) : ""}. Flights and hotels update with every site update. Prices change daily.`;

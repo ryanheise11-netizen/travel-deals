@@ -35,8 +35,8 @@
     <button type="button" class="gear" id="open-settings" aria-label="Settings" aria-haspopup="dialog">⚙︎</button>
   </div>
   <nav class="wrap tabs" aria-label="Sections">
-    <a href="#deals-section" data-tab="deals-section">✈️ Flights</a>
     <a href="#cruises" data-tab="cruises">🛳️ Cruises</a>
+    <a href="#deals-section" data-tab="deals-section">✈️ Flights</a>
     <a href="#map-section" data-tab="map-section">🗺️ Map</a>
     <a href="#how-deals-happen" data-tab="how-deals-happen">💡 How it works</a>
   </nav>
@@ -48,6 +48,26 @@
   </section>
 
   <div class="wrap status-line" id="status"></div>
+
+  <section class="wrap section" id="cruises">
+    <div class="section-head">
+      <span class="eyebrow">New · Royal Caribbean</span>
+      <h2>Cruises that fit your breaks</h2>
+      <p>Royal Caribbean sailings from Florida, New York and Seattle, priced as a whole trip: the cruise, a flight from Minnesota, and a hotel the night before so you don't miss the ship.</p>
+    </div>
+    <div class="chips quick" role="group" aria-label="Cruise filters" id="c-filters"></div>
+    <div class="grid rail" id="cruise-grid"><div class="empty">Loading cruises…</div></div>
+    <aside class="cruise-tips" aria-label="Before you book a cruise">
+      <h3>Before you book</h3>
+      <ul>
+        <li><b>Under 21?</b> Royal Caribbean won't put anyone under 21 in a cabin unless someone 21 or older shares it (exceptions: married couples, active military). <a href="https://www.royalcaribbean.com/faq/questions/international-age-policy" target="_blank" rel="noopener">Their age policy ↗</a></li>
+        <li><b>Fly in the day before.</b> The ship won't wait for a late flight, and the next port can be days away. Every total here includes that hotel night.</li>
+        <li><b>Prices are "from" prices</b> for the cheapest cabin, per person when two share. Taxes, port fees and gratuities usually add more. Always check the final price on Royal Caribbean.</li>
+        <li><b>Bring a passport</b> if you have one. Some round-trip cruises from US ports accept other ID, but a passport keeps every option open. <a href="https://www.royalcaribbean.com/faq" target="_blank" rel="noopener">Royal Caribbean FAQ ↗</a></li>
+      </ul>
+      <p class="chart-note" id="cruise-meta"></p>
+    </aside>
+  </section>
 
   <section class="wrap section" id="mistakes-section" hidden>
     <div class="section-head">
@@ -94,26 +114,6 @@
     <p class="fees-note">Prices are per person and include taxes. The cheapest fares are often Basic Economy, so bag fees can add to the price.</p>
     <div class="grid" id="deals"></div>
     <button class="more" id="more" hidden>Show more</button>
-  </section>
-
-  <section class="wrap section" id="cruises">
-    <div class="section-head">
-      <span class="eyebrow">Royal Caribbean</span>
-      <h2>Cruises that fit your breaks</h2>
-      <p>Royal Caribbean sailings from Florida, New York and Seattle, priced as a whole trip: the cruise, a flight from Minnesota, and a hotel the night before so you don't miss the ship.</p>
-    </div>
-    <div class="chips quick" role="group" aria-label="Cruise filters" id="c-filters"></div>
-    <div class="grid" id="cruise-grid"><div class="empty">Loading cruises…</div></div>
-    <aside class="cruise-tips" aria-label="Before you book a cruise">
-      <h3>Before you book</h3>
-      <ul>
-        <li><b>Under 21?</b> Royal Caribbean won't put anyone under 21 in a cabin unless someone 21 or older shares it (exceptions: married couples, active military). <a href="https://www.royalcaribbean.com/faq/questions/international-age-policy" target="_blank" rel="noopener">Their age policy ↗</a></li>
-        <li><b>Fly in the day before.</b> The ship won't wait for a late flight, and the next port can be days away. Every total here includes that hotel night.</li>
-        <li><b>Prices are "from" prices</b> for the cheapest cabin, per person when two share. Taxes, port fees and gratuities usually add more. Always check the final price on Royal Caribbean.</li>
-        <li><b>Bring a passport</b> if you have one. Some round-trip cruises from US ports accept other ID, but a passport keeps every option open. <a href="https://www.royalcaribbean.com/faq" target="_blank" rel="noopener">Royal Caribbean FAQ ↗</a></li>
-      </ul>
-      <p class="chart-note" id="cruise-meta"></p>
-    </aside>
   </section>
 
   <section class="wrap section" id="rss-section" hidden>
