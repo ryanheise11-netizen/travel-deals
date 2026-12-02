@@ -31,6 +31,52 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Chicago%2C+United+States&checkin=2027-01-14&checkout=2027-01-21&adults=2&hl=en&gl=us&curr=USD",
 "t": 1795976093
 },
+"Fort Lauderdale|United States|2026-12-11|2026-12-13": {
+"adults": 2,
+"city_code": "FLL",
+"picks": [
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcCI3wk4P_8asDWGLC1GLboiHH3Cwzwx113xOcXw-IT5Jo3CzW8xf4ZA22HU3Tsv6yac7PoB_sshGxeYPraUFM9CvViuaAUSxI6iFMQ-I0KRxusoMpKhNDxW_nJQAcgjSB8kF_y=s287-w287-h192-n-k-no-v1",
+"link": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2026-12-11&checkout=2026-12-13&adults=2&hl=en&gl=us&curr=USD",
+"location_rating": 4.5,
+"name": "Little Paris Hotel",
+"per_night": 150,
+"perks": [
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Budget pick",
+"rating": 4,
+"reviews": 47,
+"stars": 3,
+"total": 299,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeyJr_RUVzQv2nkrH2kuvePIMLrZ1cm0xPekErSEVnvkS7_MS1ZE5QKPOR1-eZ63xqgMMtnOQCUXWx0tcm4uPMaL0jt-q7E_Hv21kUZxixvD_mZEXOfDq1EyZGmsEknl34_cV5unKXVAyE=s287-w287-h192-n-k-no-v1",
+"link": "http://thebigcoconutguesthouse.com/",
+"location_rating": 3.4,
+"name": "The Big Coconut Guesthouse",
+"per_night": 253,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Mid-range pick",
+"rating": 4.7,
+"reviews": 271,
+"stars": 3,
+"total": 506,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2026-12-11&checkout=2026-12-13&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796209038
+},
 "Fort Lauderdale|United States|2027-01-28|2027-02-04": {
 "adults": 2,
 "picks": [
@@ -62,6 +108,53 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2027-01-28&checkout=2027-02-04&adults=2&hl=en&gl=us&curr=USD",
 "t": 1795974756
 },
+"Houston|United States|2026-12-23|2027-01-06": {
+"adults": 2,
+"city_code": "HOU",
+"picks": [
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdGcbTmU96vbxv8j0NUZIGk377EouapaDAHbJoMCUkp7a8C29PeseNcUuNpOoNtsbu6LoiO9FJvgze-BQ9EKUOzdDp7YI4HBgWIY7nWk8EjCX1h0PRc61Qs7zeSE2P3PRhURIHzyA=s287-w287-h192-n-k-no-v1",
+"link": "https://greentreeinn.com/destinations/channelview-i-10/",
+"location_rating": 3.3,
+"name": "GreenTree Channelview",
+"per_night": 55,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Budget pick",
+"rating": 4.5,
+"reviews": 319,
+"stars": 3,
+"total": 764,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfST_LYK8Xw3SFnbxo0-uXg4kA5xjOnWXyyEcSw6wYJDx4hNOjlH9JudtIDgQ8QPygjJ2CiDGidczkMc0sFa9_tH5kygrV9Ydk8Z-wCL8fRR_ShnqKIvvzit98wOfTXP2bbQFWBkfpOzPKQ=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/hougc-courtyard-houston-by-the-galleria/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 4.6,
+"name": "Courtyard by Marriott Houston by The Galleria",
+"per_night": 97,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4,
+"reviews": 1114,
+"stars": 3,
+"total": 1353,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Houston%2C+United+States&checkin=2026-12-23&checkout=2027-01-06&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796209031
+},
 "Lagos|Nigeria|2027-05-15|2027-06-03": {
 "adults": 2,
 "city_code": "LOS",
@@ -81,6 +174,137 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Lagos%2C+Nigeria&checkin=2027-05-15&checkout=2027-06-03&adults=2&hl=en&gl=us&curr=USD",
 "t": 1795976091
+},
+"Miami|United States|2027-01-16|2027-01-19": {
+"adults": 2,
+"city_code": "MIA",
+"picks": [
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcR92wy69CXLfjF0cCEZYko0Ok45R240RA_CEGSxRtyIPrPtGHfOGXE6XJLnev0gwI61QE9jw8ZyC9Oj56QYoml299HaKqE07Kl0RJl3LPv9opUYGVi3poPwtCvEBMnznJ6AacM3byPmTfp=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/miaap-miami-airport-marriott/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 4.2,
+"name": "Miami Airport Marriott",
+"per_night": 218,
+"perks": [
+"Pool",
+"Airport shuttle",
+"Fitness center"
+],
+"pick": "Budget pick",
+"rating": 4.1,
+"reviews": 3595,
+"stars": 4,
+"total": 655,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcbA3ZwqnaEEJYIVWT2q4iu-tbwwX0DUYghNtOU1_b4JaUcsVLUnNk_xhN5nh5WWEFSErz9ppVezfqn8PyGhFn7AQ-9kEuWM_biFthS09KCfVkjVSEqZCFOJ3fkdkrczcTWw8xe6BAzOYYR=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/miabb-miami-marriott-biscayne-bay/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 3.7,
+"name": "Miami Marriott Biscayne Bay",
+"per_night": 438,
+"perks": [
+"Pool",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4.2,
+"reviews": 5643,
+"stars": 4,
+"total": 1313,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcXsH8LGPA2dhJEaC-xTt7L4JiJXiduBxpvBneypqojIKWjKDp2dDkMcFHTnqZXpxIocsVFxYZoSETF32YpaeAepU-gS5HhOebz6uHq-Coaowt_HMIAAxpaQLtzn6vsIFGigLRHkXHvVFo=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/miawc-citizenm-miami-worldcenter/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 3.8,
+"name": "citizenM Miami Worldcenter",
+"per_night": 219,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Fitness center"
+],
+"pick": "Best rated value",
+"rating": 4.4,
+"reviews": 1579,
+"stars": 4,
+"total": 657,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Miami%2C+United+States&checkin=2027-01-16&checkout=2027-01-19&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796209025
+},
+"Tampa|United States|2027-01-15|2027-01-18": {
+"adults": 2,
+"city_code": "TPA",
+"picks": [
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdZ_SUL8HWcMmhkFJC_fsXVhZt0T7eCyc0euwwUSFakVZxyIrlLid8AgwfVhDxwJOdtDov1d7FPs61yeqTUz38l0ZQ-REmI-diwRmrtnfNpYvBE16ger6QnXEOQBEiUyzq5Iybfu83-6W6I=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/tpanp-springhill-suites-tampa-north-i-75-tampa-palms/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 3.3,
+"name": "SpringHill Suites by Marriott Tampa North/I-75 Tampa Palms",
+"per_night": 128,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Budget pick",
+"rating": 4.3,
+"reviews": 1109,
+"stars": 3,
+"total": 383,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeMPu9eDvICVZiRUdc-QTMfB4kQeDJqQqYBRfuvKQn1HF3AFbvns29IdLNG5vmQyVXOFWhejbv1XAPwjAIJaWp7xW5djNtnAmd1275R8R6G7qO17l3GWfy7WdoSEExbFCt41wm9=s287-w287-h192-n-k-no-v1",
+"link": "https://www.barrymorehotel.com/",
+"location_rating": 4.5,
+"name": "The Barrymore Hotel Tampa Riverwalk",
+"per_night": 286,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4,
+"reviews": 2344,
+"stars": 3,
+"total": 858,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLd86hWk3TzLtTyD4TJi6oNGHO3lXsAzxJ5tkZhaI-tFIWTLUq3mdYqZKzpCjknepbGwkdWWx3GufPLjIFBFR-GvCYRZlI_ydh3qh0E4iyDQtEDJtYTJAdwmdxkYJnvDvH10bfvp=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hyatt.com/hyatt-house/en-US/tpaxw-hyatt-house-tampa-airport-westshore?src=corp_lclb_google_seo_tpaxw&utm_source=google&utm_medium=organic&utm_campaign=lmr",
+"location_rating": 3.8,
+"name": "Hyatt House Tampa Airport / Westshore",
+"per_night": 260,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Airport shuttle"
+],
+"pick": "Best rated value",
+"rating": 4.6,
+"reviews": 713,
+"stars": 3,
+"total": 781,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Tampa%2C+United+States&checkin=2027-01-15&checkout=2027-01-18&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796209028
 },
 "Tampa|United States|2027-01-22|2027-01-24": {
 "adults": 2,
