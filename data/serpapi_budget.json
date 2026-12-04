@@ -1,8 +1,9 @@
 {
  "month": "2026-12",
- "used": 14,
+ "used": 28,
  "days": {
-  "2026-12-02": 10
+  "2026-12-02": 10,
+  "2026-12-04": 10
  },
  "verified": {
   "MSP-CUN-RT-2026-12-12-2026-12-15": {
@@ -291,9 +292,122 @@
     "price_level": "typical",
     "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTEyagcIARIDTVNQcgcIARIDT1JEQAFIAXABmAEC&tfu=EgIIAg"
    }
+  },
+  "MSP-DEN-RT-2027-01-16-2027-01-23": {
+   "t": 1796371042,
+   "result": {
+    "price": null,
+    "typical_range": null,
+    "price_level": null
+   }
+  },
+  "MSP-DFW-RT-2027-01-07-2027-01-13": {
+   "t": 1796371045,
+   "result": {
+    "price": 88,
+    "airline": "Frontier",
+    "stops": 0,
+    "duration_min": 171,
+    "depart_time": "13:37",
+    "typical_range": [
+     100,
+     225
+    ],
+    "price_level": "low",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTA3agcIARIDTVNQcgcIARIDREZXGh4SCjIwMjctMDEtMTNqBwgBEgNERldyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-JAX-RT-2027-01-21-2027-01-25": {
+   "t": 1796371050,
+   "result": {
+    "price": 429,
+    "airline": "Delta",
+    "stops": 0,
+    "duration_min": 176,
+    "depart_time": "10:15",
+    "typical_range": [
+     335,
+     570
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTIxagcIARIDTVNQcgcIARIDSkFYGh4SCjIwMjctMDEtMjVqBwgBEgNKQVhyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-PHX-RT-2027-02-17-2027-03-10": {
+   "t": 1796371060,
+   "result": {
+    "price": null,
+    "typical_range": null,
+    "price_level": null
+   }
+  },
+  "DLH-ORD-OW-2026-12-12-": {
+   "t": 1796371070,
+   "result": {
+    "price": null,
+    "typical_range": null,
+    "price_level": null
+   }
+  },
+  "MSP-BOG-RT-2027-04-21-2027-05-20": {
+   "t": 1796371079,
+   "result": {
+    "price": null,
+    "typical_range": null,
+    "price_level": null
+   }
+  },
+  "MSP-LAS-RT-2026-12-31-2027-01-04": {
+   "t": 1796371083,
+   "result": {
+    "price": null,
+    "typical_range": null,
+    "price_level": null
+   }
+  },
+  "MSP-SJU-RT-2027-01-15-2027-01-20": {
+   "t": 1796371088,
+   "result": {
+    "price": 364,
+    "airline": "Southwest",
+    "stops": 2,
+    "duration_min": 840,
+    "depart_time": "09:45",
+    "typical_range": [
+     305,
+     435
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTE1agcIARIDTVNQcgcIARIDU0pVGh4SCjIwMjctMDEtMjBqBwgBEgNTSlVyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-EWR-RT-2026-12-21-2027-01-27": {
+   "t": 1796371098,
+   "result": {
+    "price": null,
+    "typical_range": null,
+    "price_level": null
+   }
+  },
+  "MSP-LAX-RT-2026-12-17-2027-01-14": {
+   "t": 1796371105,
+   "result": {
+    "price": 249,
+    "airline": "Sun Country Airlines",
+    "stops": 0,
+    "duration_min": 254,
+    "depart_time": "08:30",
+    "typical_range": [
+     205,
+     405
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTE3agcIARIDTVNQcgcIARIDTEFYGh4SCjIwMjctMDEtMTRqBwgBEgNMQVhyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
   }
  },
  "hotel_days": {
-  "2026-12-02": 4
+  "2026-12-02": 4,
+  "2026-12-04": 4
  }
 }
