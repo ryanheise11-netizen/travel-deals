@@ -224,6 +224,50 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2027-01-28&checkout=2027-02-04&adults=2&hl=en&gl=us&curr=USD",
 "t": 1795974756
 },
+"Guangzhou|China|2027-04-25|2027-05-09": {
+"adults": 2,
+"city_code": "CAN",
+"picks": [
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW3GvKwKx02mNpitgl22cgNyE0fgfuN0z7EuIhSGmu7r7pqTXlte_C_pzGg1cHtbAfdw_itcQoW7-XzVbQTTkxCi_EkM6M-4X5eJ-0M2TcaMy8NxAiithSKcOame4jF8-_z_sPLPWVo48DwSDYpFFzSJ80XjGss-VPBXSqYafyhkSoos7NTG8SwK=s287-w287-h192-n-k-no-v1",
+"link": "https://www.google.com/travel/search?q=hotels+in+Guangzhou%2C+China&checkin=2027-04-25&checkout=2027-05-09&adults=2&hl=en&gl=us&curr=USD",
+"location_rating": 3.2,
+"name": "Guangzhou Crystal Orange Huadu Branch",
+"per_night": 53,
+"perks": [
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Budget pick",
+"rating": 4.2,
+"reviews": 103,
+"stars": 4,
+"total": 746,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW2r3o6-NZdLap3ct1_eZQLQcBf5oIvGZojkizV0pR0qyxVmzEPlVWF9g_id3RBAFLjhcUjzP_HALiiNAw5KFtkBQwAyearKsGdL5hfMJPCZ6A9qnsmtsNV6D6yMnCyvDlTuIUTHB_WF5cT11jSI4JGrqINghZrTKWZ9BC3HuxpjBg6tRRE3sQGh0Q=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/hotels/fact-sheet/travel/fuofi-fairfield-foshan-nanhai/",
+"location_rating": 3.3,
+"name": "Fairfield by Marriott, Foshan Nanhai",
+"per_night": 67,
+"perks": [
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Mid-range pick",
+"rating": 4.6,
+"reviews": 29,
+"stars": 4,
+"total": 937,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Guangzhou%2C+China&checkin=2027-04-25&checkout=2027-05-09&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796502703
+},
 "Houston|United States|2026-12-23|2027-01-06": {
 "adults": 2,
 "city_code": "HOU",
@@ -357,6 +401,71 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Lagos%2C+Nigeria&checkin=2027-05-15&checkout=2027-06-03&adults=2&hl=en&gl=us&curr=USD",
 "t": 1795976091
 },
+"Las Vegas|United States|2026-12-16|2026-12-20": {
+"adults": 2,
+"city_code": "LAS",
+"picks": [
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLd2WpH9I12RSYFY5XjFlIEeR7v72GbX89f0js21rbyBBSg4Qv30MCW_6S1y6xOqLg0A-zreUF80A9iVHFuyHMzewPYXtjZ1tR1Hh7SzF1EKFHAhD5vBCHfvYCSVS_akPSeXoSxOxw=s287-w287-h192-n-k-no-v1",
+"link": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/?y_source=1_OTc1MjIzNC03MTUtbG9jYXRpb24ud2Vic2l0ZQ%3D%3D",
+"location_rating": 3.7,
+"name": "Westgate Las Vegas Resort & Casino",
+"per_night": 32,
+"perks": [
+"Pool",
+"Airport shuttle",
+"Fitness center"
+],
+"pick": "Budget pick",
+"rating": 4,
+"reviews": 30572,
+"stars": 4,
+"total": 128,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLecjWOlLW9XGGZzf_bRjkx4rPW3jd-xCartKHFmt1RrUxvb8o84PYBC4UbiS3hl1m5_H4DEI-eKWwCNc4CkEuv3gjQ5WX7h1V7UcyQcbtWxwzmdT2qehHxzz5XEC7mg_mV9BvA=s287-w287-h192-n-k-no-v1",
+"link": "https://excalibur.mgmresorts.com/en.html?ecid=GMB_EX_HO",
+"location_rating": 4.6,
+"name": "Excalibur Hotel & Casino",
+"per_night": 101,
+"perks": [
+"Pool",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4.1,
+"reviews": 86983,
+"stars": 3,
+"total": 405,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLemPPlS5my4-PoEdIzGRTUkFcO3BIiqADPIitZ5663sXDyE0KMqa73w1aVDdeBLvOvfLxcVhgs9_0baojFqUZqMtudf3Kmsz5GUHaL33KKQOkJXN0zkWecv5MJiTjnkRuZ4lmCcwg=s287-w287-h192-n-k-no-v1",
+"link": "https://www.extraholidays.com/las-vegas-nevada/wyndham-desert-blue?utm_medium=listing&utm_source=google-local&utm_campaign=na_gmb_na_locallisting_na_allusers&utm_content=cwdesertblue&identifier=psearch",
+"location_rating": 3.8,
+"name": "Club Wyndham Desert Blue",
+"per_night": 94,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Free parking",
+"Fitness center"
+],
+"pick": "Best rated value",
+"rating": 4.5,
+"reviews": 3788,
+"stars": 4,
+"total": 378,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Las+Vegas%2C+United+States&checkin=2026-12-16&checkout=2026-12-20&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796502701
+},
 "Miami|United States|2027-01-16|2027-01-19": {
 "adults": 2,
 "city_code": "MIA",
@@ -420,6 +529,133 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Miami%2C+United+States&checkin=2027-01-16&checkout=2027-01-19&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796209025
+},
+"New Orleans|United States|2027-05-27|2027-06-03": {
+"adults": 2,
+"city_code": "MSY",
+"picks": [
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfA9cAoz783N2UjjGw_RWCGGjt7JUxlLz87XsHF0nI7GmFXsCpaT8OlM_qAtFHWv0TU35pwYlzqvDH06pNLJI2yFyFhsReHjP3GSgypB8UZDZXCRbUIeHg-O1R-LkvLxGmAkj1H-g=s287-w287-h192-n-k-no-v1",
+"link": "https://www.lagaleriehotel.com/?utm_source=google&utm_medium=organic&utm_campaign=google_business",
+"location_rating": 4.9,
+"name": "La Galerie Hotel French Quarter",
+"per_night": 63,
+"perks": [
+"Free Wi-Fi"
+],
+"pick": "Budget pick",
+"rating": 4,
+"reviews": 1113,
+"stars": 3,
+"total": 438,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdnz7QoPcSddzd6RUB6awfiv_releCKkz1kISyEZNJcl5INtNKlt2PP928quU7gn-UPOAMGxiWeMMh1sxZM9AofKWONwxFNsDU1pFyCUmo7L4ppLLD7nIs2JGTu6iLs6bz62k3BKA=s287-w287-h192-n-k-no-v1",
+"link": "https://www.extraholidays.com/new-orleans-louisiana/wyndham-la-belle-maison?utm_medium=listing&utm_source=google-local&utm_campaign=na_gmb_na_locallisting_na_allusers&utm_content=cwlabellemaison",
+"location_rating": 4.8,
+"name": "Club Wyndham La Belle Maison",
+"per_night": 122,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Kitchen",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4.5,
+"reviews": 1951,
+"stars": 3,
+"total": 851,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfAR0xJ6FTI9QqS6E_X-xJxUXkZ1s2Y94BMxd56T-MdqBEwbYk8zUwDav3DlMa7Lklrwsfe2tNLDcjvob3w0kMnZy8iyLguB9Mah5pZNTUj_v6cY7RHUTS_XjbyDCeDt00qmdc=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hiusa.org/find-hostels/louisiana/new-orleans-1028-canal-street/?utm_source=listings&utm_medium=local&utm_campaign=Yext23&utm_term=hostel&utm_content=HI_New_Orleans&y_source=1_MTAyMTYxNDg1NC03MTUtbG9jYXRpb24ud2Vic2l0ZQ%3D%3D",
+"location_rating": 4.7,
+"name": "HI New Orleans Hostel",
+"per_night": 98,
+"perks": [
+"Free Wi-Fi"
+],
+"pick": "Best rated value",
+"rating": 4.6,
+"reviews": 710,
+"stars": 3,
+"total": 684,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+New+Orleans%2C+United+States&checkin=2027-05-27&checkout=2027-06-03&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796502695
+},
+"Philadelphia|United States|2027-01-16|2027-01-19": {
+"adults": 2,
+"city_code": "PHL",
+"picks": [
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLddNHuw3HJjEbFSIjKTKnxRpieGUL7VxavP6V3XCF4INTJCocFchsQnopLhXWfYW_OLJFZ9t5QsR3xmwkIvim0ghukxqIMvCCyHE1a3-iqjaQ-IvfDpcw70rZpnkm7lT99owj_Z=s287-w287-h192-n-k-no-v1",
+"link": "https://www.clubquartershotels.com/philadelphia/rittenhouse-square?utm_source=B2C&utm_medium=Google",
+"location_rating": 4.9,
+"name": "Club Quarters Hotel Rittenhouse Square, Philadelphia",
+"per_night": 80,
+"perks": [
+"Free Wi-Fi",
+"Kitchen",
+"Fitness center"
+],
+"pick": "Budget pick",
+"rating": 4,
+"reviews": 2857,
+"stars": 4,
+"total": 240,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdwcPq1aij9yJ5knU5gGxdfyMEnSfXDvYTsbFxq41Nx10tl4yqmxxP32p8mSV9uD2wXzMvUYUFe26gLbcBMAS1EvrkCgFNH3CBjKFBKUqzeaawSVtJ-fYkhXjE2tgq9daX7UOnz=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hilton.com/en/hotels/phlpnhh-hilton-philadelphia-at-penns-landing/?SEO_id=GMB-AMER-HH-PHLPNHH",
+"location_rating": 4.2,
+"name": "Hilton Philadelphia at Penn's Landing",
+"per_night": 131,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4.1,
+"reviews": 4529,
+"stars": 4,
+"total": 393,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLd8yFeymKxz8GBX-bilQFlZnx-R9bvmbtYbcb-NWzuDqXzt8PcKlNBMXD0qZMMqBjknVGmPzfjSsATUzOI3PUXkhY5XvdECkmn2JY6JxYAmTpaL1OlES2hlvynfEUMmbCVyXhB-3Q=s287-w287-h192-n-k-no-v1",
+"link": "https://staysosuite.com/building/west-lofts",
+"location_rating": 3.7,
+"name": "Sosuite at West Lofts - West Philadelphia",
+"per_night": 113,
+"perks": [
+"Free Wi-Fi",
+"Kitchen",
+"Fitness center"
+],
+"pick": "Best rated value",
+"rating": 4.5,
+"reviews": 184,
+"stars": 3,
+"total": 338,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Philadelphia%2C+United+States&checkin=2027-01-16&checkout=2027-01-19&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796502693
 },
 "San Juan|Puerto Rico|2027-01-15|2027-01-20": {
 "adults": 2,
