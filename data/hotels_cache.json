@@ -1,35 +1,49 @@
 {
-"Chicago|United States|2027-01-14|2027-01-21": {
+"Boston|United States|2027-01-03|2027-01-11": {
 "adults": 2,
-"city_code": "CHI",
+"city_code": "BOS",
 "picks": [
 {
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdAm9i9iBnm9zm1XDaK7kudtuwI1AyNXOBXT8IlrtpOPIbikYo2G4CtQfDyJFLmraly-HFhMiaYK5SyIiuSOBZ8wnKGMa3jqKfAifMkaY-8UrLG64E2bYFEkaq2xNZuPfVDYaxP5A=s287-w287-h192-n-k-no-v1",
-"link": "http://thevillatoscana.com/",
-"name": "The Villa Toscana Guest House",
-"per_night": 60,
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeJ2DFrL0hMQR4qoaCFHHElBQ0sXQj2vnJqtUxw-Pf4nlgIF7Wz2iunx1qs0Pe4EJLtLGC_jIF3Beq37Cjv2yv_7Tp4ubiC4inzV2mfY0yMccLO1YdXryPYuMUqnhSqijCcjQ40Lg=s287-w287-h192-n-k-no-v1",
+"link": "https://www.ihg.com/holidayinn/hotels/us/en/somerville/bossv/hoteldetail?cm_mmc=GoogleMaps-_-HI-_-US-_-BOSSV",
+"location_rating": 3.5,
+"name": "Holiday Inn Boston - Cambridge Area by IHG",
+"per_night": 97,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Fitness center"
+],
 "pick": "Budget pick",
-"rating": 4.6,
-"reviews": 218,
-"stars": 2,
-"total": 417,
+"rating": 4,
+"reviews": 1898,
+"stars": 3,
+"total": 775,
 "type": "hotel"
 },
 {
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcDXRJtl_fnJRxYnJYRR5c335MvMANCdZvnMZ3-Q66QHT2OcL8j7M7tx7k2hOYE2HSiehyS1913XMeheh1GxhNI8pqIHqJ5APLeLWMMpVOeZcblszs8W1ltuGos3vqgkf_5TXwr76-LlhHc=s287-w287-h192-n-k-no-v1",
-"link": "https://www.dorothysguesthouse.com/",
-"name": "Dorothy's",
-"per_night": 95,
-"pick": "Best rated value",
-"rating": 4.7,
-"reviews": 136,
-"stars": 2,
-"total": 666,
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfOCRYayQGa_IbQMetCh-C7_LZk__a4HkyKC8dlJV2onsLPygdI7WsmGoZ06xB5o5JirVMGCVnBIahA-IoW_YTQ3zWJpkR4cJxiPCX8zsOW4Vbln7WnG16VLrM_6L6J6MlU1wL75ipPMmsF=s287-w287-h192-n-k-no-v1",
+"link": "https://www.theverbhotel.com/?utm_source=local-directories&utm_medium=organic&utm_campaign=travelclick-localconnect",
+"location_rating": 4.7,
+"name": "The Verb Hotel",
+"per_night": 136,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi"
+],
+"pick": "Mid-range pick",
+"rating": 4.6,
+"reviews": 2128,
+"stars": 4,
+"total": 1088,
 "type": "hotel"
 }
 ],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Chicago%2C+United+States&checkin=2027-01-14&checkout=2027-01-21&adults=2&hl=en&gl=us&curr=USD",
-"t": 1795976093
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Boston%2C+United+States&checkin=2027-01-03&checkout=2027-01-11&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796695358
 },
 "Dallas|United States|2027-01-07|2027-01-13": {
 "adults": 2,
@@ -193,37 +207,6 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2026-12-11&checkout=2026-12-13&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796209038
 },
-"Fort Lauderdale|United States|2027-01-28|2027-02-04": {
-"adults": 2,
-"picks": [
-{
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdP0KdX6x8AvtL7w4L74YChZehf7YAbfljtUlkxLUPVvrMPkaED6DJElN9g4oj1HQ2qyyf_FDGraNL1BEyVt7g7yja1r5GbRZhP5npIHSxIPoJNKRN4c65dnyqRkRrtGM8CXyX7iQ=s287-w287-h192-n-k-no-v1",
-"link": "https://www.motel6.com/property/motel-fort-lauderdale-florida-us-294579?lid=Local_Milestone&travelAgentNumber=TA001305&corporatePlusNumber=CP792N5W&utm_source=google%20my%20business&utm_medium=organic%20listing&utm_campaign=visit%20website&utm_content=global",
-"name": "Motel 6 Fort Lauderdale, FL",
-"per_night": 109,
-"pick": "Budget pick",
-"rating": 4.1,
-"reviews": 3262,
-"stars": 2,
-"total": 760,
-"type": "hotel"
-},
-{
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcJ1vDMXFBabHJHk6ZP5Pih08qKjA-mg0FQr5EWhWWagnemiMyrJl6t9rkOL5MPV0UoSkjt3GsZVuPNI9N6cVdFiUJiZoK9r_TB82PAC5tQ-_SwiLGR_apxowqIJuSv6GaBlG_29a2jOgpj=s287-w287-h192-n-k-no-v1",
-"link": "https://victoriahotelfl.com/",
-"name": "The Victoria Hotel",
-"per_night": 154,
-"pick": "Best rated value",
-"rating": 4.9,
-"reviews": 65,
-"stars": null,
-"total": 1079,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2027-01-28&checkout=2027-02-04&adults=2&hl=en&gl=us&curr=USD",
-"t": 1795974756
-},
 "Guangzhou|China|2027-04-25|2027-05-09": {
 "adults": 2,
 "city_code": "CAN",
@@ -381,26 +364,6 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Jacksonville%2C+United+States&checkin=2027-01-21&checkout=2027-01-25&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796371108
 },
-"Lagos|Nigeria|2027-05-15|2027-06-03": {
-"adults": 2,
-"city_code": "LOS",
-"picks": [
-{
-"image": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=yNAg_8Nn26igbPHPL7fUIg&cb_client=search.estubs.grass&w=287&h=192&yaw=180.7155&pitch=0&thumbfov=100&scale=2",
-"link": "https://www.google.com/travel/search?q=hotels+in+Lagos%2C+Nigeria&checkin=2027-05-15&checkout=2027-06-03&adults=2&hl=en&gl=us&curr=USD",
-"name": "Ade Super Hotel",
-"per_night": 4,
-"pick": "Budget pick",
-"rating": 5,
-"reviews": 1,
-"stars": 3,
-"total": 83,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Lagos%2C+Nigeria&checkin=2027-05-15&checkout=2027-06-03&adults=2&hl=en&gl=us&curr=USD",
-"t": 1795976091
-},
 "Las Vegas|United States|2026-12-16|2026-12-20": {
 "adults": 2,
 "city_code": "LAS",
@@ -466,6 +429,70 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Las+Vegas%2C+United+States&checkin=2026-12-16&checkout=2026-12-20&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796502701
 },
+"Los Angeles|United States|2027-01-14|2027-01-25": {
+"adults": 2,
+"city_code": "LAX",
+"picks": [
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeQ30j8fYkqjQv6A2NfZg2NcUg_FpjAUS8F3_SZsXIkIt2xUhH5oLx48GVYQ-ORxJGaN5HqXTN34W0ln2OU3NgeGDX-HdlBb-u4-wvtzfp-ze6_yWh-RLFXj0qVGbpOsWb2AXm6=s287-w287-h192-n-k-no-v1",
+"link": "http://www.samesun.com/hollywood",
+"location_rating": 4.9,
+"name": "Samesun Hollywood",
+"per_night": 72,
+"perks": [
+"Free Wi-Fi"
+],
+"pick": "Budget pick",
+"rating": 4.1,
+"reviews": 1464,
+"stars": 3,
+"total": 794,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeEs3xmszP7gcvPQz_BILLaEDtsNcQFyhLedy1cSHTJv8Q8CVOuaGZfsbmn68EwxuxVJp8ik7p5avk93MSJtXq__nXC9bEDvemyrCQrDJV89puuICq7ZIuOhNRFWW3IQC8qXvUwWWBk6RdD=s287-w287-h192-n-k-no-v1",
+"link": "https://www.ihg.com/holidayinn/hotels/us/en/torrance/trrca/hoteldetail?cm_mmc=GoogleMaps-_-HI-_-US-_-TRRCA",
+"location_rating": 3.0,
+"name": "Holiday Inn Los Angeles Gateway - Torrance by IHG",
+"per_night": 164,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4,
+"reviews": 1505,
+"stars": 3,
+"total": 1799,
+"type": "hotel"
+},
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLf8naCeVyRMFMSw6yothfkjERkZ0ZBrI09AyNrh93bZHAWrIBfp4h-cwGy3kWDWH0fg-QwD20qIUlLyr4UPh-GyR_3-KK2YNz9CL5nQrsXGeb5KyWsyDfwgbKwVjHZRNCwCYqdN=s287-w287-h192-n-k-no-v1",
+"link": "https://oneluxstay.com/losangeles/hwh",
+"location_rating": 4.8,
+"name": "One Lux Stay HWH Downtown Los Angeles",
+"per_night": 178,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Kitchen",
+"Fitness center"
+],
+"pick": "Best rated value",
+"rating": 4.6,
+"reviews": 48,
+"stars": 4,
+"total": 1960,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Los+Angeles%2C+United+States&checkin=2027-01-14&checkout=2027-01-25&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796695361
+},
 "Miami|United States|2027-01-16|2027-01-19": {
 "adults": 2,
 "city_code": "MIA",
@@ -529,6 +556,69 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Miami%2C+United+States&checkin=2027-01-16&checkout=2027-01-19&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796209025
+},
+"New Orleans|United States|2027-02-06|2027-02-10": {
+"adults": 2,
+"city_code": "MSY",
+"picks": [
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLek_X4OYfvHznqUTxwShX0K0Bdfuh6DWhuE940tUrFnpVP62oGuBiAfUklzV_M0RSquNQIyc89qr__Q-aZNbCMBvfSClMmgyBDzUi8bEBwAb2gW141Djins2V5AP1aP3L_2Bj-U=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hyatt.com/hyatt-place/en-US/msyzc-hyatt-place-new-orleans-convention-center?src=corp_lclb_google_seo_msyzc&utm_source=google&utm_medium=organic&utm_campaign=lmr",
+"location_rating": 4.3,
+"name": "Hyatt Place New Orleans/Convention Center",
+"per_night": 308,
+"perks": [
+"Free breakfast",
+"Free Wi-Fi",
+"Fitness center"
+],
+"pick": "Budget pick",
+"rating": 4,
+"reviews": 1296,
+"stars": 3,
+"total": 1232,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfHo7ojmYlWlZaAFOyMM6ZT8uqNZ6HIKAcT7EIOCfrSslR6NfOcBk7a7cekYGPyPmYJDawTiIEA6Hr5xHScP2bpCEGITfvd9MyaxL2pFwwfAfcvC1tSTJhN2kKZ8_f1-YnrxABsxZB7QNqS=s287-w287-h192-n-k-no-v1",
+"link": "https://www.bourbonorleans.com/?utm_source=google-gbp&utm_medium=organic&utm_campaign=gbp",
+"location_rating": 4.9,
+"name": "Bourbon Orleans Hotel",
+"per_night": 543,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4.4,
+"reviews": 2977,
+"stars": 4,
+"total": 2171,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeHKUTQHP9MhiRAc-QYbHO17GQ8w1f0Mg__QmLnrhWWW0KDLyrjQU1okiFnAwrEntqMi58hmzfXwdZoliEsEWZVOIHliR9haZxc7pe8ttgw7wMg0yW3nT7mt7Kw9rFlGuYL3RjpmwHX0a0r=s287-w287-h192-n-k-no-v1",
+"link": "https://www.themonarchnola.com/?utm_source=google&utm_medium=organic&utm_campaign=business_listing",
+"location_rating": 4.8,
+"name": "The Monarch New Orleans",
+"per_night": 628,
+"perks": [
+"Free Wi-Fi"
+],
+"pick": "Best rated value",
+"rating": 4.9,
+"reviews": 85,
+"stars": 4,
+"total": 2512,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+New+Orleans%2C+United+States&checkin=2027-02-06&checkout=2027-02-10&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796695354
 },
 "New Orleans|United States|2027-05-27|2027-06-03": {
 "adults": 2,
@@ -656,6 +746,53 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Philadelphia%2C+United+States&checkin=2027-01-16&checkout=2027-01-19&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796502693
+},
+"Phoenix|United States|2027-02-17|2027-03-10": {
+"adults": 2,
+"city_code": "PHX",
+"picks": [
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdqr4hSYNHCuB-metgFzY-7jlJYqkLusFmiWbBw94F7UsuUp6DxGSFoeUV0G7CUfdcDETIxWlL7vswxMiphzT4p-1oww5UmcLNomUcQyZVzPTuUx1k7GwG2h5zbhZ4z6u2LK3Gen_ni74qF=s287-w287-h192-n-k-no-v1",
+"link": "https://www.studio6.com/property/motel-phoenix-arizona-us-304086?lid=Local_Milestone&travelAgentNumber=TA001305&corporatePlusNumber=CP792N5W&utm_source=google%20my%20business&utm_medium=organic%20listing&utm_campaign=visit%20website&utm_content=global",
+"location_rating": 3.8,
+"name": "Studio 6 Phoenix, AZ - Sky Harbor",
+"per_night": 101,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Budget pick",
+"rating": 4.3,
+"reviews": 223,
+"stars": 4,
+"total": 2121,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLewxmsnCCrZTfI396SJb9WxbPI5E5X79_QJMSlugGqslO7JS-2wUatcShC2SN80kW63T9wfvl2XMwc6zk5kNJWx6ubO17Kca2Ynd9zS5Ko3cmXwG26FuIghj3_Qqw0Gc7eXNIqg=s287-w287-h192-n-k-no-v1",
+"link": "https://www.extraholidays.com/scottsdale-arizona/orange-tree-resort?utm_medium=listing&utm_source=google-local&utm_campaign=na_gmb_na_locallisting_na_allusers&utm_content=svcorangetree",
+"location_rating": 3.3,
+"name": "Orange Tree Resort",
+"per_night": 280,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Free parking",
+"Kitchen"
+],
+"pick": "Mid-range pick",
+"rating": 4.4,
+"reviews": 2041,
+"stars": 3,
+"total": 5884,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Phoenix%2C+United+States&checkin=2027-02-17&checkout=2027-03-10&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796695356
 },
 "San Juan|Puerto Rico|2027-01-15|2027-01-20": {
 "adults": 2,
@@ -786,37 +923,5 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Tampa%2C+United+States&checkin=2027-01-15&checkout=2027-01-18&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796209028
-},
-"Tampa|United States|2027-01-22|2027-01-24": {
-"adults": 2,
-"city_code": "TPA",
-"picks": [
-{
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeU8zMDpY6OUCXATFAdQn_X0ABNmw748aTWgY8e7y7KegB6vV8XAB-I9mIu_dBpY26C2r7a87BcDfo2OFGjJ4-5ftr2ihcKwf0cGTBJciWZZSL24N_7k8vw6DArK58ZmHQfOrXITA=s287-w287-h192-n-k-no-v1",
-"link": "https://www.ihg.com/holidayinn/hotels/us/en/tampa/tpafa/hoteldetail?cm_mmc=GoogleMaps-_-HI-_-US-_-TPAFA",
-"name": "Holiday Inn Tampa North by IHG",
-"per_night": 115,
-"pick": "Budget pick",
-"rating": 4.1,
-"reviews": 331,
-"stars": 3,
-"total": 231,
-"type": "hotel"
-},
-{
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcVZUf15OmKUTicMEjDPYFBZ4ZYnFVW5JAsVIFgptMptmHTecDPsy32NBC_-w0Y58QCeIniQGa3MZRXbYTIzVNFtENtHUp6emhikcmcbgdQBzODNMufHjSmuTSFp-jcBG9jYmsLCA=s287-w287-h192-n-k-no-v1",
-"link": "https://www.ihg.com/holidayinnexpress/hotels/us/en/tampa/tpabd/hoteldetail?cm_mmc=GoogleMaps-_-EX-_-US-_-TPABD",
-"name": "Holiday Inn Express & Suites Tampa-I-75 @ Bruce B. Downs by IHG",
-"per_night": 132,
-"pick": "Best rated value",
-"rating": 4.6,
-"reviews": 1356,
-"stars": 3,
-"total": 264,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Tampa%2C+United+States&checkin=2027-01-22&checkout=2027-01-24&adults=2&hl=en&gl=us&curr=USD",
-"t": 1795974856
 }
 }
