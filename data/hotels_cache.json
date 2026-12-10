@@ -45,6 +45,74 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Boston%2C+United+States&checkin=2027-01-03&checkout=2027-01-11&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796695358
 },
+"Cancun|Mexico|2027-07-17|2027-07-31": {
+"adults": 2,
+"city_code": "CUN",
+"picks": [
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfyNq7Hn_3PkjfcaVWD0HzjkfjfSJKwfYuUQFsCK1ArwIDbkpbXsPCw7IL7_8r8AxMIgRt7pRIViDrsSfWsS9Vdii5k17MHyE7B2stcjdVrmKm8mG1Ru5oJbLxuu84k09k_5mzi=s287-w287-h192-n-k-no-v1",
+"link": "https://www.niluhotels.mx/cancun-zh",
+"location_rating": 4.9,
+"name": "N\u00edlu by Selina Cancun Hotel Zone",
+"per_night": 30,
+"perks": [
+"Pool",
+"Beach access",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Budget pick",
+"rating": 4.3,
+"reviews": 6127,
+"stars": 3,
+"total": 417,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW1qiKQlgaMmMrPQXTS7zte4meH8FOYIcOZCVcfRWWDfbIp3eAxkFNbdr7BFQkk0Sl1tf3lAcWZJHPnmEblRNbTVeZdtYhBnFuSlS29FQ6AC6dHe2oQ4JmI28A2BMgh3nZ1Wgl28d73x9YnKOIbGin_GxdcgVfIluUdiqVxvuyQH_g26SzFPFzvs9Q=s287-w287-h192-n-k-no-v1",
+"link": "https://www.oceandreamcancun.com/",
+"location_rating": 4.9,
+"name": "Ocean Dream Cancun by GuruHotel",
+"per_night": 127,
+"perks": [
+"Pool",
+"Beach access",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Mid-range pick",
+"rating": 4,
+"reviews": 2794,
+"stars": 3,
+"total": 1771,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLd7P0x-_gNZMZwA6EBHxm6uxFOttx3QvRjOa4M3lG3x-gFw_lEqy9zUST-HtosaRrsQ4TE3JpQNcakJd_yP6SIWMlg27OorzcgwbI9JO-qdwo8VeAoGhCNK5LlQ88Bhbyjfwv9BbuLFgZc=s287-w287-h192-n-k-no-v1",
+"link": "https://www.pachamaya.com/",
+"location_rating": 4.8,
+"name": "Pachamaya | Holistic Wellness Boutique Hotel & Spa - Adults Only",
+"per_night": 52,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Best rated value",
+"rating": 4.7,
+"reviews": 305,
+"stars": 4,
+"total": 726,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Cancun%2C+Mexico&checkin=2027-07-17&checkout=2027-07-31&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796871936
+},
 "Dallas|United States|2027-01-07|2027-01-13": {
 "adults": 2,
 "city_code": "DFW",
@@ -161,52 +229,6 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Dubai%2C+United+Arab+Emirates&checkin=2027-02-07&checkout=2027-02-21&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796371114
 },
-"Fort Lauderdale|United States|2026-12-11|2026-12-13": {
-"adults": 2,
-"city_code": "FLL",
-"picks": [
-{
-"deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcCI3wk4P_8asDWGLC1GLboiHH3Cwzwx113xOcXw-IT5Jo3CzW8xf4ZA22HU3Tsv6yac7PoB_sshGxeYPraUFM9CvViuaAUSxI6iFMQ-I0KRxusoMpKhNDxW_nJQAcgjSB8kF_y=s287-w287-h192-n-k-no-v1",
-"link": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2026-12-11&checkout=2026-12-13&adults=2&hl=en&gl=us&curr=USD",
-"location_rating": 4.5,
-"name": "Little Paris Hotel",
-"per_night": 150,
-"perks": [
-"Free Wi-Fi",
-"Free parking"
-],
-"pick": "Budget pick",
-"rating": 4,
-"reviews": 47,
-"stars": 3,
-"total": 299,
-"type": "hotel"
-},
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeyJr_RUVzQv2nkrH2kuvePIMLrZ1cm0xPekErSEVnvkS7_MS1ZE5QKPOR1-eZ63xqgMMtnOQCUXWx0tcm4uPMaL0jt-q7E_Hv21kUZxixvD_mZEXOfDq1EyZGmsEknl34_cV5unKXVAyE=s287-w287-h192-n-k-no-v1",
-"link": "http://thebigcoconutguesthouse.com/",
-"location_rating": 3.4,
-"name": "The Big Coconut Guesthouse",
-"per_night": 253,
-"perks": [
-"Free breakfast",
-"Pool",
-"Free Wi-Fi",
-"Free parking"
-],
-"pick": "Mid-range pick",
-"rating": 4.7,
-"reviews": 271,
-"stars": 3,
-"total": 506,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2026-12-11&checkout=2026-12-13&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796209038
-},
 "Guangzhou|China|2027-04-25|2027-05-09": {
 "adults": 2,
 "city_code": "CAN",
@@ -251,52 +273,71 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Guangzhou%2C+China&checkin=2027-04-25&checkout=2027-05-09&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796502703
 },
-"Houston|United States|2026-12-23|2027-01-06": {
+"Istanbul|Turkiye|2027-03-14|2027-03-23": {
 "adults": 2,
-"city_code": "HOU",
+"city_code": "IST",
 "picks": [
 {
-"deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdGcbTmU96vbxv8j0NUZIGk377EouapaDAHbJoMCUkp7a8C29PeseNcUuNpOoNtsbu6LoiO9FJvgze-BQ9EKUOzdDp7YI4HBgWIY7nWk8EjCX1h0PRc61Qs7zeSE2P3PRhURIHzyA=s287-w287-h192-n-k-no-v1",
-"link": "https://greentreeinn.com/destinations/channelview-i-10/",
-"location_rating": 3.3,
-"name": "GreenTree Channelview",
-"per_night": 55,
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdvvHgLdfLqtM8uYgSncoZBEWcE9Z4l1SLsg8PmCMGNglfmtrkia47QFOZesxuFH2B8VxR1LgizBi_iac5hHtofY36EG2b6FpB6VZbasTpLduvI3maYX2SDkgvrkgQMNo7MZFi9OA=s287-w287-h192-n-k-no-v1",
+"link": "https://cheerslighthouse.com/",
+"location_rating": 4.8,
+"name": "Cheers Lighthouse",
+"per_night": 32,
 "perks": [
 "Free breakfast",
-"Pool",
 "Free Wi-Fi",
-"Free parking"
+"Airport shuttle"
 ],
 "pick": "Budget pick",
-"rating": 4.5,
-"reviews": 319,
+"rating": 4,
+"reviews": 834,
 "stars": 3,
-"total": 764,
+"total": 285,
 "type": "hotel"
 },
 {
 "deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfST_LYK8Xw3SFnbxo0-uXg4kA5xjOnWXyyEcSw6wYJDx4hNOjlH9JudtIDgQ8QPygjJ2CiDGidczkMc0sFa9_tH5kygrV9Ydk8Z-wCL8fRR_ShnqKIvvzit98wOfTXP2bbQFWBkfpOzPKQ=s287-w287-h192-n-k-no-v1",
-"link": "https://www.marriott.com/en-us/hotels/hougc-courtyard-houston-by-the-galleria/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
-"location_rating": 4.6,
-"name": "Courtyard by Marriott Houston by The Galleria",
-"per_night": 97,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdFBeBdgxy8zkF4J1xgqhmk-30HoeJs0FW0HBDGDCLyZ1FDuTfJcqHIMqp9l--erecZUDY7tclMFRQIKlFfotw4PblmL-8KSfoTBv4Zr9HAOLcwdpPEiOjOM3vM4nMXLxY7mW6x=s287-w287-h192-n-k-no-v1",
+"link": "https://www.sevenhillshotel.com/",
+"location_rating": 4.9,
+"name": "Seven Hills Hotel",
+"per_night": 79,
+"perks": [
+"Free Wi-Fi",
+"Free parking",
+"Airport shuttle"
+],
+"pick": "Mid-range pick",
+"rating": 4.5,
+"reviews": 1768,
+"stars": 3,
+"total": 713,
+"type": "hotel"
+},
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW0dws4my7dRQWnw-gZnmc_GTSj_Cc93RZ5u5mkFYbHgKNBx8Xjqw0-xEdmXfLNkuiLDBYnDyuW7WeEUIHV-utJZ1cYWOy3qhaditlpQUCNUsx-7OZ5kI0oFAFYO8l1xLvh6-d2IO9mYmYByPu0mBSUoJnY2g0RV0E3rkeW4S5ngMyMGYKZgH63UYA=s287-w287-h192-n-k-no-v1",
+"link": "https://www.nirvanashotel.com/",
+"location_rating": 3.4,
+"name": "The Nirvanas Hotel",
+"per_night": 59,
 "perks": [
 "Pool",
 "Free Wi-Fi",
-"Fitness center"
+"Free parking",
+"Airport shuttle"
 ],
-"pick": "Mid-range pick",
-"rating": 4,
-"reviews": 1114,
-"stars": 3,
-"total": 1353,
+"pick": "Best rated value",
+"rating": 4.9,
+"reviews": 3591,
+"stars": 4,
+"total": 529,
 "type": "hotel"
 }
 ],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Houston%2C+United+States&checkin=2026-12-23&checkout=2027-01-06&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796209031
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Istanbul%2C+Turkiye&checkin=2027-03-14&checkout=2027-03-23&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796871934
 },
 "Jacksonville|United States|2027-01-21|2027-01-25": {
 "adults": 2,
@@ -498,64 +539,65 @@
 "city_code": "MIA",
 "picks": [
 {
-"deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcR92wy69CXLfjF0cCEZYko0Ok45R240RA_CEGSxRtyIPrPtGHfOGXE6XJLnev0gwI61QE9jw8ZyC9Oj56QYoml299HaKqE07Kl0RJl3LPv9opUYGVi3poPwtCvEBMnznJ6AacM3byPmTfp=s287-w287-h192-n-k-no-v1",
-"link": "https://www.marriott.com/en-us/hotels/miaap-miami-airport-marriott/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
-"location_rating": 4.2,
-"name": "Miami Airport Marriott",
-"per_night": 218,
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLf-mv78Sti0o1C-9t80uxKnFpQfnkbUeU4m1qYHFNeaoYTYb5PjilwYq5W7dTxQ2H5yAvqiZ_FoNH1pv_oCeF9oNt78235GjPpyCI5DCEPC8SbkGxVqvTdw4I9L8lf9MEa4En4NyuiaPK0W=s287-w287-h192-n-k-no-v1",
+"link": "https://miamiriverinnhotel.com/",
+"location_rating": 3.5,
+"name": "Miami River Inn",
+"per_night": 152,
 "perks": [
 "Pool",
-"Airport shuttle",
-"Fitness center"
+"Free Wi-Fi"
 ],
 "pick": "Budget pick",
-"rating": 4.1,
-"reviews": 3595,
-"stars": 4,
-"total": 655,
+"rating": 4,
+"reviews": 957,
+"stars": 3,
+"total": 457,
 "type": "hotel"
 },
 {
 "deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcbA3ZwqnaEEJYIVWT2q4iu-tbwwX0DUYghNtOU1_b4JaUcsVLUnNk_xhN5nh5WWEFSErz9ppVezfqn8PyGhFn7AQ-9kEuWM_biFthS09KCfVkjVSEqZCFOJ3fkdkrczcTWw8xe6BAzOYYR=s287-w287-h192-n-k-no-v1",
-"link": "https://www.marriott.com/en-us/hotels/miabb-miami-marriott-biscayne-bay/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
-"location_rating": 3.7,
-"name": "Miami Marriott Biscayne Bay",
-"per_night": 438,
-"perks": [
-"Pool",
-"Fitness center"
-],
-"pick": "Mid-range pick",
-"rating": 4.2,
-"reviews": 5643,
-"stars": 4,
-"total": 1313,
-"type": "hotel"
-},
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcXsH8LGPA2dhJEaC-xTt7L4JiJXiduBxpvBneypqojIKWjKDp2dDkMcFHTnqZXpxIocsVFxYZoSETF32YpaeAepU-gS5HhOebz6uHq-Coaowt_HMIAAxpaQLtzn6vsIFGigLRHkXHvVFo=s287-w287-h192-n-k-no-v1",
-"link": "https://www.marriott.com/en-us/hotels/miawc-citizenm-miami-worldcenter/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
-"location_rating": 3.8,
-"name": "citizenM Miami Worldcenter",
-"per_night": 219,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeyGzrhnsLTRqhuBbbHb4GaeSbdsHRhjezRgPwWomy50GzR7ho0LlxXkSZU609wEFwN6B56siPqyDxXS8mjgdBAPykv_hnbouHPRZoXO-qSOIeh3kpG87rnzv0hKwzJtlN28d-MlZGMS5bp=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/miasx-the-goodtime-hotel-miami-beach-a-tribute-portfolio-hotel/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 4.5,
+"name": "the goodtime hotel, Miami Beach, a Tribute Portfolio Hotel",
+"per_night": 255,
 "perks": [
 "Pool",
 "Free Wi-Fi",
 "Fitness center"
 ],
-"pick": "Best rated value",
-"rating": 4.4,
-"reviews": 1579,
+"pick": "Mid-range pick",
+"rating": 4.2,
+"reviews": 2308,
 "stars": 4,
-"total": 657,
+"total": 766,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfGpCeEE5bV5agaGOam7WZ2rrynpMgWQ4ye89jBrlj3R4JVecpj-TGi4u5CQrne246RYZIKmFx8mtCxkW-WgseKH8FQhN3wbWfaIACArOTrpdkFZy6upkyUYrcZFLLl_5mCBBo=s287-w287-h192-n-k-no-v1",
+"link": "https://kasa.com/properties/kasa-wynwood-miami?utm_source=Google&utm_medium=nonpaid&utm_campaign=GMB&utm_term=VisitHotelWebsiteButton&utm_content=AMW",
+"location_rating": 4.6,
+"name": "Kasa Wynwood Miami",
+"per_night": 284,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Kitchen",
+"Fitness center"
+],
+"pick": "Best rated value",
+"rating": 4.6,
+"reviews": 40,
+"stars": 4,
+"total": 852,
 "type": "hotel"
 }
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Miami%2C+United+States&checkin=2027-01-16&checkout=2027-01-19&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796209025
+"t": 1796871927
 },
 "New Orleans|United States|2027-02-06|2027-02-10": {
 "adults": 2,
@@ -794,6 +836,51 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Phoenix%2C+United+States&checkin=2027-02-17&checkout=2027-03-10&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796695356
 },
+"San Francisco|United States|2027-01-28|2027-02-02": {
+"adults": 2,
+"city_code": "SFO",
+"picks": [
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdg8shH7LV1xJ-fBzpfmgx02yWZz7F2ph2dKNfAOrtrX4o2IqNa4cM1Hq5PdiUlYpL3MbuEwG13KbM1Ngyii884J0mfXmaUIYoYOH2DyimXUebgSyJilsQa_9kypH5ywwDbXzQKnA=s287-w287-h192-n-k-no-v1",
+"link": "http://www.samesun.com/",
+"location_rating": 3.6,
+"name": "Samesun San Francisco",
+"per_night": 81,
+"perks": [
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Budget pick",
+"rating": 4.3,
+"reviews": 720,
+"stars": 3,
+"total": 407,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLe6wr-4r1WYNlvE-m1qQng5O_MRanAuinV5rRnkX6cMwMVfJuuU_yp3V3yx_rzfgz4stFc11DEkBF3Oy5wQLCbOZz0KtuD2RJp2Fd36o7Yyh1R8HeZCnxk3YrNSBAcU7IrNKyMeMoPHmrBj=s287-w287-h192-n-k-no-v1",
+"link": "https://www.extraholidays.com/san-francisco-california/wyndham-canterbury-at-san-francisco?utm_medium=listing&utm_source=google-local&utm_campaign=na_gmb_na_locallisting_na_allusers&utm_content=cwcanterbury",
+"location_rating": 4.9,
+"name": "Club Wyndham Canterbury",
+"per_night": 220,
+"perks": [
+"Free Wi-Fi",
+"Kitchen",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4.5,
+"reviews": 1718,
+"stars": 3,
+"total": 1102,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+San+Francisco%2C+United+States&checkin=2027-01-28&checkout=2027-02-02&adults=2&hl=en&gl=us&curr=USD",
+"t": 1796871925
+},
 "San Juan|Puerto Rico|2027-01-15|2027-01-20": {
 "adults": 2,
 "city_code": "SJU",
@@ -856,72 +943,5 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+San+Juan%2C+Puerto+Rico&checkin=2027-01-15&checkout=2027-01-20&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796371111
-},
-"Tampa|United States|2027-01-15|2027-01-18": {
-"adults": 2,
-"city_code": "TPA",
-"picks": [
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdZ_SUL8HWcMmhkFJC_fsXVhZt0T7eCyc0euwwUSFakVZxyIrlLid8AgwfVhDxwJOdtDov1d7FPs61yeqTUz38l0ZQ-REmI-diwRmrtnfNpYvBE16ger6QnXEOQBEiUyzq5Iybfu83-6W6I=s287-w287-h192-n-k-no-v1",
-"link": "https://www.marriott.com/en-us/hotels/tpanp-springhill-suites-tampa-north-i-75-tampa-palms/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
-"location_rating": 3.3,
-"name": "SpringHill Suites by Marriott Tampa North/I-75 Tampa Palms",
-"per_night": 128,
-"perks": [
-"Free breakfast",
-"Pool",
-"Free Wi-Fi",
-"Free parking"
-],
-"pick": "Budget pick",
-"rating": 4.3,
-"reviews": 1109,
-"stars": 3,
-"total": 383,
-"type": "hotel"
-},
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeMPu9eDvICVZiRUdc-QTMfB4kQeDJqQqYBRfuvKQn1HF3AFbvns29IdLNG5vmQyVXOFWhejbv1XAPwjAIJaWp7xW5djNtnAmd1275R8R6G7qO17l3GWfy7WdoSEExbFCt41wm9=s287-w287-h192-n-k-no-v1",
-"link": "https://www.barrymorehotel.com/",
-"location_rating": 4.5,
-"name": "The Barrymore Hotel Tampa Riverwalk",
-"per_night": 286,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Fitness center"
-],
-"pick": "Mid-range pick",
-"rating": 4,
-"reviews": 2344,
-"stars": 3,
-"total": 858,
-"type": "hotel"
-},
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLd86hWk3TzLtTyD4TJi6oNGHO3lXsAzxJ5tkZhaI-tFIWTLUq3mdYqZKzpCjknepbGwkdWWx3GufPLjIFBFR-GvCYRZlI_ydh3qh0E4iyDQtEDJtYTJAdwmdxkYJnvDvH10bfvp=s287-w287-h192-n-k-no-v1",
-"link": "https://www.hyatt.com/hyatt-house/en-US/tpaxw-hyatt-house-tampa-airport-westshore?src=corp_lclb_google_seo_tpaxw&utm_source=google&utm_medium=organic&utm_campaign=lmr",
-"location_rating": 3.8,
-"name": "Hyatt House Tampa Airport / Westshore",
-"per_night": 260,
-"perks": [
-"Free breakfast",
-"Pool",
-"Free Wi-Fi",
-"Airport shuttle"
-],
-"pick": "Best rated value",
-"rating": 4.6,
-"reviews": 713,
-"stars": 3,
-"total": 781,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Tampa%2C+United+States&checkin=2027-01-15&checkout=2027-01-18&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796209028
 }
 }
