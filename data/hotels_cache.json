@@ -45,6 +45,54 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Boston%2C+United+States&checkin=2027-01-03&checkout=2027-01-11&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796695358
 },
+"Cancun|Mexico|2027-01-28|2027-01-30": {
+"adults": 2,
+"city_code": "CUN",
+"picks": [
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhjsxrUpUKJ3LTWqQ5fuvzSaQMzEGLdd9GleIIw58Rd6ofM5CAa_CPmZx6STN7NDd46enmSGObbuGonHG9za1waaB6y8xFAS6sJXUhlnl1DlwDPIeSVrKtB000qD7DYFC0VHhWrdX8FaETW=s287-w287-h192-n-k-no-v1",
+"link": "https://mayanmonkey.com/mayan-monkey-cancun",
+"location_rating": 4.8,
+"name": "Mayan Monkey Canc\u00fan",
+"per_night": 64,
+"perks": [
+"Pool",
+"Beach access",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Budget pick",
+"rating": 4.6,
+"reviews": 9103,
+"stars": 4,
+"total": 128,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW13bC41qMvNrk_iVpbKbYXVFaVhJ1IW99mv_LoO945QdyQvZ7_rrBFk0IecmQZ0xUaaJ4siI1AtvwD5bgQWC5ZJVQ_TIXkPw2Y1Og627pLGLeoarWYhYhRgz8RP4TwBNywZkcuaKkwZsmgIupg58hmVekCpN-tUmmlfJT1Fw_o0wGWN3cbGN6l1SA=s287-w287-h192-n-k-no-v1",
+"link": "https://www.oceandreamcancun.com/",
+"location_rating": 4.9,
+"name": "Ocean Dream Cancun by GuruHotel",
+"per_night": 120,
+"perks": [
+"Pool",
+"Beach access",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Mid-range pick",
+"rating": 4,
+"reviews": 2794,
+"stars": 3,
+"total": 241,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Cancun%2C+Mexico&checkin=2027-01-28&checkout=2027-01-30&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797054871
+},
 "Cancun|Mexico|2027-07-17|2027-07-31": {
 "adults": 2,
 "city_code": "CUN",
@@ -113,17 +161,17 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Cancun%2C+Mexico&checkin=2027-07-17&checkout=2027-07-31&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796871936
 },
-"Dallas|United States|2027-01-07|2027-01-13": {
+"Columbus|United States|2026-12-28|2027-01-01": {
 "adults": 2,
-"city_code": "DFW",
+"city_code": "CMH",
 "picks": [
 {
-"deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeCnAlwO9czLy8AlL4VdKPQ_T8RwFfnHRdHMCAKZmWFbJiwqysjuuVpwFpw9kcL0tnLoIS9RVcTAZyd2YsH8zgz4NjoUHV1zPMzGGdwe5-ZHslhJd6w_e4wdZm1OMkY-J0rmGXWqdlO_mwD=s287-w287-h192-n-k-no-v1",
-"link": "https://www.wyndhamhotels.com/laquinta/dallas-texas/la-quinta-dallas-richardson?CID=LC:6ysy27krtpcrqev:53274&iata=00093796",
-"location_rating": 3.6,
-"name": "La Quinta Inn & Suites by Wyndham Dallas - Richardson",
-"per_night": 65,
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfQwD7-LXp-zHFcOECXo1lwuewopX0IIjODEWniAcm9-kBebPRPiUkKxw4OfxC7GBWV_3axAz0D1Qo6AnAMdowXnmTx3MKEL9LnRk7ja5S2HGfusmLCSXJ6_3PmedQNUr0sKaA=s287-w287-h192-n-k-no-v1",
+"link": "https://www.ihg.com/holidayinnexpress/hotels/us/en/columbus/cmhol/hoteldetail?cm_mmc=GoogleMaps-_-EX-_-US-_-CMHOL",
+"location_rating": 4.1,
+"name": "Holiday Inn Express & Suites Columbus OSU-Medical Center by IHG",
+"per_night": 85,
 "perks": [
 "Free breakfast",
 "Pool",
@@ -131,103 +179,34 @@
 "Free parking"
 ],
 "pick": "Budget pick",
+"rating": 4.3,
+"reviews": 2010,
+"stars": 3,
+"total": 340,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLd6KZ79tGKsgVSEWlBVHYQW0N5JcPGKQ1q5jCIaSurBrbp5OZbukSbQVlfvXQiZ3pcb8bGfTdOnJVgFddI8xpsgXNciagoRncdVRKaFHaFI8EkbODo7UX42eJAaXX48u4hW2yfXKrnwMt6_=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/cmhcn-marriott-columbus-osu/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 4.1,
+"name": "Marriott Columbus OSU",
+"per_night": 121,
+"perks": [
+"Pool",
+"Free parking",
+"Fitness center"
+],
+"pick": "Mid-range pick",
 "rating": 4.5,
-"reviews": 2389,
-"stars": 3,
-"total": 388,
-"type": "hotel"
-},
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLc04nhY6I1mLbhrkt0UwjrrNnn2ZoRuwnLeHZpu8e7UChV_eDTbyOsjEjV--eKU80TlHsxByBKHWN8r6JaSub-aumlSJsXOgn_I_Rxglj4zZHn3RYnPM39FqJ-y54xZYguFV4dkDyhYINo=s287-w287-h192-n-k-no-v1",
-"link": "https://www.hyatt.com/hyatt-house/en-US/dfwxa-hyatt-house-dallas-addison?src=corp_lclb_google_seo_dfwxa&utm_source=google&utm_medium=organic&utm_campaign=lmr",
-"location_rating": 4.3,
-"name": "Hyatt House Dallas/Addison",
-"per_night": 111,
-"perks": [
-"Free breakfast",
-"Free Wi-Fi",
-"Kitchen",
-"Fitness center"
-],
-"pick": "Mid-range pick",
-"rating": 4,
-"reviews": 1131,
+"reviews": 1102,
 "stars": 4,
-"total": 667,
+"total": 484,
 "type": "hotel"
 }
 ],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Dallas%2C+United+States&checkin=2027-01-07&checkout=2027-01-13&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796371107
-},
-"Dubai|United Arab Emirates|2027-02-07|2027-02-21": {
-"adults": 2,
-"city_code": "DXB",
-"picks": [
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLczdNLFMzi8nnYqMAQ2ZtfJGIXkxdLqMazPVW8ALHHnkQEoo1WTdwZ6xPdRt3rAjFmezx8Um_ZErkr9lqbIOFl4cZjmhEhTB2eChZ63j39xg2Ia-Tr7uTtpPW5kgqB0AO33qGpW=s287-w287-h192-n-k-no-v1",
-"link": "https://mena.premierinn.com/en/hotel-directory/dubai/dubai-ibn-battuta-mall-hotel/?utm_source=google&utm_medium=organic&utm_campaign=Google_Business_Profile_website_URL",
-"location_rating": 3.5,
-"name": "Premier Inn Dubai Ibn Battuta Hotel",
-"per_night": 53,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Free parking",
-"Fitness center"
-],
-"pick": "Budget pick",
-"rating": 4.6,
-"reviews": 11527,
-"stars": 3,
-"total": 746,
-"type": "hotel"
-},
-{
-"deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdah4O25Idf2fNEJGpwokvJd53BVyJYv6L9TB4qVANGXeml7u8jT6QYJps7axbxurnHJPcWoW8KyUIvzb7gvcU_p0aOS7spmoKAmLDxaWuq4fqg7FNK7i45AbpYWTP2R-qE-WbkeJ1-Cv_O=s287-w287-h192-n-k-no-v1",
-"link": "https://majestichotels.com/city-retreat-hotel//",
-"location_rating": 3.9,
-"name": "Majestic City Retreat Hotel",
-"per_night": 68,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Free parking",
-"Airport shuttle"
-],
-"pick": "Mid-range pick",
-"rating": 4.1,
-"reviews": 5420,
-"stars": 4,
-"total": 945,
-"type": "hotel"
-},
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLchRhW-9DZd9yVwUusS0T02ViGToXTzCw5ox-jKwbXeB8La6EKgj6cZxFdPWy4hhMYeucXVPoWzomf0SGFMr6lSDurMQLcj9eXDIWkaz45wegccHK6DiIBukivpBlGsxz7DhIyP=s287-w287-h192-n-k-no-v1",
-"link": "https://www.ihg.com/holidayinn/hotels/gb/en/dubai/dxbfc/hoteldetail?cm_mmc=GoogleMaps-_-HI-_-AE-_-DXBFC",
-"location_rating": 3.5,
-"name": "Holiday Inn & Suites Dubai Festival City by IHG",
-"per_night": 67,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Free parking",
-"Kitchen"
-],
-"pick": "Best rated value",
-"rating": 4.9,
-"reviews": 19090,
-"stars": 4,
-"total": 937,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Dubai%2C+United+Arab+Emirates&checkin=2027-02-07&checkout=2027-02-21&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796371114
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Columbus%2C+United+States&checkin=2026-12-28&checkout=2027-01-01&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797054873
 },
 "Guangzhou|China|2027-04-25|2027-05-09": {
 "adults": 2,
@@ -338,72 +317,6 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Istanbul%2C+Turkiye&checkin=2027-03-14&checkout=2027-03-23&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796871934
-},
-"Jacksonville|United States|2027-01-21|2027-01-25": {
-"adults": 2,
-"city_code": "JAX",
-"picks": [
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfL-StYugvB3ykja07aRnDr71df6COQw_vi3lQeKVG_6msgPrB7ZZIQp0naSKoNe9Bvy_xiTMS5lmNJrIdCKI3XPYLIf904GF_WQpUSBte-2C5hsmIQYSxUYl-gnHNaUc7oFpSHsSYxdipV=s287-w287-h192-n-k-no-v1",
-"link": "https://www.hotel-bb.com/en/hotel/jacksonville-airport?utm_source=googlemaps&utm_medium=fichehotel&utm_campaign=yext",
-"location_rating": 3.7,
-"name": "B&B HOTEL Jacksonville Airport",
-"per_night": 74,
-"perks": [
-"Free Wi-Fi",
-"Free parking"
-],
-"pick": "Budget pick",
-"rating": 4.2,
-"reviews": 509,
-"stars": 3,
-"total": 298,
-"type": "hotel"
-},
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeOSjE6tODG72Hx-UVyTFFki2CIL3nV6NJlNn7_BWpQzz5R_g5Tl7B_f6mLyq5HFzL81S-LKwH6xjWSKdHIhVGe0JLXNCqONjIWXRLW-FRuJXzVVSs2VDv-LdmeTNu_BfnIkDk=s287-w287-h192-n-k-no-v1",
-"link": "https://www.hilton.com/en/hotels/jaxdpgi-hilton-garden-inn-jacksonville-jtb-deerwood-park/?SEO_id=GMB-AMER-GI-JAXDPGI",
-"location_rating": 4.3,
-"name": "Hilton Garden Inn Jacksonville JTB/Deerwood Park",
-"per_night": 113,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Free parking",
-"Fitness center"
-],
-"pick": "Mid-range pick",
-"rating": 4.3,
-"reviews": 1049,
-"stars": 3,
-"total": 454,
-"type": "hotel"
-},
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfPD6l68u-xtsqQuRoZuNEsQyJt1L1CZftM9tlXD1_YzAF_l1VGQVNbaKg1ufLhRUl-DE7aFRoBtKxfDIhJA9EWOCUnzF94XB2PS348p8Zr6jVpsRJ0O-zOFyN5ffMoOvlsh3p1d1lcL_k8=s287-w287-h192-n-k-no-v1",
-"link": "https://www.hyatt.com/hyatt-studios/en-US/jaxst-hyatt-studios-jacksonville-st-johns-town-center?src=corp_lclb_google_seo_jaxst&utm_source=google&utm_medium=organic&utm_campaign=lmr",
-"location_rating": 3.3,
-"name": "Hyatt Studios Jacksonville / St. Johns Town Center",
-"per_night": 138,
-"perks": [
-"Free breakfast",
-"Free Wi-Fi",
-"Free parking",
-"Fitness center"
-],
-"pick": "Best rated value",
-"rating": 4.6,
-"reviews": 76,
-"stars": 4,
-"total": 552,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Jacksonville%2C+United+States&checkin=2027-01-21&checkout=2027-01-25&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796371108
 },
 "Las Vegas|United States|2026-12-16|2026-12-20": {
 "adults": 2,
@@ -881,67 +794,72 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+San+Francisco%2C+United+States&checkin=2027-01-28&checkout=2027-02-02&adults=2&hl=en&gl=us&curr=USD",
 "t": 1796871925
 },
-"San Juan|Puerto Rico|2027-01-15|2027-01-20": {
+"San Jose|United States|2027-01-29|2027-02-02": {
 "adults": 2,
-"city_code": "SJU",
+"city_code": "SJC",
 "picks": [
 {
 "deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfkRBOVOR7LN4rN4vG_5LxmaFJAcdymE9v4_ErSW1QIgfq9aYZEsZNMPmgImMqkED-fyA-GhEbE0x6g4mgffbrgoob2PBu64nw1xBS6dwjW1g7jBF4BadRAgxhmn0gZzp2rJ_xbym2rOrn3=s287-w287-h192-n-k-no-v1",
-"link": "https://www.hostelworld.com/pwa/hosteldetails.php/Fortaleza-Guest-House/San-Juan/39468",
-"location_rating": 4.7,
-"name": "Fortaleza Guest House",
-"per_night": 95,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLd6tKsRE7ZCfYoDIMD0s4WX7pwnzbvgZ8FN5V-fUsKErW2kGADZ4kvoKxV0SyoYX9vFaBB6dkYQVJgXNPInnxlnNBJIwVDMRjn86CMLGz6GaXUBwq64Y09OdBgm5fC1uHVw_hJI=s287-w287-h192-n-k-no-v1",
+"link": "https://www.sonesta.com/sonesta-select/ca/san-jose/sonesta-select-san-jose-airport?utm_source=google&utm_medium=organic&utm_campaign=gmb",
+"location_rating": 3.9,
+"name": "Sonesta Select San Jose Airport",
+"per_night": 125,
 "perks": [
-"Free Wi-Fi"
+"Pool",
+"Free Wi-Fi",
+"Airport shuttle",
+"Fitness center"
 ],
 "pick": "Budget pick",
-"rating": 4.2,
-"reviews": 109,
+"rating": 4,
+"reviews": 930,
 "stars": 3,
-"total": 476,
-"type": "hotel"
-},
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeXgE4nOz9_GCTqvbpt1Yfll8XbXJPCKpnwZk_kduYlKA_1Voe6l0ywt8f6GkNFSWavqVB71wLCHgAN5N7QZy4r9GD5oKEIhvlQ3SjwMxIkNGYnSSwf3pprrw4OkT4kj43XUHA=s287-w287-h192-n-k-no-v1",
-"link": "http://www.hoteltryst.com/",
-"location_rating": 4.7,
-"name": "The Tryst Beachfront Hotel",
-"per_night": 347,
-"perks": [
-"Beach access",
-"Free Wi-Fi",
-"Kitchen"
-],
-"pick": "Mid-range pick",
-"rating": 4.1,
-"reviews": 741,
-"stars": 3,
-"total": 1735,
+"total": 500,
 "type": "hotel"
 },
 {
 "deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLf1ID7iLkVgEcG4ZSflQlEb9S2_EkoLf6OZ8fXgEScc1qRDlfJZFRHkv0gYrByHoW6lx7mjaK1IStOE0TPkOVqiqnykdNsOyqDGkhSpO2ybPSqbcf1DL_ADH1Vil-xghgxS6dcS=s287-w287-h192-n-k-no-v1",
-"link": "https://www.marriott.com/en-us/hotels/sjusi-sheraton-puerto-rico-resort-and-casino/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
-"location_rating": 3.5,
-"name": "Sheraton Puerto Rico Resort & Casino",
-"per_night": 451,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcVAGyf98uY3V9etXKkwSPBX44pR6qB2VqxvdtDRI_sIFa6RjYfQi_A4AcJ3RiOdeBFi9aH8l5jdOJiEaMRFXipQ68GuBi3CSR7S1_LuthKkAdeqonoH3-GLAkQeaStpMy3h4YW7vVZASOx=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/sjcjr-residence-inn-san-jose-airport/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 4.2,
+"name": "Residence Inn by Marriott San Jose Airport",
+"per_night": 178,
 "perks": [
+"Free breakfast",
 "Pool",
 "Free Wi-Fi",
-"Fitness center"
+"Airport shuttle"
+],
+"pick": "Mid-range pick",
+"rating": 4.4,
+"reviews": 878,
+"stars": 4,
+"total": 712,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdSw8vcRlrD-zsQBZvr6xRBfMXi2qHsgvWDboXO7OqaOmMv1Gz0z9pCjyiSCIFmFlttUSnnnH_3519dQB2OhtNlLKT1XHvpi_SBVBj6LOWq1b4i49jn_XXpWF4wWDxFD8gyCIwW-8mPs6qh=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/sjcem-element-san-jose-milpitas/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 3.6,
+"name": "Element by Marriott San Jose Milpitas",
+"per_night": 206,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Kitchen"
 ],
 "pick": "Best rated value",
 "rating": 4.5,
-"reviews": 7576,
-"stars": 4,
-"total": 2255,
+"reviews": 420,
+"stars": 3,
+"total": 824,
 "type": "hotel"
 }
 ],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+San+Juan%2C+Puerto+Rico&checkin=2027-01-15&checkout=2027-01-20&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796371111
+"search_url": "https://www.google.com/travel/search?q=hotels+in+San+Jose%2C+United+States&checkin=2027-01-29&checkout=2027-02-02&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797054869
 }
 }
