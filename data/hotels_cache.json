@@ -1,49 +1,66 @@
 {
-"Boston|United States|2027-01-03|2027-01-11": {
+"Boston|United States|2027-07-01|2027-07-04": {
 "adults": 2,
 "city_code": "BOS",
 "picks": [
 {
 "deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeJ2DFrL0hMQR4qoaCFHHElBQ0sXQj2vnJqtUxw-Pf4nlgIF7Wz2iunx1qs0Pe4EJLtLGC_jIF3Beq37Cjv2yv_7Tp4ubiC4inzV2mfY0yMccLO1YdXryPYuMUqnhSqijCcjQ40Lg=s287-w287-h192-n-k-no-v1",
-"link": "https://www.ihg.com/holidayinn/hotels/us/en/somerville/bossv/hoteldetail?cm_mmc=GoogleMaps-_-HI-_-US-_-BOSSV",
-"location_rating": 3.5,
-"name": "Holiday Inn Boston - Cambridge Area by IHG",
-"per_night": 97,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhTjoX6gDKjB3sUitd9Xizgx5WuKGNdYbslIeOGjCiORNKih2MXVB_PrQiT1PQuzuFFj0Dg7WELZpf_J3rvitdKdp-logIPltuM1L8aeYpahAa261bN6HytH4mkLarrEnx6ywDP=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hiusa.org/find-hostels/massachusetts/boston-19-stuart-street/?utm_source=listings&utm_medium=local&utm_campaign=Yext23&utm_term=hostel&utm_content=HI_Boston&y_source=1_MTAyMTYxNDg1Ny03MTUtbG9jYXRpb24ud2Vic2l0ZQ%3D%3D",
+"location_rating": 4.9,
+"name": "HI Boston Hostel",
+"per_night": 187,
 "perks": [
-"Pool",
-"Free Wi-Fi",
-"Fitness center"
+"Kitchen"
 ],
 "pick": "Budget pick",
-"rating": 4,
-"reviews": 1898,
+"rating": 4.4,
+"reviews": 2973,
 "stars": 3,
-"total": 775,
+"total": 560,
 "type": "hotel"
 },
 {
 "deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfOCRYayQGa_IbQMetCh-C7_LZk__a4HkyKC8dlJV2onsLPygdI7WsmGoZ06xB5o5JirVMGCVnBIahA-IoW_YTQ3zWJpkR4cJxiPCX8zsOW4Vbln7WnG16VLrM_6L6J6MlU1wL75ipPMmsF=s287-w287-h192-n-k-no-v1",
-"link": "https://www.theverbhotel.com/?utm_source=local-directories&utm_medium=organic&utm_campaign=travelclick-localconnect",
-"location_rating": 4.7,
-"name": "The Verb Hotel",
-"per_night": 136,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgc05q3V8d9XVdSjnD6o43QXv-1KkZmpnBru2PTPZr-1FUWpPFYrZJ0fb5O8GL2ri2CaNsoB4-5O_orMEmzW5ObRRwcxR6b5DM26KPn7lk1wunhmvsyd5_LcEw6SYnOgaHvUm91iPnX9C1h=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/bosdm-courtyard-boston-downtown/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 4.8,
+"name": "Courtyard by Marriott Boston Downtown",
+"per_night": 262,
+"perks": [
+"Free Wi-Fi",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4,
+"reviews": 1850,
+"stars": 4,
+"total": 787,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Whz8tgf8CKrhfsKe1T2uZDXVM7OfdwfMLnZ2X7-BFR0rtnbd6I9pLKN5heJyWfQ_sfVVU4QmXBX9GEvf-UkYMWDQ9pjXERJqOS7f_oz3g9B2nss8siloBoog3Sbke8B3UJouDBwuM9WdhU=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/boswx-residence-inn-boston-watertown/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 3.5,
+"name": "Residence Inn by Marriott Boston Watertown",
+"per_night": 216,
 "perks": [
 "Free breakfast",
 "Pool",
-"Free Wi-Fi"
+"Free Wi-Fi",
+"Kitchen"
 ],
-"pick": "Mid-range pick",
+"pick": "Best rated value",
 "rating": 4.6,
-"reviews": 2128,
-"stars": 4,
-"total": 1088,
+"reviews": 859,
+"stars": 3,
+"total": 647,
 "type": "hotel"
 }
 ],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Boston%2C+United+States&checkin=2027-01-03&checkout=2027-01-11&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796695358
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Boston%2C+United+States&checkin=2027-07-01&checkout=2027-07-04&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797400724
 },
 "Cancun|Mexico|2027-01-28|2027-01-30": {
 "adults": 2,
@@ -208,6 +225,142 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Columbus%2C+United+States&checkin=2026-12-28&checkout=2027-01-01&adults=2&hl=en&gl=us&curr=USD",
 "t": 1797054873
 },
+"Fort Myers|United States|2027-06-01|2027-06-04": {
+"adults": 2,
+"city_code": "FMY",
+"picks": [
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgpewXGx7SkLATvV1qZo65INNl4Hgh2DQzeSLn6PnsoLvF7Fhmouny_ZUzlNWN3eWVSI9cwFeookmTcGTJz9wwGVPNnWfxZ_XSsVMph9creQioCyxwFigRAjn-M-g_QCPzHL6AnZLJMuI7e=s287-w287-h192-n-k-no-v1",
+"link": "https://www.choicehotels.com/florida/fort-myers/choice-hotels/fll60?mc=llgoxxpx",
+"location_rating": 3.6,
+"name": "Staywell Inn & Suites Fort Myers",
+"per_night": 60,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Budget pick",
+"rating": 4.5,
+"reviews": 48,
+"stars": 3,
+"total": 181,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiutrGk5JcLt8NwEnmXg9vaMias7eFHjmIRKfcdmqXX8szgRrdWR3Whm6NJ2xrn1Au8x91HRjlZWV5q5rzdaG1nBqoBJBGQW_wkShX16tT-cuU6maOxhGT5m_2FOLxFPb-BvnKw=s287-w287-h192-n-k-no-v1",
+"link": "https://www.ihg.com/holidayinnexpress/hotels/us/en/cape-coral/fmycf/hoteldetail?cm_mmc=GoogleMaps-_-EX-_-US-_-FMYCF",
+"location_rating": 4.5,
+"name": "Holiday Inn Express Cape Coral-Fort Myers Area by IHG",
+"per_night": 99,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Mid-range pick",
+"rating": 4.2,
+"reviews": 1089,
+"stars": 3,
+"total": 297,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjyjDPGmGPtSDJf9mykWmm-qjh4qtLxFlBAKTSrtuxhBhkVo9bSI8iJ22uiZWE7pHe3N--jbOlGqZiwVjX5F84GFExu9wpmJIbji8WMeo--LoqO_Aan0OvBG6s4gdgpivcwJdC1zKQuzlfO=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hilton.com/en/hotels/fmydppe-spark-fort-myers/?SEO_id=GMB-AMER-PE-FMYDPPE",
+"location_rating": 4.2,
+"name": "Spark by Hilton Fort Myers",
+"per_night": 80,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Best rated value",
+"rating": 4.7,
+"reviews": 148,
+"stars": 3,
+"total": 241,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Myers%2C+United+States&checkin=2027-06-01&checkout=2027-06-04&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797400725
+},
+"Houston|United States|2027-01-30|2027-02-07": {
+"adults": 2,
+"city_code": "HOU",
+"picks": [
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WimGWH4AR4bv5e5uqduDHCOVtvPHbQVdE7v53eO30h6LsCrOSsqFEOjwm6EBtp4gHC5mPg3ZfpzDFYVbDIHNlXht3nAsyUEPG3K97qFoTInYPIR_ycpUOVPYITFVcj6hlU7lBqu=s287-w287-h192-n-k-no-v1",
+"link": "https://www.studio6.com/en/home/motels.tx.houston.5258.html?lid=Local_Milestone&travelAgentNumber=TA001305&corporatePlusNumber=CP792N5W&utm_source=google%20my%20business&utm_medium=organic%20listing&utm_campaign=visit%20website&utm_content=global",
+"location_rating": 3.9,
+"name": "Studio 6 Webster, TX Houston - NASA Lake",
+"per_night": 55,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Free parking",
+"Kitchen"
+],
+"pick": "Budget pick",
+"rating": 4.1,
+"reviews": 55,
+"stars": 3,
+"total": 440,
+"type": "hotel"
+},
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg87Pa1ztkvcMpP7LYgazc096NsyC3POqHaSlPTrijY5sZV0v5zBqMXYto6jThyWdnliR7h6VKszqw6HABr9ODvphha2oNO_tT1CwkvohIchi-r3Y8nqkGA3oK1t0Rzy0_dHRO6=s287-w287-h192-n-k-no-v1",
+"link": "https://www.marriott.com/en-us/hotels/iahfp-four-points-houston-intercontinental-airport/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+"location_rating": 3.4,
+"name": "Four Points by Sheraton Houston Intercontinental Airport",
+"per_night": 95,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Free parking",
+"Airport shuttle"
+],
+"pick": "Mid-range pick",
+"rating": 4,
+"reviews": 765,
+"stars": 3,
+"total": 756,
+"type": "hotel"
+},
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgUBK9wirlMzx6opK-mPzxXPJ1OKwH8yZFhNXGWIduvdLzpoLdeyUDI35wqKaomP7lV92uUFtIcjZhMW9Q8_B_op31ArGTm6bMqCMUn1vtHTDWNL32blvQMCCzUxDU-xKF97x8r=s287-w287-h192-n-k-no-v1",
+"link": "https://www.ihg.com/holidayinnexpress/hotels/us/en/stafford/housa/hoteldetail?cm_mmc=GoogleMaps-_-EX-_-US-_-HOUSA",
+"location_rating": 4.1,
+"name": "Holiday Inn Express & Suites Stafford NW - Sugar Land by IHG",
+"per_night": 88,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Best rated value",
+"rating": 4.5,
+"reviews": 445,
+"stars": 3,
+"total": 702,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Houston%2C+United+States&checkin=2027-01-30&checkout=2027-02-07&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797400729
+},
 "Istanbul|Turkiye|2027-03-14|2027-03-23": {
 "adults": 2,
 "city_code": "IST",
@@ -320,69 +473,69 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Las+Vegas%2C+United+States&checkin=2027-02-07&checkout=2027-02-12&adults=2&hl=en&gl=us&curr=USD",
 "t": 1797220153
 },
-"Los Angeles|United States|2027-01-14|2027-01-25": {
+"Los Angeles|United States|2027-03-01|2027-03-04": {
 "adults": 2,
 "city_code": "LAX",
 "picks": [
 {
-"deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeQ30j8fYkqjQv6A2NfZg2NcUg_FpjAUS8F3_SZsXIkIt2xUhH5oLx48GVYQ-ORxJGaN5HqXTN34W0ln2OU3NgeGDX-HdlBb-u4-wvtzfp-ze6_yWh-RLFXj0qVGbpOsWb2AXm6=s287-w287-h192-n-k-no-v1",
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhX-Rf19BHfcxi_o919SyG7Bz2kSuECYpGChRLgJNMKctPLf-PNVHyZlNPTXWoaGMn5dtm_HOGPusPOMxKi1Q54EIABIPcCfRjNuA-HEwX_x_T2dOQepK5S2fJJm6_RNJIwI2Cb=s287-w287-h192-n-k-no-v1",
 "link": "http://www.samesun.com/hollywood",
 "location_rating": 4.9,
 "name": "Samesun Hollywood",
-"per_night": 72,
+"per_night": 77,
 "perks": [
 "Free Wi-Fi"
 ],
 "pick": "Budget pick",
 "rating": 4.1,
-"reviews": 1464,
+"reviews": 1462,
 "stars": 3,
-"total": 794,
+"total": 231,
 "type": "hotel"
 },
 {
 "deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeEs3xmszP7gcvPQz_BILLaEDtsNcQFyhLedy1cSHTJv8Q8CVOuaGZfsbmn68EwxuxVJp8ik7p5avk93MSJtXq__nXC9bEDvemyrCQrDJV89puuICq7ZIuOhNRFWW3IQC8qXvUwWWBk6RdD=s287-w287-h192-n-k-no-v1",
-"link": "https://www.ihg.com/holidayinn/hotels/us/en/torrance/trrca/hoteldetail?cm_mmc=GoogleMaps-_-HI-_-US-_-TRRCA",
-"location_rating": 3.0,
-"name": "Holiday Inn Los Angeles Gateway - Torrance by IHG",
-"per_night": 164,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhBRJ9joI1xps05A2jkhS1Lc8Qp8BpVEuN44T4ROXiZGlJqHLEmhi0BDhVJx9rVCNhkB5tfcTvBTbQ6Ews254CtmwBIPy-Ui3eQSelD2Es_ZH8m4oaMs2euQWNPY1Ml-0zXuGn2=s287-w287-h192-n-k-no-v1",
+"link": "https://www.millenniumhotels.com/en/los-angeles/millennium-biltmore-hotel-los-angeles/?utm_source=local_directories&utm_medium=organic&utm_campaign=travelclick_localconnect",
+"location_rating": 4.9,
+"name": "Millennium Biltmore Hotel Los Angeles",
+"per_night": 194,
 "perks": [
 "Pool",
 "Free Wi-Fi",
-"Fitness center"
+"Airport shuttle",
+"Kitchen"
 ],
 "pick": "Mid-range pick",
-"rating": 4,
-"reviews": 1505,
-"stars": 3,
-"total": 1799,
+"rating": 4.1,
+"reviews": 8085,
+"stars": 4,
+"total": 581,
 "type": "hotel"
 },
 {
 "deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLf8naCeVyRMFMSw6yothfkjERkZ0ZBrI09AyNrh93bZHAWrIBfp4h-cwGy3kWDWH0fg-QwD20qIUlLyr4UPh-GyR_3-KK2YNz9CL5nQrsXGeb5KyWsyDfwgbKwVjHZRNCwCYqdN=s287-w287-h192-n-k-no-v1",
-"link": "https://oneluxstay.com/losangeles/hwh",
-"location_rating": 4.8,
-"name": "One Lux Stay HWH Downtown Los Angeles",
-"per_night": 178,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgfUYAmwPdHVDbs-nysfuuC1vx1Ba-EACiH9fLvXo0ZH8nHSzUCxoEKeVhBpOtOUazkbED8VfL5YyfoSzo9E_UUZVVrBOf8HAOcc8HzdTYBjiuhmvpaV-W9TX16O2tk8tw2Hpm-ZWm1hQZ9=s287-w287-h192-n-k-no-v1",
+"link": "https://thetangerine.com/",
+"location_rating": 4.6,
+"name": "The Tangerine - a Burbank Hotel",
+"per_night": 135,
 "perks": [
 "Pool",
 "Free Wi-Fi",
-"Kitchen",
-"Fitness center"
+"Free parking"
 ],
 "pick": "Best rated value",
 "rating": 4.6,
-"reviews": 48,
-"stars": 4,
-"total": 1960,
+"reviews": 661,
+"stars": 3,
+"total": 404,
 "type": "hotel"
 }
 ],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Los+Angeles%2C+United+States&checkin=2027-01-14&checkout=2027-01-25&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796695361
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Los+Angeles%2C+United+States&checkin=2027-03-01&checkout=2027-03-04&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797400727
 },
 "Miami|United States|2027-01-16|2027-01-19": {
 "adults": 2,
@@ -495,69 +648,6 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Nashville%2C+United+States&checkin=2027-02-18&checkout=2027-02-21&adults=2&hl=en&gl=us&curr=USD",
 "t": 1797220146
 },
-"New Orleans|United States|2027-02-06|2027-02-10": {
-"adults": 2,
-"city_code": "MSY",
-"picks": [
-{
-"deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLek_X4OYfvHznqUTxwShX0K0Bdfuh6DWhuE940tUrFnpVP62oGuBiAfUklzV_M0RSquNQIyc89qr__Q-aZNbCMBvfSClMmgyBDzUi8bEBwAb2gW141Djins2V5AP1aP3L_2Bj-U=s287-w287-h192-n-k-no-v1",
-"link": "https://www.hyatt.com/hyatt-place/en-US/msyzc-hyatt-place-new-orleans-convention-center?src=corp_lclb_google_seo_msyzc&utm_source=google&utm_medium=organic&utm_campaign=lmr",
-"location_rating": 4.3,
-"name": "Hyatt Place New Orleans/Convention Center",
-"per_night": 308,
-"perks": [
-"Free breakfast",
-"Free Wi-Fi",
-"Fitness center"
-],
-"pick": "Budget pick",
-"rating": 4,
-"reviews": 1296,
-"stars": 3,
-"total": 1232,
-"type": "hotel"
-},
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfHo7ojmYlWlZaAFOyMM6ZT8uqNZ6HIKAcT7EIOCfrSslR6NfOcBk7a7cekYGPyPmYJDawTiIEA6Hr5xHScP2bpCEGITfvd9MyaxL2pFwwfAfcvC1tSTJhN2kKZ8_f1-YnrxABsxZB7QNqS=s287-w287-h192-n-k-no-v1",
-"link": "https://www.bourbonorleans.com/?utm_source=google-gbp&utm_medium=organic&utm_campaign=gbp",
-"location_rating": 4.9,
-"name": "Bourbon Orleans Hotel",
-"per_night": 543,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Fitness center"
-],
-"pick": "Mid-range pick",
-"rating": 4.4,
-"reviews": 2977,
-"stars": 4,
-"total": 2171,
-"type": "hotel"
-},
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLeHKUTQHP9MhiRAc-QYbHO17GQ8w1f0Mg__QmLnrhWWW0KDLyrjQU1okiFnAwrEntqMi58hmzfXwdZoliEsEWZVOIHliR9haZxc7pe8ttgw7wMg0yW3nT7mt7Kw9rFlGuYL3RjpmwHX0a0r=s287-w287-h192-n-k-no-v1",
-"link": "https://www.themonarchnola.com/?utm_source=google&utm_medium=organic&utm_campaign=business_listing",
-"location_rating": 4.8,
-"name": "The Monarch New Orleans",
-"per_night": 628,
-"perks": [
-"Free Wi-Fi"
-],
-"pick": "Best rated value",
-"rating": 4.9,
-"reviews": 85,
-"stars": 4,
-"total": 2512,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+New+Orleans%2C+United+States&checkin=2027-02-06&checkout=2027-02-10&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796695354
-},
 "Orlando|United States|2027-01-30|2027-02-06": {
 "adults": 2,
 "city_code": "ORL",
@@ -623,53 +713,6 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Orlando%2C+United+States&checkin=2027-01-30&checkout=2027-02-06&adults=2&hl=en&gl=us&curr=USD",
 "t": 1797220144
-},
-"Phoenix|United States|2027-02-17|2027-03-10": {
-"adults": 2,
-"city_code": "PHX",
-"picks": [
-{
-"deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdqr4hSYNHCuB-metgFzY-7jlJYqkLusFmiWbBw94F7UsuUp6DxGSFoeUV0G7CUfdcDETIxWlL7vswxMiphzT4p-1oww5UmcLNomUcQyZVzPTuUx1k7GwG2h5zbhZ4z6u2LK3Gen_ni74qF=s287-w287-h192-n-k-no-v1",
-"link": "https://www.studio6.com/property/motel-phoenix-arizona-us-304086?lid=Local_Milestone&travelAgentNumber=TA001305&corporatePlusNumber=CP792N5W&utm_source=google%20my%20business&utm_medium=organic%20listing&utm_campaign=visit%20website&utm_content=global",
-"location_rating": 3.8,
-"name": "Studio 6 Phoenix, AZ - Sky Harbor",
-"per_night": 101,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Free parking"
-],
-"pick": "Budget pick",
-"rating": 4.3,
-"reviews": 223,
-"stars": 4,
-"total": 2121,
-"type": "hotel"
-},
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLewxmsnCCrZTfI396SJb9WxbPI5E5X79_QJMSlugGqslO7JS-2wUatcShC2SN80kW63T9wfvl2XMwc6zk5kNJWx6ubO17Kca2Ynd9zS5Ko3cmXwG26FuIghj3_Qqw0Gc7eXNIqg=s287-w287-h192-n-k-no-v1",
-"link": "https://www.extraholidays.com/scottsdale-arizona/orange-tree-resort?utm_medium=listing&utm_source=google-local&utm_campaign=na_gmb_na_locallisting_na_allusers&utm_content=svcorangetree",
-"location_rating": 3.3,
-"name": "Orange Tree Resort",
-"per_night": 280,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Free parking",
-"Kitchen"
-],
-"pick": "Mid-range pick",
-"rating": 4.4,
-"reviews": 2041,
-"stars": 3,
-"total": 5884,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Phoenix%2C+United+States&checkin=2027-02-17&checkout=2027-03-10&adults=2&hl=en&gl=us&curr=USD",
-"t": 1796695356
 },
 "Puerto Vallarta|Mexico|2027-02-03|2027-02-07": {
 "adults": 2,
