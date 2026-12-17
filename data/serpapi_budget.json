@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "used": 111,
+ "used": 125,
  "days": {
   "2026-12-02": 10,
   "2026-12-04": 10,
@@ -9,7 +9,8 @@
   "2026-12-10": 10,
   "2026-12-12": 10,
   "2026-12-14": 10,
-  "2026-12-16": 10
+  "2026-12-16": 10,
+  "2026-12-17": 10
  },
  "verified": {
   "MSP-MIA-RT-2027-01-16-2027-01-19": {
@@ -44,120 +45,8 @@
     "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAzLTE0agcIARIDTVNQcgcIARIDSVNUGh4SCjIwMjctMDMtMjNqBwgBEgNJU1RyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
    }
   },
-  "MSP-PHX-OW-2027-02-24-": {
-   "t": 1796871848,
-   "result": {
-    "price": null,
-    "typical_range": null,
-    "price_level": null
-   }
-  },
   "MSP-PHX-RT-2026-12-21-2026-12-26": {
-   "t": 1796871859,
-   "result": {
-    "price": null,
-    "typical_range": null,
-    "price_level": null
-   }
-  },
-  "MSP-SFO-RT-2027-01-28-2027-02-02": {
-   "t": 1796871862,
-   "result": {
-    "price": 245,
-    "airline": "Sun Country Airlines",
-    "stops": 0,
-    "duration_min": 253,
-    "depart_time": "15:10",
-    "typical_range": [
-     195,
-     365
-    ],
-    "price_level": "typical",
-    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTI4agcIARIDTVNQcgcIARIDU0ZPGh4SCjIwMjctMDItMDJqBwgBEgNTRk9yBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
-   }
-  },
-  "MSP-LGA-OW-2027-01-26-": {
-   "t": 1796871868,
-   "result": {
-    "price": 116,
-    "airline": "Frontier",
-    "stops": 1,
-    "duration_min": 1526,
-    "depart_time": "18:33",
-    "typical_range": [
-     125,
-     220
-    ],
-    "price_level": "low",
-    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTI2agcIARIDTVNQcgcIARIDTEdBQAFIAXABmAEC&tfu=EgIIAg"
-   }
-  },
-  "MSP-BNA-RT-2027-02-07-2027-02-10": {
-   "t": 1796871876,
-   "result": {
-    "price": null,
-    "typical_range": null,
-    "price_level": null
-   }
-  },
-  "MSP-SJC-RT-2027-01-29-2027-02-02": {
-   "t": 1796871894,
-   "result": {
-    "price": 440,
-    "airline": "Alaska",
-    "stops": 2,
-    "duration_min": 1095,
-    "depart_time": "15:19",
-    "typical_range": [
-     340,
-     590
-    ],
-    "price_level": "typical",
-    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTI5agcIARIDTVNQcgcIARIDU0pDGh4SCjIwMjctMDItMDJqBwgBEgNTSkNyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
-   }
-  },
-  "MSP-YQR-OW-2027-01-11-": {
-   "t": 1796871895,
-   "result": {
-    "price": 120,
-    "airline": "WestJet",
-    "stops": 1,
-    "duration_min": 490,
-    "depart_time": "12:55",
-    "typical_range": [
-     55,
-     305
-    ],
-    "price_level": "typical",
-    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDTVNQcgcIARIDWVFSQAFIAXABmAEC&tfu=EgIIAg"
-   }
-  },
-  "MSP-CUN-RT-2027-07-17-2027-07-31": {
-   "t": 1796871906,
-   "result": {
-    "price": 583,
-    "airline": "Sun Country Airlines",
-    "stops": 0,
-    "duration_min": 245,
-    "depart_time": "08:00",
-    "typical_range": [
-     440,
-     530
-    ],
-    "price_level": "high",
-    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTA3LTE3agcIARIDTVNQcgcIARIDQ1VOGh4SCjIwMjctMDctMzFqBwgBEgNDVU5yBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
-   }
-  },
-  "MSP-CAN-RT-2027-03-05-2027-03-30": {
-   "t": 1796871916,
-   "result": {
-    "price": null,
-    "typical_range": null,
-    "price_level": null
-   }
-  },
-  "MSP-LGA-RT-2027-01-14-2027-01-18": {
-   "t": 1796871922,
+   "t": 1797530195,
    "result": {
     "price": null,
     "typical_range": null,
@@ -325,9 +214,9 @@
    }
   },
   "MSP-EWR-RT-2027-01-19-2027-02-09": {
-   "t": 1797220105,
+   "t": 1797530229,
    "result": {
-    "price": 258,
+    "price": 278,
     "airline": "Frontier",
     "stops": 1,
     "duration_min": 576,
@@ -357,9 +246,9 @@
    }
   },
   "MSP-PVR-RT-2027-02-03-2027-02-07": {
-   "t": 1797220123,
+   "t": 1797530221,
    "result": {
-    "price": 454,
+    "price": 438,
     "airline": "Sun Country Airlines",
     "stops": 0,
     "duration_min": 269,
@@ -368,12 +257,12 @@
      445,
      590
     ],
-    "price_level": "typical",
+    "price_level": "low",
     "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAyLTAzagcIARIDTVNQcgcIARIDUFZSGh4SCjIwMjctMDItMDdqBwgBEgNQVlJyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
    }
   },
   "MSP-BOG-RT-2027-04-21-2027-05-20": {
-   "t": 1797220125,
+   "t": 1797530230,
    "result": {
     "price": 728,
     "airline": "Air Canada",
@@ -595,6 +484,94 @@
     "price_level": "typical",
     "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAzLTAxagcIARIDTVNQcgcIARIDTEFYGh4SCjIwMjctMDMtMDRqBwgBEgNMQVhyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
    }
+  },
+  "MSP-MEM-RT-2027-01-27-2027-01-31": {
+   "t": 1797530182,
+   "result": {
+    "price": 399,
+    "airline": "Delta",
+    "stops": 0,
+    "duration_min": 144,
+    "depart_time": "08:45",
+    "typical_range": [
+     290,
+     455
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTI3agcIARIDTVNQcgcIARIDTUVNGh4SCjIwMjctMDEtMzFqBwgBEgNNRU1yBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-CMH-RT-2027-03-15-2027-03-18": {
+   "t": 1797530199,
+   "result": {
+    "price": 375,
+    "airline": "Frontier",
+    "stops": 1,
+    "duration_min": 1359,
+    "depart_time": "10:24",
+    "typical_range": [
+     255,
+     470
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAzLTE1agcIARIDTVNQcgcIARIDQ01IGh4SCjIwMjctMDMtMThqBwgBEgNDTUhyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-SLC-RT-2027-04-29-2027-05-02": {
+   "t": 1797530201,
+   "result": {
+    "price": 295,
+    "airline": "Sun Country Airlines",
+    "stops": 0,
+    "duration_min": 166,
+    "depart_time": "08:00",
+    "typical_range": [
+     190,
+     395
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTA0LTI5agcIARIDTVNQcgcIARIDU0xDGh4SCjIwMjctMDUtMDJqBwgBEgNTTENyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-MCO-RT-2027-02-09-2027-02-13": {
+   "t": 1797530209,
+   "result": {
+    "price": null,
+    "typical_range": null,
+    "price_level": null
+   }
+  },
+  "MSP-LAS-RT-2026-12-31-2027-01-03": {
+   "t": 1797530210,
+   "result": {
+    "price": 360,
+    "airline": "Sun Country Airlines",
+    "stops": 0,
+    "duration_min": 213,
+    "depart_time": "14:40",
+    "typical_range": [
+     230,
+     375
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTMxagcIARIDTVNQcgcIARIDTEFTGh4SCjIwMjctMDEtMDNqBwgBEgNMQVNyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
+  },
+  "MSP-YVR-RT-2027-01-19-2027-01-29": {
+   "t": 1797530214,
+   "result": {
+    "price": 527,
+    "airline": "WestJet",
+    "stops": 2,
+    "duration_min": 460,
+    "depart_time": "12:45",
+    "typical_range": [
+     360,
+     660
+    ],
+    "price_level": "typical",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTE5agcIARIDTVNQcgcIARIDWVZSGh4SCjIwMjctMDEtMjlqBwgBEgNZVlJyBwgBEgNNU1BAAUgBcAGYAQE&tfu=EgIIAg"
+   }
   }
  },
  "hotel_days": {
@@ -605,6 +582,7 @@
   "2026-12-10": 4,
   "2026-12-12": 3,
   "2026-12-14": 4,
-  "2026-12-16": 4
+  "2026-12-16": 4,
+  "2026-12-17": 4
  }
 }
