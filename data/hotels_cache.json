@@ -62,100 +62,72 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Boston%2C+United+States&checkin=2027-07-01&checkout=2027-07-04&adults=2&hl=en&gl=us&curr=USD",
 "t": 1797400724
 },
-"Cancun|Mexico|2027-01-28|2027-01-30": {
-"adults": 2,
-"city_code": "CUN",
-"picks": [
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhjsxrUpUKJ3LTWqQ5fuvzSaQMzEGLdd9GleIIw58Rd6ofM5CAa_CPmZx6STN7NDd46enmSGObbuGonHG9za1waaB6y8xFAS6sJXUhlnl1DlwDPIeSVrKtB000qD7DYFC0VHhWrdX8FaETW=s287-w287-h192-n-k-no-v1",
-"link": "https://mayanmonkey.com/mayan-monkey-cancun",
-"location_rating": 4.8,
-"name": "Mayan Monkey Canc\u00fan",
-"per_night": 64,
-"perks": [
-"Pool",
-"Beach access",
-"Free Wi-Fi",
-"Free parking"
-],
-"pick": "Budget pick",
-"rating": 4.6,
-"reviews": 9103,
-"stars": 4,
-"total": 128,
-"type": "hotel"
-},
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW13bC41qMvNrk_iVpbKbYXVFaVhJ1IW99mv_LoO945QdyQvZ7_rrBFk0IecmQZ0xUaaJ4siI1AtvwD5bgQWC5ZJVQ_TIXkPw2Y1Og627pLGLeoarWYhYhRgz8RP4TwBNywZkcuaKkwZsmgIupg58hmVekCpN-tUmmlfJT1Fw_o0wGWN3cbGN6l1SA=s287-w287-h192-n-k-no-v1",
-"link": "https://www.oceandreamcancun.com/",
-"location_rating": 4.9,
-"name": "Ocean Dream Cancun by GuruHotel",
-"per_night": 120,
-"perks": [
-"Pool",
-"Beach access",
-"Free Wi-Fi",
-"Free parking"
-],
-"pick": "Mid-range pick",
-"rating": 4,
-"reviews": 2794,
-"stars": 3,
-"total": 241,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Cancun%2C+Mexico&checkin=2027-01-28&checkout=2027-01-30&adults=2&hl=en&gl=us&curr=USD",
-"t": 1797054871
-},
-"Columbus|United States|2026-12-28|2027-01-01": {
+"Columbus|United States|2027-03-15|2027-03-18": {
 "adults": 2,
 "city_code": "CMH",
 "picks": [
 {
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfQwD7-LXp-zHFcOECXo1lwuewopX0IIjODEWniAcm9-kBebPRPiUkKxw4OfxC7GBWV_3axAz0D1Qo6AnAMdowXnmTx3MKEL9LnRk7ja5S2HGfusmLCSXJ6_3PmedQNUr0sKaA=s287-w287-h192-n-k-no-v1",
-"link": "https://www.ihg.com/holidayinnexpress/hotels/us/en/columbus/cmhol/hoteldetail?cm_mmc=GoogleMaps-_-EX-_-US-_-CMHOL",
-"location_rating": 4.1,
-"name": "Holiday Inn Express & Suites Columbus OSU-Medical Center by IHG",
-"per_night": 85,
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhDuPM1bs3kSFKNmZqSAfvSYhdlp_HqgCPNHKgiEFd9n52F1p0Nhff-w-H0y4Z6LzrUiDnYWZ9drasAtgW2BLhnuajZTAzFHB6ghrePmucZ_tIS60kExT3-VAiG_4mwmRCXEDY=s287-w287-h192-n-k-no-v1",
+"link": "https://www.woodspring.com/extended-stay-hotels/locations/ohio/columbus-ohio/woodspring-suites-columbus-urbancrest?mc=llgoxxpx",
+"location_rating": 3.0,
+"name": "WoodSpring Suites Columbus Urbancrest",
+"per_night": 95,
+"perks": [
+"Free Wi-Fi",
+"Free parking",
+"Kitchen"
+],
+"pick": "Budget pick",
+"rating": 4.2,
+"reviews": 534,
+"stars": 4,
+"total": 284,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WicTjPYmRUTg1fLnXhIclWoXeoR1lvW0Jf-QpD2wXJ1c5AhLaSs2Exo4TaGVyEr-Uxg_RIugtOWtA1L174WD02ux1dAxL6ccdlhAtcy_qDPe8beQ7mbn6dM3JOY2gjjr4Iv1ctUiw=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hyatt.com/hyatt-place/en-US/cmhzd-hyatt-place-columbus-dublin?src=corp_lclb_google_seo_cmhzd&utm_source=google&utm_medium=organic&utm_campaign=lmr",
+"location_rating": 3.9,
+"name": "Hyatt Place Columbus/Dublin",
+"per_night": 121,
 "perks": [
 "Free breakfast",
 "Pool",
 "Free Wi-Fi",
 "Free parking"
 ],
-"pick": "Budget pick",
-"rating": 4.3,
-"reviews": 2010,
-"stars": 3,
-"total": 340,
+"pick": "Mid-range pick",
+"rating": 4.2,
+"reviews": 1077,
+"stars": 4,
+"total": 364,
 "type": "hotel"
 },
 {
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLd6KZ79tGKsgVSEWlBVHYQW0N5JcPGKQ1q5jCIaSurBrbp5OZbukSbQVlfvXQiZ3pcb8bGfTdOnJVgFddI8xpsgXNciagoRncdVRKaFHaFI8EkbODo7UX42eJAaXX48u4hW2yfXKrnwMt6_=s287-w287-h192-n-k-no-v1",
-"link": "https://www.marriott.com/en-us/hotels/cmhcn-marriott-columbus-osu/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
-"location_rating": 4.1,
-"name": "Marriott Columbus OSU",
-"per_night": 121,
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjYVzY787Isxi6a8SCjhpAk0aVEojI5ojyVQj5-qt6Irs5IQomFDZY3gKSif5nfVDZ351ozmjoE3RvK2uluBQg6aK0ZxOEB6CtE047T57pnSdcyW1ElSwhE7dEXoDmxMH_LhS4=s287-w287-h192-n-k-no-v1",
+"link": "https://www.druryhotels.com/locations/columbus-oh/drury-inn-and-suites-columbus-polaris?utm_campaign=gmb&utm_medium=organic&utm_source=local2",
+"location_rating": 3.6,
+"name": "Drury Inn & Suites Columbus Polaris",
+"per_night": 133,
 "perks": [
+"Free breakfast",
 "Pool",
-"Free parking",
-"Fitness center"
+"Free Wi-Fi",
+"Free parking"
 ],
-"pick": "Mid-range pick",
-"rating": 4.5,
-"reviews": 1102,
-"stars": 4,
-"total": 484,
+"pick": "Best rated value",
+"rating": 4.6,
+"reviews": 999,
+"stars": 3,
+"total": 399,
 "type": "hotel"
 }
 ],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Columbus%2C+United+States&checkin=2026-12-28&checkout=2027-01-01&adults=2&hl=en&gl=us&curr=USD",
-"t": 1797054873
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Columbus%2C+United+States&checkin=2027-03-15&checkout=2027-03-18&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797700093
 },
 "Fort Myers|United States|2027-06-01|2027-06-04": {
 "adults": 2,
@@ -842,37 +814,34 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Salt+Lake+City%2C+United+States&checkin=2027-04-29&checkout=2027-05-02&adults=2&hl=en&gl=us&curr=USD",
 "t": 1797530232
 },
-"San Jose|United States|2027-01-29|2027-02-02": {
+"San Diego|United States|2027-02-19|2027-02-26": {
 "adults": 2,
-"city_code": "SJC",
+"city_code": "SAN",
 "picks": [
 {
 "deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLd6tKsRE7ZCfYoDIMD0s4WX7pwnzbvgZ8FN5V-fUsKErW2kGADZ4kvoKxV0SyoYX9vFaBB6dkYQVJgXNPInnxlnNBJIwVDMRjn86CMLGz6GaXUBwq64Y09OdBgm5fC1uHVw_hJI=s287-w287-h192-n-k-no-v1",
-"link": "https://www.sonesta.com/sonesta-select/ca/san-jose/sonesta-select-san-jose-airport?utm_source=google&utm_medium=organic&utm_campaign=gmb",
-"location_rating": 3.9,
-"name": "Sonesta Select San Jose Airport",
-"per_night": 125,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgkXKMnn4mF9TwTTRZXB2oeKoHaZVIWFbMoLj3BIec8X7ad5CZkyf2fMk6vDD2686WlBZNwGx2ldeSVRCuM13gjKkZ1XCe5U3ih9s1wG088MtNDb5ioHf6JGhHpDAetsNiCvMBU=s287-w287-h192-n-k-no-v1",
+"link": "https://samesun.com/ocean-beach/",
+"location_rating": 4.4,
+"name": "Samesun Ocean Beach - San Diego",
+"per_night": 67,
 "perks": [
-"Pool",
-"Free Wi-Fi",
-"Airport shuttle",
-"Fitness center"
+"Free Wi-Fi"
 ],
 "pick": "Budget pick",
-"rating": 4,
-"reviews": 930,
+"rating": 4.7,
+"reviews": 1095,
 "stars": 3,
-"total": 500,
+"total": 469,
 "type": "hotel"
 },
 {
-"deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLcVAGyf98uY3V9etXKkwSPBX44pR6qB2VqxvdtDRI_sIFa6RjYfQi_A4AcJ3RiOdeBFi9aH8l5jdOJiEaMRFXipQ68GuBi3CSR7S1_LuthKkAdeqonoH3-GLAkQeaStpMy3h4YW7vVZASOx=s287-w287-h192-n-k-no-v1",
-"link": "https://www.marriott.com/en-us/hotels/sjcjr-residence-inn-san-jose-airport/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
-"location_rating": 4.2,
-"name": "Residence Inn by Marriott San Jose Airport",
-"per_night": 178,
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgHc0qQUiRoCGGLg6yMULzxBgcgJZ9GwJMk8tvPInoNrO_L8tlehzD_3QHdsF6_-4y9gg7jCbGHxy5tIctY0wEwXguPDalHhZdThoANtQcmxdLbyrABdp_WKUFUred2rkJN_7Z-F7Wkoggn=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hilton.com/en/hotels/sanlshw-homewood-suites-san-diego-airport-liberty-station/?SEO_id=GMB-AMER-HG-SANLSHW",
+"location_rating": 4.0,
+"name": "Homewood Suites by Hilton San Diego Airport-Liberty Station",
+"per_night": 211,
 "perks": [
 "Free breakfast",
 "Pool",
@@ -880,34 +849,142 @@
 "Airport shuttle"
 ],
 "pick": "Mid-range pick",
-"rating": 4.4,
-"reviews": 878,
-"stars": 4,
-"total": 712,
+"rating": 4.5,
+"reviews": 1070,
+"stars": 3,
+"total": 1475,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+San+Diego%2C+United+States&checkin=2027-02-19&checkout=2027-02-26&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797700087
+},
+"Stockholm|Sweden|2026-12-23|2027-01-13": {
+"adults": 2,
+"city_code": "STO",
+"picks": [
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgygQceFgVgHCIMVSrTn-8yGntwepuhJuWambC02X4Bbk8v-Joddg8ZfkpzrOY5MjakQFj40_yrit512bOD6hIUiZWQ1oS1OVdtOBggvvnaBiEAXZki-VK2MXiSaqR-Yf6_uYs=s287-w287-h192-n-k-no-v1",
+"link": "https://www.andhotelstockholm.se/",
+"location_rating": 4.8,
+"name": "Best Western and hotel",
+"per_night": 102,
+"perks": [
+"Free breakfast",
+"Free Wi-Fi",
+"Fitness center"
+],
+"pick": "Budget pick",
+"rating": 4.1,
+"reviews": 2488,
+"stars": 3,
+"total": 2139,
 "type": "hotel"
 },
 {
 "deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AABkmLdSw8vcRlrD-zsQBZvr6xRBfMXi2qHsgvWDboXO7OqaOmMv1Gz0z9pCjyiSCIFmFlttUSnnnH_3519dQB2OhtNlLKT1XHvpi_SBVBj6LOWq1b4i49jn_XXpWF4wWDxFD8gyCIwW-8mPs6qh=s287-w287-h192-n-k-no-v1",
-"link": "https://www.marriott.com/en-us/hotels/sjcem-element-san-jose-milpitas/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
-"location_rating": 3.6,
-"name": "Element by Marriott San Jose Milpitas",
-"per_night": 206,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjt1pVh9fb3g-2J9YfFodxQ7VH7i6K7rLX8vFr1B-VxYJ6EDyZdcXKxRkBRmTBPHJX5TiTPdmevdJ_XmxApSW-bG0xSa0tucHP6V2uCaZPWPKlWYzHNR810tcmXp5Yh0BS-hfT9VQ=s287-w287-h192-n-k-no-v1",
+"link": "http://www.queenshotel.se/",
+"location_rating": 4.8,
+"name": "Queen's Hotel",
+"per_night": 140,
 "perks": [
 "Free breakfast",
-"Pool",
 "Free Wi-Fi",
-"Kitchen"
+"Airport shuttle"
+],
+"pick": "Mid-range pick",
+"rating": 4.1,
+"reviews": 1063,
+"stars": 3,
+"total": 2933,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjU58d_LMsluKnFBP-Q9tLH06icO5-XxVqTpzNfSTHrUt0vnZhwyEhKyy49Vkda1jsxMyJE0MmABnprw4IkM_IhrGx3Ihxc8xT6U-v0dugZtiEKeLPxsMU8NjKU5G61uxgymf6o6Q=s287-w287-h192-n-k-no-v1",
+"link": "http://www.timehotel.se/",
+"location_rating": 4.0,
+"name": "Best Western Time Hotel",
+"per_night": 105,
+"perks": [
+"Free Wi-Fi",
+"Free parking"
 ],
 "pick": "Best rated value",
-"rating": 4.5,
-"reviews": 420,
-"stars": 3,
-"total": 824,
+"rating": 4.4,
+"reviews": 1701,
+"stars": 4,
+"total": 2206,
 "type": "hotel"
 }
 ],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+San+Jose%2C+United+States&checkin=2027-01-29&checkout=2027-02-02&adults=2&hl=en&gl=us&curr=USD",
-"t": 1797054869
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Stockholm%2C+Sweden&checkin=2026-12-23&checkout=2027-01-13&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797700083
+},
+"Vancouver|Canada|2027-01-19|2027-01-29": {
+"adults": 2,
+"city_code": "YVR",
+"picks": [
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjthfhfXbNnPP668KRZ-1KBX6qAlw50f55hD5Npvba56A3iYh-ZxHPQi1lHD_L44DwyxxCBErmVTLKYK3RXEM0ZJF72NjoDBKyOSTq0WD1BRPVq_ZqeheddyZvTjtwxNAxmEWZCkg28U9mR=s287-w287-h192-n-k-no-v1",
+"link": "http://samesun.com/",
+"location_rating": 4.8,
+"name": "Samesun Vancouver",
+"per_night": 65,
+"perks": [
+"Free breakfast",
+"Free Wi-Fi",
+"Kitchen"
+],
+"pick": "Budget pick",
+"rating": 4.3,
+"reviews": 2755,
+"stars": 3,
+"total": 650,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh0J36n4O197hzNEaXc3xHHxKWpCKv42t-0dmHF2QQinNnG3oZ_RpnKoUlHXHgxaB1ihy7MGBFEDePa4vZc6liPDtJxAWDRirfsHQiYk-hmTaARTtcYSin8BiIZuR-KG48wAEIj=s287-w287-h192-n-k-no-v1",
+"link": "https://www.bestwestern.com/en_US/book/hotel-rooms.62025.html?iata=00171880&ssob=BLBWI0004G&cid=BLBWI0004G:google:gmb:62025",
+"location_rating": 4.6,
+"name": "Best Western Plus Sands",
+"per_night": 130,
+"perks": [
+"Free Wi-Fi",
+"Kitchen",
+"Fitness center"
+],
+"pick": "Mid-range pick",
+"rating": 4.1,
+"reviews": 2264,
+"stars": 3,
+"total": 1302,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg93WDLo6RRlVUaKg_59k-PcZWfP38rLcQN1uQ7s8Er9AwEr3qg05j-X_wMR0Jypx1iAvbhc-AAC0GAs_QD-i2IuXc1AvDSfKBGiq1exYY2GoDzA99FmFCMUU9AxQY4ggd-tju1dA=s287-w287-h192-n-k-no-v1",
+"link": "https://www.beautifulguesthouse.ca/houses/windsor/",
+"location_rating": 3.7,
+"name": "Windsor Guest House",
+"per_night": 103,
+"perks": [
+"Free breakfast",
+"Free Wi-Fi"
+],
+"pick": "Best rated value",
+"rating": 4.7,
+"reviews": 257,
+"stars": 4,
+"total": 1034,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Vancouver%2C+Canada&checkin=2027-01-19&checkout=2027-01-29&adults=2&hl=en&gl=us&curr=USD",
+"t": 1797700094
 }
 }
