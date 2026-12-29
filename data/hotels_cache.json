@@ -1,66 +1,132 @@
 {
-"Boston|United States|2027-01-04|2027-01-09": {
+"Atlanta|United States|2027-02-07|2027-02-11": {
 "adults": 2,
-"city_code": "BOS",
+"city_code": "ATL",
 "picks": [
 {
-"deal": "Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhuanWt9sjMWZ_HInQFv0x38AHQRISvlXh9RKFH3eniUJowx1rSbOCtNdjZk5jbfFNh-E4cSvmgVLz24JNI8LbSvUujZ5wshqAnBFPci88nixLT2rssmhWFTKmQwxSTjb0CqYUW=s287-w287-h192-n-k-no-v1",
-"link": "https://www.ihg.com/holidayinnexpress/hotels/us/en/boston/boshj/hoteldetail?cm_mmc=GoogleMaps-_-EX-_-US-_-BOSHJ",
-"location_rating": 3.5,
-"name": "Holiday Inn Express Boston by IHG",
-"per_night": 83,
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRAB-v0O1q4_JoNeoHuoh-hcwPhNZClCCWOmSapE4LwH6sOHCKTX-XHt281_s5rHic9-_Ht4do-rZW-H2Tx9N0VB4IQPi1VKd3AlSgkLyx7sfZ33gaZW_tMR5eVmL2JUpZH8ItZRwMU0OrPMxtD9x7dQj1M5o54Bgtqe9RI0fht-8R8u1opEohn7u=s287-w287-h192-n-k-no-v1",
+"link": "http://aleciabnb.com/",
+"location_rating": 3.4,
+"name": "Alecia B&B",
+"per_night": 61,
 "perks": [
-"Free breakfast",
 "Free Wi-Fi",
-"Fitness center"
+"Free parking"
 ],
 "pick": "Budget pick",
-"rating": 4,
-"reviews": 1570,
+"rating": 4.3,
+"reviews": 204,
 "stars": 3,
-"total": 417,
+"total": 242,
 "type": "hotel"
 },
 {
 "deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgJrxnU_vAZUL1_1IFPamIZlaRpDSy0t9FwZs6FtoeYEWZ-yYMfVaPKJr3s8ItLPNuHCotWo0JcFvZrVp1BYxg7EPXj0V1fO-0HN7HKt6VthpN3apSH_NwCd3c6rWEzbaUnEjNP=s287-w287-h192-n-k-no-v1",
-"link": "https://www.millenniumhotels.com/en/boston/the-bostonian-boston/?utm_source=local_directories&utm_medium=organic&utm_campaign=travelclick_localconnect",
-"location_rating": 5.0,
-"name": "The Bostonian Hotel Boston",
-"per_night": 148,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgotre9FzoBeIEuzTWSPYDSRKSnQs9a460OJHLIWuDEPEyikZcoPi3dZoq4zkpz5pGZckYNfMpUh7w_M-aDt-EYjrjNxVuLWa-aUm3pevOgITW9JqGoexyRLJOo_9yNWL4G4tV-zg=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hyatt.com/hyatt-house/en-US/atlxd-hyatt-house-atlanta-downtown?src=corp_lclb_google_seo_atlxd&utm_source=google&utm_medium=organic&utm_campaign=lmr",
+"location_rating": 4.6,
+"name": "Hyatt House Atlanta/Downtown",
+"per_night": 137,
 "perks": [
+"Free breakfast",
+"Pool",
 "Free Wi-Fi",
-"Fitness center"
+"Kitchen"
 ],
 "pick": "Mid-range pick",
-"rating": 4,
-"reviews": 2611,
-"stars": 4,
-"total": 741,
+"rating": 4.1,
+"reviews": 1814,
+"stars": 3,
+"total": 547,
 "type": "hotel"
 },
 {
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiqMXSJawSCjMkSGE4RbKHzyUY-mV60LLSdoNAjmnSOwJxn6TsPNdN4Na257fEcVkowxQoyIc3DgOTb_99J7EFto-bhzLIGub6wORnNegMcPIiWhnXYANDHXfqlZoC1Wp-vtK29=s287-w287-h192-n-k-no-v1",
-"link": "http://www.godfreyhotelboston.com/?utm_source=local-directories&utm_medium=organic&utm_campaign=travelclick-localconnect",
-"location_rating": 4.9,
-"name": "The Godfrey Hotel Boston",
-"per_night": 170,
-"perks": [
-"Free Wi-Fi",
-"Fitness center"
-],
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRABQxJVzZvjNmdzD-BhcOOt8Y1oNACrUDNUZ4B-232-bRXfoXthj_ZZchxYi6D4VMu9_VWHoPrlAnR4ZFgVGL4QEyxq1OO1ltOpShgCJyBZpcbidolf8DUkMuLRRnE-u1EkYDPxM2A9R5lo2rX76hNFFGjyLMT0vqDuFA_E6ll3YOf4ePlPhi2fB=s287-w287-h192-n-k-no-v1",
+"link": "https://sentral.com/atlanta/west-midtown/stay?utm_source=google&utm_medium=gbp",
+"location_rating": 4.3,
+"name": "Sentral West Midtown at Star Metals Hotel",
+"per_night": 138,
+"perks": [],
 "pick": "Best rated value",
-"rating": 4.5,
-"reviews": 2571,
+"rating": 4.8,
+"reviews": 147,
 "stars": 4,
-"total": 848,
+"total": 553,
 "type": "hotel"
 }
 ],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Boston%2C+United+States&checkin=2027-01-04&checkout=2027-01-09&adults=2&hl=en&gl=us&curr=USD",
-"t": 1797887127
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Atlanta%2C+United+States&checkin=2027-02-07&checkout=2027-02-11&adults=2&hl=en&gl=us&curr=USD",
+"t": 1798574438
+},
+"Charlotte|United States|2027-01-07|2027-01-11": {
+"adults": 2,
+"city_code": "CLT",
+"picks": [
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgeHsbmsmPgIDCTHdsBYOhEiUORDRNtZzR0K_nWB6Ysh27DAuoBElBqioy4xVmYeYa_gi2tseMLqvaN5km4Stu2eIrHXT88yrUjaEJa3DtzkrbSeyuAJultRlxauP-nvSEgffrkyOoHAdk=s287-w287-h192-n-k-no-v1",
+"link": "https://www.ihg.com/holidayinnexpress/hotels/us/en/charlotte/cltar/hoteldetail?cm_mmc=GoogleMaps-_-EX-_-US-_-CLTAR",
+"location_rating": 3.5,
+"name": "Holiday Inn Express & Suites Charlotte Southwest by IHG",
+"per_night": 79,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Budget pick",
+"rating": 4.1,
+"reviews": 446,
+"stars": 3,
+"total": 316,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiPdda2KjTX0XgM9c0ntfii3LKubqZkdZn48CAVWyX0jiq0XsT6FX9EStjFPjIsLc8Dvu5288nqaNbAZsu6ufYOo-oLVauI4F2je4xH37Cna6tKN4llPJJQERWEIRcFzXgPVS6M9g=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hyatt.com/hyatt-house/en-US/cltxr-hyatt-house-charlotte-rea-farms?src=corp_lclb_google_seo_cltxr&utm_source=google&utm_medium=organic&utm_campaign=lmr",
+"location_rating": 3.3,
+"name": "Hyatt House Charlotte / Rea Farms",
+"per_night": 124,
+"perks": [
+"Free breakfast",
+"Pool",
+"Free Wi-Fi",
+"Free parking"
+],
+"pick": "Mid-range pick",
+"rating": 4.3,
+"reviews": 311,
+"stars": 3,
+"total": 498,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjjfTeX62XEWLtvtXXdbkUcbLFKKfaQaUW6hS5Weq0xnZo-5s7UiJaanTMsYnHyg4DTMHV8imCaGDA2maiFyhvAE3ldTu9uzECxGi8VtKaAVvLr0qpSDwQAPm7SQ5NqA81p2ZMHMQ=s287-w287-h192-n-k-no-v1",
+"link": "https://www.kasa.com/properties/kasa-freemorewest-charlotte?utm_source=Google&utm_medium=nonpaid&utm_campaign=GMB&utm_term=VisitHotelWebsiteButton&utm_content=BRY",
+"location_rating": 3.3,
+"name": "Kasa FreeMoreWest Charlotte",
+"per_night": 143,
+"perks": [
+"Pool",
+"Free Wi-Fi",
+"Free parking",
+"Kitchen"
+],
+"pick": "Best rated value",
+"rating": 4.7,
+"reviews": 648,
+"stars": 4,
+"total": 571,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Charlotte%2C+United+States&checkin=2027-01-07&checkout=2027-01-11&adults=2&hl=en&gl=us&curr=USD",
+"t": 1798574440
 },
 "Chicago|United States|2027-01-22|2027-01-24": {
 "adults": 2,
@@ -240,53 +306,6 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Edmonton%2C+Canada&checkin=2027-01-24&checkout=2027-01-30&adults=2&hl=en&gl=us&curr=USD",
 "t": 1798394832
 },
-"Fort Lauderdale|United States|2027-01-22|2027-01-25": {
-"adults": 2,
-"city_code": "FLL",
-"picks": [
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgDvamde0kRuzqYvybswbT24mmj4oCHqw6oWGdreU29jJQMkcAu1IMFKQJ8RT5iFjxU_01z-2oUtF1XOO41nwf2E1TiuUr76wpl7HDyNynHCp-RBXwKe_CYb9gaNhQDfenpesFMkA=s287-w287-h192-n-k-no-v1",
-"link": "http://oceansideinnseabreeze.com/",
-"location_rating": null,
-"name": "Oceanside Inn",
-"per_night": 174,
-"perks": [
-"Pool",
-"Beach access",
-"Free Wi-Fi",
-"Fitness center"
-],
-"pick": "Budget pick",
-"rating": 4.1,
-"reviews": 1890,
-"stars": 3,
-"total": 522,
-"type": "hotel"
-},
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiyCpSDB00RKr7CIsiopSa5mkeNVbEaDXON0jPJlx8kk_Fz4sPypbeXRAIwxACyaRDu14Zsl2eYw7q5uKgUnFBt2h37slicSloTGftDHKMWHjMASBvQ_EpdFX3BXlXZBHErJ71irQsgmjjU=s287-w287-h192-n-k-no-v1",
-"link": "https://www.omnihotels.com/hotels/fort-lauderdale?utm_source=gmblisting&utm_medium=organic",
-"location_rating": 4.3,
-"name": "Omni Fort Lauderdale Hotel",
-"per_night": 320,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Fitness center"
-],
-"pick": "Mid-range pick",
-"rating": 4.5,
-"reviews": 548,
-"stars": 4,
-"total": 959,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Fort+Lauderdale%2C+United+States&checkin=2027-01-22&checkout=2027-01-25&adults=2&hl=en&gl=us&curr=USD",
-"t": 1797887125
-},
 "Kuala Lumpur|Malaysia|2027-05-11|2027-05-19": {
 "adults": 2,
 "city_code": "KUL",
@@ -415,52 +434,6 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Las+Vegas%2C+United+States&checkin=2027-02-04&checkout=2027-02-08&adults=2&hl=en&gl=us&curr=USD",
 "t": 1798394830
-},
-"Las Vegas|United States|2027-03-14|2027-03-18": {
-"adults": 2,
-"city_code": "LAS",
-"picks": [
-{
-"deal": null,
-"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgHctlCKzrQ2xtF4Ev7zX55PQ4GULon-Mz9KFcw56t5j2IcP1hMWy1wlZPJnzZUAbMAjKKx6Q28Tqd4g2Vj0s-a_JQMVZI94LM_9Dl1WuOBsPoQZ1s7wNIe24rTsjJ394RuMTM=s287-w287-h192-n-k-no-v1",
-"link": "https://excalibur.mgmresorts.com/en.html?ecid=GMB_EX_HO",
-"location_rating": 4.6,
-"name": "Excalibur Hotel & Casino",
-"per_night": 57,
-"perks": [
-"Pool",
-"Fitness center"
-],
-"pick": "Budget pick",
-"rating": 4.1,
-"reviews": 87004,
-"stars": 3,
-"total": 229,
-"type": "hotel"
-},
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiF0bf8Nxy1XqftcytrbzEZJlB1CV74o9AJtmIScaBgTBI5vPt4mEgUBmuKGHpGAOmL-0jCD9vZnbajKbIpfs2UCbyBfoH-UbeEDLUUV7RgJkMYWOpyn4jLB5rxiILDREfaAm7D8A=s287-w287-h192-n-k-no-v1",
-"link": "https://www.extraholidays.com/las-vegas-nevada/wyndham-desert-blue?utm_medium=listing&utm_source=google-local&utm_campaign=na_gmb_na_locallisting_na_allusers&utm_content=cwdesertblue&identifier=psearch",
-"location_rating": 3.8,
-"name": "Club Wyndham Desert Blue",
-"per_night": 86,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Free parking",
-"Fitness center"
-],
-"pick": "Mid-range pick",
-"rating": 4.5,
-"reviews": 3799,
-"stars": 4,
-"total": 344,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Las+Vegas%2C+United+States&checkin=2027-03-14&checkout=2027-03-18&adults=2&hl=en&gl=us&curr=USD",
-"t": 1797887130
 },
 "Madrid|Spain|2027-08-17|2027-08-31": {
 "adults": 2,
@@ -772,53 +745,6 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+New+York%2C+United+States&checkin=2027-02-01&checkout=2027-02-04&adults=2&hl=en&gl=us&curr=USD",
 "t": 1798224287
 },
-"Orlando|United States|2027-01-30|2027-02-06": {
-"adults": 2,
-"city_code": "ORL",
-"picks": [
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiSeslJezgA1ztqORazykkDC__ayPgKnXxbcAr2H_N8NovJ4dMnkBezp5McUo4U0O6DvFkx2sEj1kbEffeyZSLQrBbU6AISinNSgnuf5pPxSXYED4rYuK1XwUUxPGyGgPvrzrRBnA=s287-w287-h192-n-k-no-v1",
-"link": "https://orlandointdrive.com/",
-"location_rating": 4.3,
-"name": "Orlando International Drive North Hotel",
-"per_night": 52,
-"perks": [
-"Free breakfast",
-"Pool",
-"Free Wi-Fi",
-"Free parking"
-],
-"pick": "Budget pick",
-"rating": 4,
-"reviews": 1007,
-"stars": 3,
-"total": 364,
-"type": "hotel"
-},
-{
-"deal": "Great Deal",
-"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjeU4zDYCK1cOWNXyjIyCnZHGvc10Jh6GEeHmm3varJsqMnAtr_6fRBtFdOHQbR3IwLsBxblEB_dQuuJbeXm5si76BghYOiYKHTCYA1D7sx2W6FuOd8BWor_idKvNA9WQeAXmdkwA=s287-w287-h192-n-k-no-v1",
-"link": "https://www.universalorlando.com/web/en/us/places-to-stay/universals-endless-summer-resort-surfside-inn-and-suites",
-"location_rating": 4.7,
-"name": "Universal Endless Summer Resort \u2013 Surfside Inn and Suites",
-"per_night": 128,
-"perks": [
-"Pool",
-"Free Wi-Fi",
-"Fitness center"
-],
-"pick": "Mid-range pick",
-"rating": 4.6,
-"reviews": 9231,
-"stars": 3,
-"total": 895,
-"type": "hotel"
-}
-],
-"search_url": "https://www.google.com/travel/search?q=hotels+in+Orlando%2C+United+States&checkin=2027-01-30&checkout=2027-02-06&adults=2&hl=en&gl=us&curr=USD",
-"t": 1797887123
-},
 "Phoenix|United States|2027-01-29|2027-02-02": {
 "adults": 2,
 "city_code": "PHX",
@@ -884,6 +810,68 @@
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Phoenix%2C+United+States&checkin=2027-01-29&checkout=2027-02-02&adults=2&hl=en&gl=us&curr=USD",
 "t": 1798394834
 },
+"San Juan|Puerto Rico|2027-04-10|2027-04-17": {
+"adults": 2,
+"city_code": "SJU",
+"picks": [
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgtv3OwF5vygAI4PBb5ntAqdY4O4Ylie6c_HwgwSEWSBW55iT6nqGCNyfvUWC9DkMICLn3aSuWrkyzhktixo2j_-3AAvTllHCfEkvkySYW81etcW94Xey54AMYsTQXo-Fv_RKla9ycHflly=s287-w287-h192-n-k-no-v1",
+"link": "https://www.hostelworld.com/pwa/hosteldetails.php/Fortaleza-Guest-House/San-Juan/39468",
+"location_rating": 4.7,
+"name": "Fortaleza Guest House",
+"per_night": 75,
+"perks": [
+"Free Wi-Fi"
+],
+"pick": "Budget pick",
+"rating": 4.2,
+"reviews": 109,
+"stars": 3,
+"total": 528,
+"type": "hotel"
+},
+{
+"deal": null,
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjLmo4G8z18EzfHG3aG_08BtgxlOmSXJeMotJFkvSc3uVe1YjtaqA2Av6mh9_OGEEfxVhjEL9nyrxR9ch3awtfrudH_a8pYCKi_qPCor2pkmEntwgat7hWO-hDhEooIx0yg8jUt=s287-w287-h192-n-k-no-v1",
+"link": "http://www.hotelcasablancapr.com/",
+"location_rating": 4.8,
+"name": "CasaBlanca Hotel",
+"per_night": 220,
+"perks": [
+"Free Wi-Fi"
+],
+"pick": "Mid-range pick",
+"rating": 4.3,
+"reviews": 1233,
+"stars": 3,
+"total": 1540,
+"type": "hotel"
+},
+{
+"deal": "Great Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WipClHsDrzdgNEvom_4vavMxBbeQhFU6CDB8ICkT45ItTVdQ1MD8JiDwrUfWVrVqI7V3yhONy6FksHN7WORDQc_EDQHZYsrulr7K0FR8D_XwlFaVByNCLRpbrpss3ZnKwI3e3F7=s287-w287-h192-n-k-no-v1",
+"link": "https://www.numerouno.com/",
+"location_rating": 4.1,
+"name": "Numero Uno Beach House",
+"per_night": 182,
+"perks": [
+"Beach access",
+"Free Wi-Fi",
+"Free parking",
+"Kitchen"
+],
+"pick": "Best rated value",
+"rating": 4.5,
+"reviews": 2527,
+"stars": 4,
+"total": 1272,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+San+Juan%2C+Puerto+Rico&checkin=2027-04-10&checkout=2027-04-17&adults=2&hl=en&gl=us&curr=USD",
+"t": 1798574430
+},
 "Seattle|United States|2027-02-26|2027-03-01": {
 "adults": 2,
 "city_code": "SEA",
@@ -928,5 +916,47 @@
 ],
 "search_url": "https://www.google.com/travel/search?q=hotels+in+Seattle%2C+United+States&checkin=2027-02-26&checkout=2027-03-01&adults=2&hl=en&gl=us&curr=USD",
 "t": 1798224279
+},
+"Tokyo|Japan|2027-02-10|2027-02-17": {
+"adults": 2,
+"city_code": "TYO",
+"picks": [
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRADZ6BS193LVcg4cFiyACDGJmmiyO574sFCeFI-wCA6UZNIQ2T_VpUzDxFqLb76IG_dMTHBtq-BqhW2gAh82z36gYUHjH0pBne7byjSkOjpPpVg1398m_jTdbQLKC51qKVCIYHmFI2gonU7GTuWSbkX1jX9EDaE74hOnszWMDvDAfgNuTLNAQtj3tA=s287-w287-h192-n-k-no-v1",
+"link": "https://hotel-monday.com/nishikasai/?utm_source=google_bp&utm_medium=organic&utm_campaign=nishikasai",
+"location_rating": 4.2,
+"name": "hotel MONday TOKYO NISHIKASAI",
+"per_night": 55,
+"perks": [
+"Free Wi-Fi"
+],
+"pick": "Budget pick",
+"rating": 4.6,
+"reviews": 1229,
+"stars": 3,
+"total": 385,
+"type": "hotel"
+},
+{
+"deal": "Deal",
+"image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjTcZnKotnqtnGu46TuJhqaZj05t_5W5JgvaTk8voCtHwxOJTL28lcksFPBg0Ztfj7S9KVFQTIQ2yM1bNK_4lbrMlnJYMK9QbMDs0ExvYFLBd6Y3tIz9IV7l2_XCZdLtHBEPqfu1Soo2gU6=s287-w287-h192-n-k-no-v1",
+"link": "http://www.gardenhotels.co.jp/shiodome-italiagai/?utm_source=googlebusinessprofile&utm_medium=google&utm_campaign=maps",
+"location_rating": 3.8,
+"name": "Mitsui Garden Hotel Shiodome Italia-gai",
+"per_night": 103,
+"perks": [
+"Free Wi-Fi"
+],
+"pick": "Mid-range pick",
+"rating": 4,
+"reviews": 2857,
+"stars": 4,
+"total": 719,
+"type": "hotel"
+}
+],
+"search_url": "https://www.google.com/travel/search?q=hotels+in+Tokyo%2C+Japan&checkin=2027-02-10&checkout=2027-02-17&adults=2&hl=en&gl=us&curr=USD",
+"t": 1798574435
 }
 }
